@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorldWeaver</title>
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@^19.1.0",
+      "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+      "react/": "https://esm.sh/react@^19.1.0/",
+      "dexie": "https://esm.sh/dexie@^4.0.11",
+      "react-icons/": "https://esm.sh/react-icons@^5.5.0/",
+      "vite": "https://esm.sh/vite@^7.0.0"
+    }
+  }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    :root {
+      /* Default scrollbar variables (light mode default theme) */
+      --scrollbar-track: #fdf6e4;
+      --scrollbar-thumb: #ff69b4;
+      --scrollbar-thumb-hover: #db2777;
+      --scrollbar-corner: #fdf6e4;
+      /* --body-bg is no longer needed here as JS sets it directly */
+    }
+
+    /* Dark mode scrollbar variables are set by JS adding/removing .dark on html */
+    /* Theme specific scrollbar variables are also set by JS via :root style property updates */
+
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      
+      /* background-color, background-image, and color are now primarily controlled by App.tsx */
+      /* Fallback values: */
+      background-color: #c7e8f8; /* Fallback for default light */
+      color: #000000; /* Fallback for default light */
+      /* The grid background-image for default theme will be applied by JS. */
+      /* Other themes might not use a grid or use a different one. */
+
+      transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+    }
+    
+    /* 
+      The .dark class on <html> and theme-specific classes (e.g., .theme-default, .theme-vampire) 
+      are now managed by App.tsx. 
+      Specific CSS rules here for body based on these classes can be minimal, 
+      as JS directly manipulates body.style.backgroundColor, body.style.backgroundImage, and body.style.color.
+    */
+
+    #root {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Scrollbar styling using CSS Variables */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+      border-left: 1px solid #000000; /* Consider making border color a variable too if themes need it */
+      border-top: 1px solid #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb);
+      border: 1px solid #000000;
+      /* Retro shadow might be too specific if not part of a theme variable */
+      box-shadow: inset -1px -1px 0px rgba(0,0,0,0.3), inset 1px 1px 0px rgba(255,255,255,0.3); 
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scrollbar-thumb-hover);
+    }
+    ::-webkit-scrollbar-corner {
+      background: var(--scrollbar-corner);
+    }
+
+    /* For Firefox */
+    html {
+      scrollbar-width: auto; 
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    /* Base style for react-icons if needed, though they render as SVG */
+    /* The old .material-symbols-outlined style is no longer needed */
+    /* Individual icons can be styled with className prop */
+    
+    /* Hide horizontal scrollbar for specific elements */
+    .horizontal-scroll-tabs::-webkit-scrollbar {
+      display: none; /* Safari and Chrome */
+      height: 0;
+      width: 0;
+    }
+    .horizontal-scroll-tabs {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    .custom-scrollbar {
+      -webkit-overflow-scrolling: touch; /* Enable momentum scrolling on iOS */
+    }
+
+    /* Animations for reset messages */
+    @keyframes fadeInScaleUp {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-fade-in-scale-up {
+      animation: fadeInScaleUp 0.6s ease-out forwards;
+    }
+    
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+    .animate-text-pulse-opacity {
+      animation: pulseOpacity 2s ease-in-out infinite;
+    }
+
+    /* Modal Animations */
+    @keyframes modalOpen {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes modalClose {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(0.95) translateY(10px); }
+    }
+    .animate-modal-open {
+      animation: modalOpen 0.3s ease-out forwards;
+    }
+    .animate-modal-close {
+      animation: modalClose 0.3s ease-out forwards;
+    }
+
+    /* Backdrop Animations */
+    @keyframes backdropOpen {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes backdropClose {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .animate-backdrop-open {
+      animation: backdropOpen 0.3s ease-out forwards;
+    }
+    .animate-backdrop-close {
+      animation: backdropClose 0.3s ease-out forwards;
+    }
+
+    /* Toast Animations */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-20px); }
+    }
+    .animate-toast-in { 
+      animation: toastIn 0.3s ease-out forwards; 
+    }
+    .animate-toast-out { 
+      animation: toastOut 0.3s ease-out forwards; 
+    }
+    
+    /* Foil effect styles */
+    .foil-effect-base {
+      position: relative;
+      overflow: hidden;
+    }
+    .foil-effect-base::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      z-index: 3; /* Increased to be above children */
+      pointer-events: none;
+    }
+    .foil-effect-base > * { /* Garante que o conteúdo do card esteja acima do efeito */
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Efeito de Lâmina Prismática Metálica */
+    .foil-prism-metallic::before {
+      background-image: linear-gradient(
+        130deg,
+        /* Variações de Vermelho */
+        rgba(139,0,0,0.6) 0%, rgba(139,0,0,0.0) 5%,
+        rgba(255,100,100,0.75) 6%, rgba(255,100,100,0.0) 11%,
+        /* Variações de Laranja */
+        rgba(200,100,0,0.6) 12%, rgba(200,100,0,0.0) 17%,
+        rgba(255,180,50,0.75) 18%, rgba(255,180,50,0.0) 23%,
+        /* Variações de Amarelo */
+        rgba(180,180,0,0.6) 24%, rgba(180,180,0,0.0) 29%,
+        rgba(255,255,120,0.75) 30%, rgba(255,255,120,0.0) 35%,
+        /* Variações de Verde */
+        rgba(0,100,0,0.6) 36%, rgba(0,100,0,0.0) 41%,
+        rgba(120,255,120,0.75) 42%, rgba(120,255,120,0.0) 47%,
+        /* Variações de Azul */
+        rgba(0,0,139,0.6) 48%, rgba(0,0,139,0.0) 53%,
+        rgba(120,120,255,0.75) 54%, rgba(120,120,255,0.0) 59%,
+        /* Variações de Índigo */
+        rgba(50,0,80,0.6) 60%, rgba(50,0,80,0.0) 65%,
+        rgba(140,100,190,0.75) 66%, rgba(140,100,190,0.0) 71%,
+        /* Variações de Violeta */
+        rgba(100,0,120,0.6) 72%, rgba(100,0,120,0.0) 77%,
+        rgba(220,120,255,0.75) 78%, rgba(220,120,255,0.0) 83%,
+        rgba(139,0,0,0.6) 84%, rgba(139,0,0,0.0) 89%,
+        rgba(255,100,100,0.75) 90%, rgba(255,100,100,0.0) 95%,
+        rgba(200,100,0,0.6) 96%, rgba(200,100,0,0.0) 100%
+      );
+      background-size: 400% 400%;
+      animation: lenticularSweep 2.5s linear infinite;
+      mix-blend-mode: color-dodge;
+      opacity: 0.75;
+    }
+
+    @keyframes lenticularSweep {
+      0% { background-position: 0% 100%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    /* Efeito de Verniz Localizado (Spot UV) */
+    .foil-spot-uv::before {
+      background-image: linear-gradient(
+        130deg,
+        rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.0) 7%,
+        rgba(200,200,210,0.2) 8%, rgba(200,200,210,0.0) 15%,
+        rgba(230,230,240,0.5) 16%, rgba(230,230,240,0.0) 23%,
+        rgba(255,255,220,0.4) 24%, rgba(255,255,220,0.0) 31%,
+        rgba(180,180,180,0.1) 32%, rgba(180,180,180,0.0) 39%,
+        rgba(255,255,255,0.6) 40%, rgba(255,255,255,0.0) 47%,
+        rgba(200,200,210,0.25) 48%, rgba(200,200,210,0.0) 55%,
+        rgba(230,230,240,0.55) 56%, rgba(230,230,240,0.0) 63%,
+        rgba(255,255,220,0.45) 64%, rgba(255,255,220,0.0) 71%,
+        rgba(180,180,180,0.15) 72%, rgba(180,180,180,0.0) 79%,
+        rgba(255,255,255,0.65) 80%, rgba(255,255,255,0.0) 87%,
+        rgba(200,200,210,0.2) 88%, rgba(200,200,210,0.0) 95%,
+        rgba(230,230,240,0.5) 96%, rgba(230,230,240,0.0) 100%
+      );
+      background-size: 350% 350%;
+      animation: lenticularSweepSubtle 7s linear infinite;
+      mix-blend-mode: overlay;
+      opacity: 0.8;
+    }
+
+    @keyframes lenticularSweepSubtle {
+      0% { background-position: 100% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    /* Efeito de Arco-Íris */
+    .foil-rainbow::before {
+      background-image: linear-gradient(
+        130deg,
+        hsla(0, 80%, 40%, 0.65) 0%, hsla(0, 80%, 40%, 0) 4%,
+        hsla(0, 100%, 75%, 0.65) 5%, hsla(0, 100%, 75%, 0) 9%,
+        hsla(25, 80%, 40%, 0.65) 10%, hsla(25, 80%, 40%, 0) 14%,
+        hsla(35, 100%, 70%, 0.65) 15%, hsla(35, 100%, 70%, 0) 19%,
+        hsla(50, 80%, 40%, 0.65) 20%, hsla(50, 80%, 40%, 0) 24%,
+        hsla(60, 100%, 75%, 0.65) 25%, hsla(60, 100%, 75%, 0) 29%,
+        hsla(100, 70%, 30%, 0.65) 30%, hsla(100, 70%, 30%, 0) 34%,
+        hsla(120, 100%, 65%, 0.65) 35%, hsla(120, 100%, 65%, 0) 39%,
+        hsla(160, 70%, 35%, 0.65) 40%, hsla(160, 70%, 35%, 0) 44%,
+        hsla(180, 100%, 70%, 0.65) 45%, hsla(180, 100%, 70%, 0) 49%,
+        hsla(220, 70%, 40%, 0.65) 50%, hsla(220, 70%, 40%, 0) 54%,
+        hsla(240, 100%, 80%, 0.65) 55%, hsla(240, 100%, 80%, 0) 59%,
+        hsla(265, 70%, 35%, 0.65) 60%, hsla(265, 70%, 35%, 0) 64%,
+        hsla(275, 100%, 75%, 0.65) 65%, hsla(275, 100%, 75%, 0) 69%,
+        hsla(300, 70%, 40%, 0.65) 70%, hsla(300, 70%, 40%, 0) 74%,
+        hsla(320, 100%, 75%, 0.65) 75%, hsla(320, 100%, 75%, 0) 79%,
+        hsla(340, 80%, 40%, 0.65) 80%, hsla(340, 80%, 40%, 0) 84%,
+        hsla(0, 100%, 75%, 0.65) 85%, hsla(0, 100%, 75%, 0) 89%,
+        hsla(0, 80%, 40%, 0.65) 90%, hsla(0, 80%, 40%, 0) 100%
+      );
+      background-size: 250% 250%;
+      animation: lenticularSweep 8s linear infinite;
+      mix-blend-mode: color-dodge;
+      opacity: 0.6;
+    }
+    .dark .foil-rainbow::before {
+      mix-blend-mode: screen;
+      opacity: 0.8;
+    }
+
+    /* Pattern Masks for Foil Effects */
+    .pattern-mask-hexagons::before {
+      mask-image: url('data:image/svg+xml;utf8,<svg width="40" height="46" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg"><path d="M20 0 L40 11.5 V 34.5 L20 46 L0 34.5 V 11.5 Z" fill="black" /></svg>');
+      mask-size: 20px 23px;
+      mask-repeat: repeat;
+      mask-position: center;
+    }
+     .pattern-mask-stars::before {
+       mask-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M50 0 L61.8 38.2 L100 38.2 L69.1 61.8 L80.9 100 L50 76.4 L19.1 100 L30.9 61.8 L0 38.2 L38.2 38.2 Z" fill="black"/></svg>');
+       mask-size: 15px 15px;
+       mask-repeat: repeat;
+       mask-position: center;
+     }
+     .pattern-mask-waves::before {
+       mask-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50 C25 25, 75 75, 100 50" stroke="black" stroke-width="8" fill="transparent"/></svg>');
+       mask-size: 40px 20px;
+       mask-repeat: repeat;
+       mask-position: center;
+     }
+      .pattern-mask-fractals::before {
+        mask-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H50 V50 H100 V100" stroke="black" stroke-width="12" fill="transparent"/></svg>');
+        mask-size: 25px 25px;
+        mask-repeat: repeat;
+        mask-position: center;
+      }
+
+    /* Glowing Border for Avatar */
+    .glowing-border {
+      position: relative;
+      border-radius: 50%;
+    }
+    .glowing-border::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: -3px;
+      right: -3px; bottom: -3px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      background: conic-gradient(var(--glow-color, #00FFFF), var(--glow-color-2, var(--glow-color, #FF00FF)), var(--glow-color, #00FFFF), var(--glow-color-2, var(--glow-color, #FF00FF)), var(--glow-color, #00FFFF));
+      animation: spin 3s linear infinite;
+      z-index: -1;
+      filter: blur(2px);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .user-avatar img, .user-avatar > div {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Dice Roller Animations */
+    @keyframes rolling-text {
+      0% { transform: translateY(-5px) scale(0.9); opacity: 0.5; }
+      25% { transform: translateY(5px) scale(1.1); opacity: 1; }
+      50% { transform: translateY(-3px) scale(0.95); opacity: 0.6; }
+      75% { transform: translateY(3px) scale(1.05); opacity: 0.9; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .animate-rolling-text { animation: rolling-text 0.1s linear infinite; }
+
+    .die-scene {
+      width: 6rem; height: 6rem;
+      perspective: 800px;
+    }
+    .die-cube {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s ease-out;
+    }
+    .die-face {
+      position: absolute;
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: bold;
+      border-width: 2px;
+      user-select: none;
+    }
+    .face-1 { transform: rotateY(0deg) translateZ(3rem); }
+    .face-6 { transform: rotateY(180deg) translateZ(3rem); }
+    .face-2 { transform: rotateX(-90deg) translateZ(3rem); }
+    .face-5 { transform: rotateX(90deg) translateZ(3rem); }
+    .face-3 { transform: rotateY(90deg) translateZ(3rem); }
+    .face-4 { transform: rotateY(-90deg) translateZ(3rem); }
+    .die-cube.is-rolling { animation: rolling-3d 1.2s ease-in-out infinite; }
+    @keyframes rolling-3d {
+      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+      100% { transform: rotateX(720deg) rotateY(1080deg) rotateZ(360deg); }
+    }
+
+    /* Used by DiceRollerApp and RPGSystemApp */
+    .animate-rolling-2d {
+        animation: roll-2d-anim 1.2s ease-in-out infinite;
+    }
+    @keyframes roll-2d-anim {
+        0% { transform: translateY(0) rotate(0deg); }
+        25% { transform: translateY(-10px) rotate(90deg) scale(1.05); }
+        50% { transform: translateY(0) rotate(180deg); }
+        75% { transform: translateY(-5px) rotate(270deg) scale(1.05); }
+        100% { transform: translateY(0) rotate(360deg); }
+    }
+
+  </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

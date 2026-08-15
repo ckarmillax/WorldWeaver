@@ -1,0 +1,6 @@
+{
+  "name": "Estúdio de Personagem",
+  "description": "Um criador de personagens 2D modular que permite aos usuários selecionar partes, importar partes personalizadas e exportar suas criações. Os dados são salvos localmente usando IndexedDB.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}
