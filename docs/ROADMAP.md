@@ -1,0 +1,67 @@
+# WorldWeaver — Roadmap de Reestruturação (branch `restructure/v2`)
+
+Ponto de restauração: tag `v1.6.0.8-original`.
+
+## Princípios
+1. **UI intocada** — markup, temas, classes Tailwind e fluxo de telas não mudam.
+2. **Local-first** — IndexedDB é o padrão; API local (Fase 5) é enhancement.
+3. **Uma única fonte de verdade de dados** — sem duplicar camadas de persistência.
+4. **Nomes inequívocos** — nada com nomes que gerem confusão entre módulos.
+5. Build + typecheck verdes **a cada passo** (`npm run build && npm run typecheck`).
+
+## Fases
+
+### ✅ Fase 0 — Fundação
+- Tag `v1.6.0.8-original`, branch `restructure/v2`
+- Build baseline validado (201 módulos)
+
+### ✅ Fase 1 — Limpeza (commit `e73482d`)
+- Removidos: 6 arquivos vazios, `utils/db-1.ts`, `utils/colorUtils-1.ts`,
+  `RPGSheets.tsx` órfão da raiz, `bun.lock`
+- Removida dependência `@google/genai` (package.json, vite.config, importmap TCG)
+- `metadata.json`, `README.md`, `.gitignore` reescritos
+
+### ✅ Fase 2 — Renomeações preventivas (commit `e0e4d0e`)
+- `components/RPGSheets.tsx` → `rpg_sheets/RPGSheetsMenu.tsx` (menu CRUD ≠ fichas)
+- Docblock anti-confusão com `rpg_system/`
+
+### ✅ Fase 2.1 — Reparo de nuances e saneamento de tipos (commit `c90c89b`)
+- **Bug real de runtime corrigido:** `PlantCreator.tsx` usava `useGetAllItems`,
+  `isAdding` e `isUpdating` sem definição — a tela do Herbário crasharia ao abrir
+- `CreditsModal.tsx` reativado (paths quebrados corrigidos)
+- `MapCreator.tsx` órfão da raiz de `tomes_of_creation/` removido (o real é `cartography/MapCreator.tsx`)
+- Tipos adaptados ao React 19 (`useRef` com argumento, `RefObject<… | null>`, `React.JSX`)
+- `@types/react` + `@types/react-dom` instalados; script `npm run typecheck` adicionado
+- **Estado final: typecheck 0 erros, build ✓, dev server HTTP 200 ✓**
+- tsconfig: `noUnusedLocals/Parameters` desativados (ruído pré-existente de ~234 avisos;
+  reativar incrementalmente durante a Fase 3)
+
+### 🔜 Fase 3 — Arquitetura em módulos
+```
+core/data/IDataProvider.ts        # interface única de persistência
+core/data/IndexedDBProvider.ts    # extraída de utils/db.ts (mesma DB v18)
+core/ai/AIService.ts              # interface; LocalAIAdapter (Ollama) depois
+modules/<modulo>/index.ts         # única porta pública de cada módulo
+```
+- Módulos: tomes, rpg_sheets, rpg_system, tcg, interactive_book,
+  character_studio (char_app vira módulo normal, sem HTML próprio),
+  dice, tutorial, usermenu, settings, forms
+- `MainApplication.tsx` (106 KB): extrair hooks por módulo, sem tocar no JSX
+
+### 🔜 Fase 4 — Design System (visual consistente, cores originais)
+- Tokens unificados por tema (raio, sombra, espaçamento, tipografia)
+- Micro-interações (framer-motion), estados de loading/vazio, texturas CSS
+
+### 🔜 Fase 5 — Backend local opcional
+- `backend/` Flask + SQLite + Alembic + FAISS + Ollama (RAG/Rina)
+- `ApiProvider` ativado só se `localhost:5000` responder
+
+### 🔜 Fase 6 — Desktop
+- **Tauri 2** (WebView2 nativo) + backend Python como sidecar
+- Fallback documentado: pywebview
+- Empacotamento: instalador leve (~10 MB)
+
+## Ecossistema
+- ConlangBuilder: referência `C:\Users\ckarm\ColangToolbox` (pós-reestruturação)
+- Integração futura com CosySim via API local
+
