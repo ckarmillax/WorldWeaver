@@ -42,7 +42,7 @@
       "sidecar/worldweaver-backend"
     ],
     "resources": [
-      "sidecar/sidecar-python/**/*"
+      "sidecar/sidecar-python"
     ],
     "shortDescription": "Criador de Mundos Local-First",
     "longDescription": "WorldWeaver é um aplicativo de worldbuilding local-first com IA integrada via Ollama.",
