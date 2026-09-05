@@ -1,9 +1,7 @@
-# Character Creation Studio (Estúdio de Personagem)
+# Estúdio de Criação de Personagem (CharApp)
 
-This directory houses modules, components, and assets related to the 2D character creation studio feature of the WorldWeaver application. Users can design, customize, and manage their 2D character visuals here.
+Módulo de criação de personagens 2D integrado ao WorldWeaver. Permite desenhar, customizar e gerenciar visualmente os personagens do mundo.
 
-**This module is integrated into the main WorldWeaver application.**
+Este módulo é **integrado** ao MainApplication via `CharApp` importado de `../character_creation/char_app/char_App`.
 
-The main application component is `char_App.tsx`, which is now imported and used by `MainApplication.tsx` in the root directory.
-
-Some files related to its standalone operation may still exist within this directory (like `index.html`, `index.tsx`, etc.) for development or legacy purposes, but they are not part of the main application's build.
+Arquivos de operação standalone (`index.html`, `index.tsx`) existem apenas para desenvolvimento legado — **não fazem parte do build principal**.

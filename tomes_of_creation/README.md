@@ -1,14 +1,25 @@
-# Tomes of Creation
+# Tomos da Criação
 
-This directory houses modules, components, and assets related to the "Tomes of Creation" feature of the WorldWeaver application. It's envisioned as a place where users can manage and interact with foundational texts, lore books, or other significant documents within their created worlds.
+Módulo principal de worldbuilding, organizado em 5 Códices com 39 componentes no total.
 
-## Sub-Modules
+## Códices
 
-- **Worlds (`/worlds`)**: Manage the high-level worlds or planes of your universe.
-- **Cartography (`/cartography`)**: Create, manage, and view maps for your worlds.
-- **Calendar (`/calendario`)**: Manage time and events in your worlds.
-- **Biomes**: Define and detail the various ecosystems and environments.
-- **Glossary (`/glossary`)**: Create and manage dictionaries of unique words, terms, and languages for your worlds.
-- **Cultures (`/cultures`)**: Define the customs, traditions, and societal structures of your peoples.
-- **Literary (`/literario`)**: Craft fictional works like poems, short stories, and chronicles for your world.
-- **Monetário (`/monetario`)**: Manage currencies and financial systems.
+| Códice | Pasta | Conteúdo |
+|--------|-------|----------|
+| **Codex Mundus** | `worlds/`, `cartography/`, `calendario/`, `herbario/`, `bestiario/` | Geografia, mapas, tempo, plantas, criaturas |
+| **Codex Culturae** | `cultures/`, `literario/` | Sociedades, obras literárias |
+| **Codex Naturae** | `bestiario/` | Criaturas e fauna |
+| **Codex Arcanum** | `glossary/` | Magia, termos, idiomas |
+| **Codex Artificii** | `monetario/` | Moedas, economia, equipamentos |
+
+## Sub-módulos
+
+- **`worlds/`** — Criação e visualização de mundos
+- **`cartography/`** — Mapas e geografia
+- **`calendario/`** — Calendário, tempo e eventos
+- **`herbario/`** — Plantas, fungos e herbários
+- **`bestiario/`** — Criaturas e fauna
+- **`cultures/`** — Culturas e sociedades
+- **`literario/`** — Obras literárias internas
+- **`glossary/`** — Glossário de termos e idiomas
+- **`monetario/`** — Sistemas monetários

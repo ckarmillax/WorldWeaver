@@ -6,7 +6,7 @@ import type { IDataProvider } from './IDataProvider';
 import { BaseItem } from '../../types';
 
 const DB_NAME = 'worldweaver-data';
-const DB_VERSION = 18; // Incremented version due to new stores
+const DB_VERSION = 19; // Incremented for ColangBuilder stores
 
 export const STORE_NAMES = {
   TOMES: 'tomes',
@@ -29,7 +29,14 @@ export const STORE_NAMES = {
   TIME_SETTINGS: 'timeSettings',
   EVENTS: 'events',
   LITERARY_WORKS: 'literaryWorks',
-  CURRENCIES: 'currencies',
+    CURRENCIES: 'currencies',
+  CONLANG_LANGS: 'conlang_languages',
+  CONLANG_CHAR_GROUPS: 'conlang_char_groups',
+  CONLANG_TRANSFORMS: 'conlang_transforms',
+  CONLANG_SOUND_CHANGES: 'conlang_sound_changes',
+  CONLANG_LEXICON: 'conlang_lexicon',
+  CONLANG_PRESETS: 'conlang_presets',
+  CONLANG_SYNTAX: 'conlang_syntax',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
@@ -53,8 +60,15 @@ const USER_SCOPED_STORES: StoreNameValue[] = [
   STORE_NAMES.PLANTS,
   STORE_NAMES.HERBARIA,
   STORE_NAMES.LITERARY_WORKS,
-  STORE_NAMES.CURRENCIES,
+     STORE_NAMES.CURRENCIES,
   STORE_NAMES.CREATURES,
+  STORE_NAMES.CONLANG_LANGS,
+  STORE_NAMES.CONLANG_CHAR_GROUPS,
+  STORE_NAMES.CONLANG_TRANSFORMS,
+  STORE_NAMES.CONLANG_SOUND_CHANGES,
+  STORE_NAMES.CONLANG_LEXICON,
+  STORE_NAMES.CONLANG_PRESETS,
+  STORE_NAMES.CONLANG_SYNTAX,
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;

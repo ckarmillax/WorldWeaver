@@ -1,9 +1,9 @@
-# Developer Mode
+# Modo Desenvolvedor (DevMode)
 
-This directory is intended to house modules, components, and assets related to Developer Mode features within the WorldWeaver application.
+Ferramentas avançadas para depuração, recursos experimentais e interação com estados internos.
 
-Developer Mode may include:
-- Advanced debugging tools.
-- Access to experimental features.
-- Options for fine-tuning application behavior not available to regular users.
-- UI for interacting with normally hidden or internal states.
+## Recursos
+- Debug de componentes e stores
+- Acesso a funcionalidades experimentais
+- Ferramentas de análise de dados
+- UI para interagir com estados normalmente ocultos

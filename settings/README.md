@@ -1,3 +1,13 @@
-# Settings
+# Módulo Configurações (Codex Config)
 
-This directory contains modules and components related to the application's global settings, such as appearance, account management, data management, language preferences, and more.
+Configurações globais da aplicação: aparência, idioma, gerenciamento de dados e preferências do usuário.
+
+## Componentes
+
+- `SettingsSubMenu.tsx` — menu principal de configurações
+- `LanguageSelectionModal.tsx` — seletor de idioma (mostrado na primeira execução)
+- `AppearanceSettingsModal.tsx` — ajustes de tema e modo escuro
+
+## Integração
+
+`MainApplication → SettingsSubMenu`

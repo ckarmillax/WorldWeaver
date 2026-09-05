@@ -1,8 +1,8 @@
 {
   "name": "WorldWeaver",
-  "version": "1.6.0.8",
+  "version": "2.0.0",
   "description": "WorldWeaver é um aplicativo local-first para escritores, mestres de RPG e criadores de mundos: documentação de lore, personagens, fichas de RPG, jogos de cartas, narrativas interativas e ferramentas criativas — tudo vinculado ao conceito de Mundo.",
   "requestFramePermissions": [],
   "prompt": "",
-  "majorCapabilities": []
+  "majorCapabilities": ["worldbuilding", "character_creation", "rpg_sheets", "tcg_creation", "interactive_narratives", "dice_rolling", "semantic_search", "ai_chat_rag", "local_first", "desktop_tauri"]
 }

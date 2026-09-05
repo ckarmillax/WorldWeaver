@@ -1,3 +1,9 @@
-# RPG System
+# Módulo Sistema RPG (Codex Sistema)
 
-This directory houses modules, components, and assets related to specific RPG systems supported by WorldWeaver. This includes character sheet implementations, system-specific rules, and any related UI elements.
+Integrações com sistemas de RPG específicos — fichas de personagem e regras customizadas.
+
+## Integração
+
+`MainApplication → RPGSystemApp`
+
+> ⚠️ **Importante:** Este módulo é **diferente** do `rpg_sheets/` (menu CRUD leve de fichas). Aqui estão as implementações completas por sistema de RPG.

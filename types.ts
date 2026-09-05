@@ -473,7 +473,8 @@ export type MainApplicationView =
   'dataSheetMenu' |
   'userMenuSubMenu' |
   'userCreator' |
-  'userSelector';
+  'userSelector' |
+  'conlangSubMenu';
 
 export type SettingsOptionKey = 
   'appearance' | 

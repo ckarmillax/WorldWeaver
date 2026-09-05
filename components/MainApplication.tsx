@@ -105,7 +105,7 @@ import { useWidgetManagement } from './hooks/useWidgetManagement';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
-import { STORE_NAMES, initDB, getItemById } from '../utils/db';
+import { STORE_NAMES, initDB, getItemById, getAllItems, updateItem } from '../core/data/IndexedDBProvider';
 
 
 

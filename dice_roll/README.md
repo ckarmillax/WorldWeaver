@@ -1,7 +1,15 @@
-# Dice Roller
+# Módulo Dados de RPG (Codex Aleae)
 
-This directory contains the components and logic for the Dice Roller feature in WorldWeaver.
+Componentes para lançamento de dados e rolagens de RPG.
 
-- **`DiceRollerApp.tsx`**: The main component for the dice rolling interface.
-- **`Die.tsx`**: A component to visually represent a single die and its rolling state.
-- **`diceUtils.ts`**: Contains helper functions and constants related to dice types and rolling logic.
+## Componentes
+
+| Componente | Função |
+|---|---|
+| `DiceRollerApp.tsx` | Interface principal do lançador de dados |
+| `Die.tsx` | Representação visual de um dado individual com animação |
+| `diceUtils.ts` | Funções auxiliares e tipos de dados de dados |
+
+## Integração
+
+- `MainApplication → DiceRollerApp`

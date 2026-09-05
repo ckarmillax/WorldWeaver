@@ -1,11 +1,9 @@
-# Assistente Interativo
+# Módulo Interativo (Codex Interactivus)
 
-Este diretório abrigará módulos, componentes e recursos relacionados à funcionalidade "Assistente Interativo" do aplicativo WorldWeaver.
+Diretório para o **Assistente Interativo** do WorldWeaver — ferramentas e utilitários que auxiliam na criação e organização de conteúdo.
 
-O Assistente Interativo tem como objetivo fornecer ferramentas e utilitários para auxiliar o usuário em diversas tarefas de criação e organização dentro do WorldWeaver.
-
-Funcionalidades futuras podem incluir:
-- Geradores de nomes ou ideias.
-- Ferramentas de auxílio na criação de conteúdo para Tomos ou Personagens.
-- Utilitários para análise e organização de informações do mundo criado.
-- Outras ferramentas que enriqueçam a experiência do usuário.
+## Funcionalidades planejadas
+- Geradores de nomes e ideias
+- Ferramentas de auxílio para criação de Tomos ou Personagens
+- Utilitários de análise e organização de informações do mundo
+- Integração com backend local (Ollama) quando disponível

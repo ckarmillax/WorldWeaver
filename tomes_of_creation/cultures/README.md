@@ -1,11 +1,18 @@
-# Cultures Module
+# Módulo Culturas (Codex Culturae)
 
-This directory contains all components related to the "Cultuário" (Cultuarium) feature within the Tomes of Creation.
+Parte do **Codex Culturae** dentro dos Tomos de Criação. Permite criar e gerenciar culturas com atributos detalhados (clima, tecnologia, religião, arte, culinária, costumes, etc).
 
-## Components:
+## Componentes
 
-*   **`CulturesSubMenu.tsx`**: The main entry point for the Culture module, offering options to create a new culture or view existing ones.
-*   **`CultureCreator.tsx`**: A form component for creating and editing individual cultures, featuring detailed attribute sliders.
-*   **`CultureViewer.tsx`**: A component for browsing, filtering, editing, and deleting created cultures.
-*   **`CultureTooltip.tsx`**: A detail-on-hover component used within the viewer.
-*   **`constants.ts`**: Contains constant definitions for cultural attributes to keep the creator component clean.
+| Componente | Função |
+|---|---|
+| `CulturesSubMenu.tsx` | Ponto de entrada — cria nova cultura ou visualiza existentes |
+| `CultureCreator.tsx` | Formulário de criação/edição com sliders de atributos |
+| `CultureViewer.tsx` | Navegação, filtro e exclusão de culturas |
+| `CultureTooltip.tsx` | Exibição detalhada em hover |
+| `constants.ts` | Constantes de atributos culturais |
+
+## Armazenamento
+
+- **Store:** `CULTURES` (IndexedDB v18)
+- **Integração:** MainApplication → CulturesSubMenu

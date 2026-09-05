@@ -1,11 +1,16 @@
-# App Data Management
+# Módulo Dados (Codex Datos)
 
-This directory contains modules and components related to managing the application's core data. This includes functionalities for:
+Gerencia os dados centrais da aplicação: exportação, importação e limpeza de dados do IndexedDB.
 
--   **Exporting Data**: Creating backups of user-generated content and application state.
--   **Importing Data**: Restoring data from backup files.
--   **Clearing Data**: Removing all application data from the user's browser storage.
+## Componentes
 
-The primary component here is `DataManagementSubMenu.tsx`, which provides the user interface for these operations.
+| Componente | Função |
+|---|---|
+| `DataManagementSubMenu.tsx` | UI para exportar, importar e limpar dados |
+| `crudHooks.ts` | Hooks CRUD genéricos (useGetAllItems, useAddItem, useUpdateItem, useDeleteItem, useGetItemById) |
 
-Additionally, this folder contains `crudHooks.ts`, a utility file providing React hooks to simplify CRUD (Create, Read, Update, Delete) operations with the application's IndexedDB storage. These hooks help manage data fetching, loading states, and errors within components.
+## Armazenamento
+
+- **Provider:** `core/data/IndexedDBProvider` (data layer unificada)
+- **Stores:** todos os módulos via `STORE_NAMES`
+- **Integração:** `MainApplication → DataManagementSubMenu`

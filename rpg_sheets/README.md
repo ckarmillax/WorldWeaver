@@ -1,3 +1,9 @@
-# RPG Sheets
+# RPG Sheets (Menus)
 
-This directory is designated for all modules, components, and assets related to RPG character sheets within the WorldWeaver application. This includes templates for various RPG systems, tools for managing character sheet data, and any UI elements specific to viewing or editing character sheets.
+Menu/CRUD leve de Registros de Personas — **não confundir** com o módulo `rpg_system/` (fichas completas por sistema de RPG).
+
+## Componentes
+
+- **`RPGSheetsMenu.tsx`** — CRUD de registros (criar, listar, excluir)
+- **`RPGSheetsSubMenu.tsx`** — Submenu de navegação
+- **`RPGSheetsIntroScreen.tsx`** <longcat_arg_value>

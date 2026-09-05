@@ -16,17 +16,29 @@ dist-ssr/
 # Dados locais e bancos
 *.db
 *.sqlite
+*.bin
+*.pkl
 app_data/*.db
+backend/data/
+backend/instance/
+backend/logs/
 
 # Ambientes
 venv/
 .venv/
 __pycache__/
+backend/__pycache__/
+backend/services/__pycache__/
+backend/models/__pycache__/
 
 # Ferramentas de IA/assistentes (artefatos locais)
 .chunkhound*
 .aider*
 .cache/
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/Cargo.lock
 
 # SO / editor
 .vscode/*

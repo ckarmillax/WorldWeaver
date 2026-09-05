@@ -1,7 +1,11 @@
-# Herbario Module
+# Herbário
 
-This directory contains components related to the "Herbário" (Herbarium) feature, where users can create and manage collections of plants and fungi for their worlds.
+Criação e gerenciamento de plantas, fungos e coleções botânicas.
 
-## Components:
-- **`HerbarioSubMenu.tsx`**: The main entry point for the module, providing options to navigate to different sections.
-- **`PlantCreator.tsx`**: A form to create and edit individual plants and fungi, detailing their characteristics and associations within the user's world.
+## Componentes
+
+- **`HerbarioSubMenu.tsx`** — Menu de navegação
+- **`PlantCreator.tsx`** — Formulário de criação de plantas/fungos
+- **`HerbariumCreator.tsx`** — Criação de herbários (coleções)
+- **`HerbariumViewer.tsx`** — Visualização de herbários
+- **`HerbariumDetailViewer.tsx`** — Detalhes de um herbário
