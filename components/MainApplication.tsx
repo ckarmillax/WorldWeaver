@@ -286,7 +286,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [sidebarLockedOpen, setSidebarLockedOpen] = useState<boolean>(false);
-  const sidebarCloseTimeoutRef = useRef<number | undefined>();
+  const sidebarCloseTimeoutRef = useRef<number | undefined>(undefined);
 
   const [isTutorialModalOpenFromSidebar, setIsTutorialModalOpenFromSidebar] = useState<boolean>(false);
   
@@ -320,13 +320,13 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const [isCreatureViewerFossilMode, setIsCreatureViewerFossilMode] = useState(false);
 
   const [notification, setNotification] = useState<{type: 'warning' | 'success', messageKey: string} | null>(null);
-  const notificationTimeoutRef = useRef<number | undefined>();
+  const notificationTimeoutRef = useRef<number | undefined>(undefined);
 
   // State for dashboard floating warning
   const [dashboardWarningVisible, setDashboardWarningVisible] = useState<boolean>(false);
   const [dashboardWarningAnimation, setDashboardWarningAnimation] = useState<string>('');
-  const dashboardWarningTimerRef = useRef<number | undefined>();
-  const dashboardWarningFadeOutTimerRef = useRef<number | undefined>();
+  const dashboardWarningTimerRef = useRef<number | undefined>(undefined);
+  const dashboardWarningFadeOutTimerRef = useRef<number | undefined>(undefined);
 
   // New states for RPG System window
   const [isRPGSystemMinimized, setIsRPGSystemMinimized] = useState<boolean>(false);

@@ -83,13 +83,13 @@ const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, t
         const numValue = parseInt(value, 10) || 0;
         const clampedValue = Math.max(1, Math.min(5, numValue));
         
-        const currentAttributes = formData.attributes || {};
+        const currentAttributes: Partial<CreatureAttribute> = formData.attributes || {};
         const oldAttrValue = currentAttributes[attr] || 0;
         const currentPoints = ATTRIBUTE_KEYS.reduce((sum, key) => sum + (currentAttributes[key] || 0), 0);
         const newTotal = currentPoints - oldAttrValue + clampedValue;
 
         if (newTotal <= MAX_ATTRIBUTE_POINTS) {
-            setFormData(prev => ({ ...prev, attributes: { ...prev.attributes, [attr]: clampedValue } }));
+            setFormData(prev => ({ ...prev, attributes: { ...(prev.attributes || {}), [attr]: clampedValue } as Creature['attributes'] }));
         } else {
             setError(translations['creatureCreator.error.pointsExceeded']);
         }

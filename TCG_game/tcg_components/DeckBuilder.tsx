@@ -7,7 +7,7 @@ import Select from './tcg_common/Select';
 import CardPreview from './CardPreview';
 import { GAME_SYSTEMS } from '../tcg_constants';
 import { PlusCircleIcon, TrashIcon } from './icons/HeroIcons';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
+import { ThemeModeStyles } from '../../themes/defaultTheme';
 import Modal from '../../character_creation/char_app/char_components/Modal';
 
 

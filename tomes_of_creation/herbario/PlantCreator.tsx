@@ -3,6 +3,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '../../themes/defaultTheme';
 import { Plant, World, Translations, Herbarium, PlantType } from '../../types';
 import { addItem, getItemById, updateItem, STORE_NAMES } from '../../utils/db';
+import { useGetAllItems } from '../../app_data/crudHooks';
 import { WindowControls } from '../../components/shared/CommonControls';
 import { MaterialFileUploadIcon, MaterialSpaIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
 import ConfirmationModal from '../../components/shared/ConfirmationModal';
@@ -232,7 +233,7 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
 
               <div className="flex justify-end space-x-3 pt-4 border-t" style={{borderColor: 'currentColor'}}>
                 <button type="button" onClick={attemptGoBack} className={currentThemeStyles.secondaryButtonClasses}>{translations['general.cancel']}</button>
-                <button type="submit" className={currentThemeStyles.primaryButtonClasses} disabled={isAdding || isUpdating}>{isAdding || isUpdating ? translations['herbario.plantCreator.savingButton'] : (editingPlantId ? translations['herbario.plantCreator.updateButton'] : translations['herbario.plantCreator.addButton'])}</button>
+                <button type="submit" className={currentThemeStyles.primaryButtonClasses} disabled={isLoading}>{isLoading ? translations['herbario.plantCreator.savingButton'] : (editingPlantId ? translations['herbario.plantCreator.updateButton'] : translations['herbario.plantCreator.addButton'])}</button>
               </div>
             </>
           )}

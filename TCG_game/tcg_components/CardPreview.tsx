@@ -3,7 +3,7 @@ import React, { useState, useRef } from 'react';
 import { Card, CardGameSystem, CardTypeYGO, CardTypeMTG, CardTypeWildfrost, FoilType } from '../tcg_types';
 import { MTG_COLORS } from '../tcg_constants';
 import { StarMaterialIcon, CameraIcon } from './icons/HeroIcons';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { ThemeModeStyles } from '../../themes/defaultTheme'; // Adjusted path
 import { getContrastingTextColor, calculateBrightness } from '../tcg_utils/colorUtils';
 
 

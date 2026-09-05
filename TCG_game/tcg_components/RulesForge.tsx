@@ -4,7 +4,7 @@ import { GameRules } from '../tcg_types';
 import Button from './tcg_common/Button';
 import Input from './tcg_common/Input';
 import TextArea from './tcg_common/TextArea';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { ThemeModeStyles } from '../../themes/defaultTheme'; // Adjusted path
 
 interface RulesForgeProps {
   initialRules: GameRules; // The ruleset being edited, or a blank one

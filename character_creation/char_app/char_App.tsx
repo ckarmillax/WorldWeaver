@@ -77,7 +77,7 @@ export const CharApp: React.FC<CharAppProps> = ({
 
   // Local notification system
   const [notification, setNotification] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(null);
-  const notificationTimeoutRef = useRef<number | undefined>();
+  const notificationTimeoutRef = useRef<number | undefined>(undefined);
 
   const showAppNotification = useCallback((args: { type: 'success' | 'error' | 'info'; text: string }, duration = 5000) => {
       if (notificationTimeoutRef.current) {

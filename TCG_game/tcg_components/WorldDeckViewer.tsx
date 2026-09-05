@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Card, Deck, CardGameSystem } from '../tcg_types';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
+import { ThemeModeStyles } from '../../themes/defaultTheme';
 import Button from './tcg_common/Button';
 import { TrashIcon, PencilAltIcon } from './icons/HeroIcons';
 

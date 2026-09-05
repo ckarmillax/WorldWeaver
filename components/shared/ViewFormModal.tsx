@@ -271,7 +271,7 @@ const ViewFormModal: React.FC<ViewFormModalProps> = ({
           </label>
         );
       case 'sectionTitle':
-        const TitleTag = `h${Math.max(1, Math.min(6, field.config.level || 2)) as 2|3|4|5|6}` as keyof JSX.IntrinsicElements;
+        const TitleTag = `h${Math.max(1, Math.min(6, field.config.level || 2)) as 2|3|4|5|6}` as keyof React.JSX.IntrinsicElements;
         return <TitleTag className={`mt-3 mb-1 font-semibold ${field.config.level === 2 ? 'text-base' : field.config.level === 3 ? 'text-sm' : 'text-xs'} ${themeStyles.dashboardSectionHeaderTextClasses.split(' ').filter(c => !c.startsWith('text-')).join(' ')}`} style={{color: 'inherit'}}>{translations[field.config.textKey || ''] || field.config.text || field.label}</TitleTag>;
       case 'divider':
         return <hr className={`my-2 ${themeStyles.text.startsWith('text-white') ? 'border-gray-600' : 'border-gray-300'}`} />;

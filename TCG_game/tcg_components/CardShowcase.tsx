@@ -1,7 +1,7 @@
 
 import React, { useState, useMemo } from 'react';
 import { Card } from '../tcg_types';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
+import { ThemeModeStyles } from '../../themes/defaultTheme';
 import Input from './tcg_common/Input';
 import Button from './tcg_common/Button';
 import CardPreview from './CardPreview';

@@ -10,7 +10,7 @@ interface SearchResultsDropdownProps {
   onSelectResult: (result: SearchResultItem) => void;
   themeStyles: ThemeModeStyles;
   translations: Translations;
-  dropdownRef: React.RefObject<HTMLDivElement>;
+  dropdownRef: React.RefObject<HTMLDivElement | null>;
   searchTerm: string; // Added searchTerm prop
 }
 

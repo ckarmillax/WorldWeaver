@@ -99,7 +99,7 @@ const UserManual: React.FC<UserManualProps> = ({
   const effectiveContentTextColor = currentThemeStyles.text;
   const contentTextColorIsClass = effectiveContentTextColor.startsWith('text-');
 
-  const proseStyle: React.CSSProperties = {
+  const proseStyle: React.CSSProperties & Record<string, string | undefined> = {
     color: contentTextColorIsClass ? undefined : effectiveContentTextColor,
   };
 
