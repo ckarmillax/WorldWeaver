@@ -14,6 +14,23 @@ export type AIChatResult = {
   tokens?: number;
 };
 
+export interface AIChatResponse {
+  response: string;
+  context_used: boolean;
+  sources: Array<{ id: string; score: number; type: string }>;
+}
+
+export interface AISearchResponse {
+  results: Array<{ id: string; score: number; metadata: Record<string, unknown> }>;
+  count: number;
+}
+
+export interface AIServiceConfig {
+  baseUrl?: string;
+  apiKey?: string;
+  model?: string;
+}
+
 export interface IAService {
   /** Verifica se o backend de IA está acessível (offline → false). */
   isAvailable(): Promise<boolean>;
@@ -23,4 +40,19 @@ export interface IAService {
 
   /** Embeddings para busca semântica (FAISS no backend). */
   embed(texts: string[]): Promise<number[][]>;
+
+  /** Chat simplificado com Rina (RAG). */
+  chatWithRina(message: string, useRag?: boolean): Promise<AIChatResponse>;
+
+  /** Busca semântica FAISS. */
+  search(query: string, topK?: number): Promise<AISearchResponse>;
+
+  /** Indexa um documento no FAISS. */
+  indexDocument(docId: string, text: string, metadata?: Record<string, unknown>): Promise<boolean>;
+
+  /** Estatísticas do backend. */
+  getStats(): Promise<Record<string, unknown>>;
+
+  /** Reseta o cache de disponibilidade (útil após iniciar o backend). */
+  resetAvailability(): void;
 }

@@ -1,0 +1,13 @@
+# Sidecar Python — Dependências para o backend empacotado
+# ========================================================
+
+flask==3.1.1
+flask-cors==5.0.1
+flask-sqlalchemy==3.1.1
+sqlalchemy==2.0.38
+requests==2.32.3
+tenacity==9.0.0
+faiss-cpu==1.10.0
+numpy==2.2.3
+python-dotenv==1.0.1
+pydantic==2.10.6
