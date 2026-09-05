@@ -105,20 +105,17 @@ export function useSearch({
           addResultsFromDB(items[12], 'search.type.map', 'Mapa', null as any, 'mapViewer');
         }
 
-        try {
-          const tcgCards = await tcgLoadDataList<TCGCard>(tcgSTORES.CARDS);
-          if (tcgCards && tcgCards.length > 0) {
-            results.push(...tcgCards
-              .filter(card => card.name?.toLowerCase().startsWith(term))
-              .map(card => ({
-                id: card.id, name: card.name,
-                type: translations['search.type.tcgCard'] || 'Carta TCG',
-                icon: null as any,
-                navigateTo: 'cardWeaverStudio' as MainApplicationView,
-                itemId: card.id, itemObject: card,
-              })));
-          }
-        } catch (_) { /* TCG store may not exist yet */ }
+        if (tcgCards && tcgCards.length > 0) {
+          results.push(...tcgCards
+            .filter(card => card.name?.toLowerCase().startsWith(term))
+            .map(card => ({
+              id: card.id, name: card.name,
+              type: translations['search.type.tcgCard'] || 'Carta TCG',
+              icon: null as any,
+              navigateTo: 'cardWeaverStudio' as MainApplicationView,
+              itemId: card.id, itemObject: card,
+            })));
+        }
 
         staticNavigableItems.forEach(item => {
           if (item.devOnly && !isDevModeActive) return;

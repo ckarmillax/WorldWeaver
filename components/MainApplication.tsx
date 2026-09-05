@@ -101,11 +101,12 @@ import { useDashboardWarning } from './hooks/useDashboardWarning';
 import { useSidebar } from './hooks/useSidebar';
 import { useIntroFlags } from './hooks/useIntroFlags';
 import { useSearch } from './hooks/useSearch';
+import { useWidgetManagement } from './hooks/useWidgetManagement';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
 import { getAllItems as dbGetAllItems, STORE_NAMES, initDB, getItemById } from '../utils/db';
-import { loadDataList as tcgLoadDataList, STORES as tcgSTORES, TCGCard } from '../TCG_game';
+
 
 
 interface MainApplicationProps {
@@ -230,11 +231,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   onAppResetToInitialIntro, 
   areIntrosEnabled,
   toggleIntrosEnabled,
-  // User Manual Global State Props
-  isUserManualGloballyMinimized,
-  setIsUserManualGloballyMinimized,
-  userManualReturnView,
-  setUserManualReturnView,
+  // User Manual Global State Props (managed by useWidgetManagement hook)
   onCloseUserManualCompletelyGlobal,
   // Dice Roller Global State Props
   isDiceRollerMinimized,
@@ -294,13 +291,27 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const { notification, showNotification, dismissNotification } = useAppNotification();
   const dashboardWarning = useDashboardWarning();
 
-  // New states for RPG System window
-  const [isRPGSystemMinimized, setIsRPGSystemMinimized] = useState<boolean>(false);
-  const [rpgSystemReturnView, setRPGSystemReturnView] = useState<MainApplicationView | null>(null);
+  // useWidgetManagement needs navigateTo, so we use a ref to break the circular dependency
+  const navigateToRef = useRef<((view: MainApplicationView, message?: string, associatedViewType?: 'userMenu' | 'formView' | 'tomeSection') => void) | null>(null);
 
-  // New state for User Menu window
-  const [isUserMenuMinimized, setIsUserMenuMinimized] = useState<boolean>(false);
-  const [userMenuReturnView, setUserMenuReturnView] = useState<MainApplicationView | null>(null);
+  const widgets = useWidgetManagement({
+    navigateTo: (view: MainApplicationView, message?: string, associatedViewType?: 'userMenu' | 'formView' | 'tomeSection') => {
+      if (navigateToRef.current) navigateToRef.current(view, message, associatedViewType);
+    },
+    onCloseUserManualCompletelyGlobal,
+  });
+  const isRPGSystemMinimized = widgets.isRPGSystemMinimized;
+  const setIsRPGSystemMinimized = widgets.setIsRPGSystemMinimized;
+  const rpgSystemReturnView = widgets.rpgSystemReturnView;
+  const setRPGSystemReturnView = widgets.setRPGSystemReturnView;
+  const isUserMenuMinimized = widgets.isUserMenuMinimized;
+  const setIsUserMenuMinimized = widgets.setIsUserMenuMinimized;
+  const userMenuReturnView = widgets.userMenuReturnView;
+  const setUserMenuReturnView = widgets.setUserMenuReturnView;
+  const isUserManualGloballyMinimized = widgets.isUserManualGloballyMinimized;
+  const setIsUserManualGloballyMinimized = widgets.setIsUserManualGloballyMinimized;
+  const userManualReturnView = widgets.userManualReturnView;
+  const setUserManualReturnView = widgets.setUserManualReturnView;
 
   // New state for the entire floating widget group
   const [floatingWidgetGroupPosition, setFloatingWidgetGroupPosition] = useState<{ x: number, y: number } | null>(() => {
@@ -362,9 +373,11 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
       });
   }, [setActiveUserProfile, setActiveUserProfileId]);
 
+  const searchRef = useRef<ReturnType<typeof useSearch> | null>(null);
+
   const navigateTo = useCallback((view: MainApplicationView, message?: string, associatedViewType?: 'userMenu' | 'formView' | 'tomeSection') => {
-    setSearchTerm('');
-    setIsSearchResultsVisible(false);
+    searchRef.current?.setSearchTerm('');
+    searchRef.current?.setIsSearchResultsVisible(false);
 
     if (view === 'dashboard' && currentView !== 'dashboard') {
         dashboardWarning.showWarning();
@@ -412,8 +425,8 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   
 
   const handleSelectSearchResult = (result: SearchResultItem) => {
-    setSearchTerm(''); 
-    setIsSearchResultsVisible(false); 
+    searchRef.current?.setSearchTerm(''); 
+    searchRef.current?.setIsSearchResultsVisible(false); 
   
     const staticItem = result.itemObject as StaticSearchableItemInternal | undefined;
     if (staticItem?.specialAction) {
@@ -525,24 +538,6 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   }, [shouldNavigateToTutorial, onTutorialNavigationComplete, navigateTo]);
   
 
-  const search = useSearch({
-    activeUserId,
-    translations,
-    staticNavigableItems,
-    isDevModeActive,
-  });
-
-  // Aliases para manter compatibilidade com o JSX existente
-  const searchTerm = search.searchTerm;
-  const setSearchTerm = search.setSearchTerm;
-  const searchResults = search.searchResults;
-  const isSearchLoading = search.isSearchLoading;
-  const isSearchResultsVisible = search.isSearchResultsVisible;
-  const setIsSearchResultsVisible = search.setIsSearchResultsVisible;
-  const searchInputRef = search.searchInputRef;
-  const searchResultsRef = search.searchResultsRef;
-  const handleSearchBlur = search.handleSearchBlur;
-
   const toggleThemeMode = () => {
     onSetThemeMode(themeMode === 'light' ? 'dark' : 'light');
   };
@@ -629,7 +624,16 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
             break;
     }
   }, [navigateTo]);
-  
+
+  // === HOOK DE BUSCA (extraído para useSearch) ===
+  const search = useSearch({
+    activeUserId,
+    translations,
+    staticNavigableItems: staticNavigableItems as any,
+    isDevModeActive,
+  });
+  searchRef.current = search;
+
   const handleBestiarioNavigation = useCallback((view: 'creatureCreator' | 'creatureViewer', isFossilMode: boolean = false) => {
     if (view === 'creatureViewer') {
       setIsCreatureViewerFossilMode(isFossilMode);
@@ -904,27 +908,27 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
                 <MaterialSearchIcon />
               </div>
               <input
-                ref={searchInputRef}
+                ref={search.searchInputRef}
                 type="search"
                 name="global-search"
                 id="global-search"
                 className={`${currentThemeStyles.searchInputClasses} focus:ring-offset-[${currentThemeStyles.searchInputFocusRingOffset || currentThemeStyles.bodyBg}] w-full`}
                 placeholder={translations['general.searchPlaceholder'] || "Buscar..."}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onFocus={() => setIsSearchResultsVisible(searchTerm.trim() !== '' || isSearchLoading || searchResults.length > 0)}
-                onBlur={handleSearchBlur}
+                value={search.searchTerm}
+                onChange={(e) => search.setSearchTerm(e.target.value)}
+                onFocus={() => search.setIsSearchResultsVisible(search.searchTerm.trim() !== '' || search.isSearchLoading || search.searchResults.length > 0)}
+                onBlur={search.handleSearchBlur}
                 aria-label={translations['general.searchPlaceholder'] || "Buscar em WorldWeaver"}
               />
-               {isSearchResultsVisible && (
+               {search.isSearchResultsVisible && (
                 <SearchResultsDropdown
-                  dropdownRef={searchResultsRef}
-                  results={searchResults}
-                  isLoading={isSearchLoading}
+                  dropdownRef={search.searchResultsRef}
+                  results={search.searchResults}
+                  isLoading={search.isSearchLoading}
                   onSelectResult={handleSelectSearchResult}
                   themeStyles={currentThemeStyles}
                   translations={translations}
-                  searchTerm={searchTerm}
+                  searchTerm={search.searchTerm}
                 />
               )}
             </div>
