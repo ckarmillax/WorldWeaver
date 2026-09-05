@@ -97,6 +97,9 @@ import { SettingsSubMenu, LanguageSelectionModal } from '../settings';
 import { DataManagementSubMenu } from '../app_data';
 import { DataSheetMenu } from '../data_sheet';
 import { useAppNotification } from './hooks/useAppNotification';
+import { useDashboardWarning } from './hooks/useDashboardWarning';
+import { useSidebar } from './hooks/useSidebar';
+import { useIntroFlags } from './hooks/useIntroFlags';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
@@ -254,18 +257,23 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const [userMenuSuccessMessage, setUserMenuSuccessMessage] = useState<string | null>(null);
   const [tomeSectionSuccessMessage, setTomeSectionSuccessMessage] = useState<string | null>(null);
   
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
-  const [sidebarLockedOpen, setSidebarLockedOpen] = useState<boolean>(false);
-  const sidebarCloseTimeoutRef = useRef<number | undefined>(undefined);
+  const sidebar = useSidebar();
 
   const [isTutorialModalOpenFromSidebar, setIsTutorialModalOpenFromSidebar] = useState<boolean>(false);
-  
-  const [isTcgIntroActive, setIsTcgIntroActive] = useState<boolean>(false);
-  const [isTomesIntroActive, setIsTomesIntroActive] = useState<boolean>(false);
-  const [isCharacterIntroActive, setIsCharacterIntroActive] = useState<boolean>(false);
-  const [isRPGSheetsIntroActive, setIsRPGSheetsIntroActive] = useState<boolean>(false);
-  const [isInteractiveBookIntroActive, setIsInteractiveBookIntroActive] = useState<boolean>(false);
-  const [isFormsIntroActive, setIsFormsIntroActive] = useState<boolean>(false);
+  const introFlags = useIntroFlags();
+  // Aliases para manter compatibilidade com o JSX existente (setters são estáveis do hook)
+  const isTcgIntroActive = introFlags.isTcgIntroActive;
+  const isTomesIntroActive = introFlags.isTomesIntroActive;
+  const isCharacterIntroActive = introFlags.isCharacterIntroActive;
+  const isRPGSheetsIntroActive = introFlags.isRPGSheetsIntroActive;
+  const isInteractiveBookIntroActive = introFlags.isInteractiveBookIntroActive;
+  const isFormsIntroActive = introFlags.isFormsIntroActive;
+  const setIsTcgIntroActive = introFlags.setIsTcgIntroActive;
+  const setIsTomesIntroActive = introFlags.setIsTomesIntroActive;
+  const setIsCharacterIntroActive = introFlags.setIsCharacterIntroActive;
+  const setIsRPGSheetsIntroActive = introFlags.setIsRPGSheetsIntroActive;
+  const setIsInteractiveBookIntroActive = introFlags.setIsInteractiveBookIntroActive;
+  const setIsFormsIntroActive = introFlags.setIsFormsIntroActive;
 
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
   const [isSearchLoading, setIsSearchLoading] = useState<boolean>(false);
@@ -290,12 +298,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const [isCreatureViewerFossilMode, setIsCreatureViewerFossilMode] = useState(false);
 
   const { notification, showNotification, dismissNotification } = useAppNotification();
-
-  // State for dashboard floating warning
-  const [dashboardWarningVisible, setDashboardWarningVisible] = useState<boolean>(false);
-  const [dashboardWarningAnimation, setDashboardWarningAnimation] = useState<string>('');
-  const dashboardWarningTimerRef = useRef<number | undefined>(undefined);
-  const dashboardWarningFadeOutTimerRef = useRef<number | undefined>(undefined);
+  const dashboardWarning = useDashboardWarning();
 
   // New states for RPG System window
   const [isRPGSystemMinimized, setIsRPGSystemMinimized] = useState<boolean>(false);
@@ -370,22 +373,9 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
     setIsSearchResultsVisible(false);
 
     if (view === 'dashboard' && currentView !== 'dashboard') {
-        if(dashboardWarningTimerRef.current) clearTimeout(dashboardWarningTimerRef.current);
-        if(dashboardWarningFadeOutTimerRef.current) clearTimeout(dashboardWarningFadeOutTimerRef.current);
-        
-        setDashboardWarningVisible(true);
-        setDashboardWarningAnimation('animate-fade-in-scale-up');
-        
-        dashboardWarningTimerRef.current = window.setTimeout(() => {
-            setDashboardWarningAnimation('animate-modal-close');
-            dashboardWarningFadeOutTimerRef.current = window.setTimeout(() => {
-                setDashboardWarningVisible(false);
-            }, 300); // Corresponds to animation duration
-        }, 5700); // Total display time approx 6s
-    } else if (view !== 'dashboard' && dashboardWarningVisible) {
-        if (dashboardWarningTimerRef.current) clearTimeout(dashboardWarningTimerRef.current);
-        if (dashboardWarningFadeOutTimerRef.current) clearTimeout(dashboardWarningFadeOutTimerRef.current);
-        setDashboardWarningVisible(false);
+        dashboardWarning.showWarning();
+    } else if (view !== 'dashboard' && dashboardWarning.dashboardWarningVisible) {
+        dashboardWarning.hideWarning();
     }
 
     // If we are navigating away from editing the *active* user's profile, we should refetch it.
@@ -416,15 +406,8 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
       setTomeSectionSuccessMessage(null);
     }
 
-    if (view !== MODULE_VIEWS_CONFIG.cardWeaver.entry) setIsTcgIntroActive(false);
-    if (getModuleGroup(view) !== 'tomes') setIsTomesIntroActive(false);
-    if (getModuleGroup(view) !== 'characters') { 
-        setIsCharacterIntroActive(false); 
-    }
-    if (getModuleGroup(view) !== 'rpgSheets') setIsRPGSheetsIntroActive(false);
-    if (getModuleGroup(view) !== 'interactiveBook') setIsInteractiveBookIntroActive(false);
-    if (getModuleGroup(view) !== 'forms') setIsFormsIntroActive(false);
-  }, [currentView, editingUserProfileId, activeUserId, fetchActiveUserProfile, setUserManualReturnView, setIsUserManualGloballyMinimized, dashboardWarningVisible]);
+    introFlags.resetIntrosForView(view);
+  }, [currentView, editingUserProfileId, activeUserId, fetchActiveUserProfile, setUserManualReturnView, setIsUserManualGloballyMinimized, dashboardWarning, introFlags]);
 
   useEffect(() => {
     if (shouldNavigateToTutorial) {
@@ -953,47 +936,12 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
    }, [setTomeSectionSuccessMessage]);
 
 
-  const handleSidebarButtonClick = () => {
-    if (sidebarCloseTimeoutRef.current) window.clearTimeout(sidebarCloseTimeoutRef.current); 
-    if (isSidebarOpen) { 
-      setIsSidebarOpen(false);
-      setSidebarLockedOpen(false); 
-    } else { 
-      setIsSidebarOpen(true);
-      setSidebarLockedOpen(true); 
-    }
-  };
-
-  const handleSidebarButtonMouseEnter = () => {
-    if (sidebarCloseTimeoutRef.current) window.clearTimeout(sidebarCloseTimeoutRef.current);
-    if (!sidebarLockedOpen) {
-        setIsSidebarOpen(true);
-    }
-  };
-  
-  const handleSidebarButtonMouseLeave = () => {
-    if (!sidebarLockedOpen) {
-      sidebarCloseTimeoutRef.current = window.setTimeout(() => {
-        setIsSidebarOpen(false);
-      }, 300); 
-    }
-  };
-  
-  const handleSidebarContentMouseEnter = () => {
-    if (sidebarCloseTimeoutRef.current) window.clearTimeout(sidebarCloseTimeoutRef.current);
-  };
-  
-  const handleSidebarContentMouseLeave = () => {
-    if (!sidebarLockedOpen) {
-      setIsSidebarOpen(false);
-    }
-  };
-  
-  const handleSidebarExplicitClose = () => { 
-    setIsSidebarOpen(false);
-    setSidebarLockedOpen(false);
-    if (sidebarCloseTimeoutRef.current) window.clearTimeout(sidebarCloseTimeoutRef.current);
-  };
+  const handleSidebarButtonClick = sidebar.handleSidebarButtonClick;
+  const handleSidebarButtonMouseEnter = sidebar.handleSidebarButtonMouseEnter;
+  const handleSidebarButtonMouseLeave = sidebar.handleSidebarButtonMouseLeave;
+  const handleSidebarContentMouseEnter = sidebar.handleSidebarContentMouseEnter;
+  const handleSidebarContentMouseLeave = sidebar.handleSidebarContentMouseLeave;
+  const handleSidebarExplicitClose = sidebar.handleSidebarExplicitClose;
 
   const isFullScreenView = 
     currentView === 'tutorialPlayer' || 
@@ -1022,7 +970,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
     <div className={mainContentContainerClasses} style={mainContentContainerStyles}>
       {!isFullScreenView && (
         <Sidebar 
-            isOpen={isSidebarOpen} 
+            isOpen={sidebar.isSidebarOpen} 
             onClose={handleSidebarExplicitClose}
             userProfile={activeUserProfile} 
             themeStyles={currentThemeStyles}
@@ -1041,7 +989,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
       )}
 
       {!isFullScreenView && (
-        <header className={`${currentThemeStyles.headerClasses} ${isSidebarOpen ? 'md:pr-[280px]' : ''} transition-all duration-300 ease-in-out`}>
+        <header className={`${currentThemeStyles.headerClasses} ${sidebar.isSidebarOpen ? 'md:pr-[280px]' : ''} transition-all duration-300 ease-in-out`}>
           <div className="max-w-7xl mx-auto flex items-stretch justify-between">
             <div className="flex items-stretch space-x-1 sm:space-x-2">
               <button
@@ -1099,8 +1047,8 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
                 onMouseEnter={handleSidebarButtonMouseEnter}
                 onMouseLeave={handleSidebarButtonMouseLeave}
                 className={`${currentThemeStyles.secondaryButtonClasses} flex justify-center items-center`}
-                aria-label={isSidebarOpen ? (translations['sidebar.closeMenu'] || "Fechar Menu Lateral") : (translations['sidebar.openMenu'] || "Abrir Menu Lateral")}
-                title={isSidebarOpen ? (translations['sidebar.closeMenu'] || "Fechar Menu Lateral") : (translations['sidebar.openMenu'] || "Abrir Menu Lateral")}
+                aria-label={sidebar.isSidebarOpen ? (translations['sidebar.closeMenu'] || "Fechar Menu Lateral") : (translations['sidebar.openMenu'] || "Abrir Menu Lateral")}
+                title={sidebar.isSidebarOpen ? (translations['sidebar.closeMenu'] || "Fechar Menu Lateral") : (translations['sidebar.openMenu'] || "Abrir Menu Lateral")}
               >
                 <MaterialMenuIcon />
               </button>
@@ -1109,7 +1057,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
         </header>
       )}
 
-      <main className={`w-full ${isFullScreenView ? 'p-0' : 'max-w-5xl p-4 sm:p-6 lg:p-8'} flex-grow ${isSidebarOpen && !isFullScreenView ? 'md:pr-[280px]' : ''} transition-all duration-300 ease-in-out overflow-y-auto custom-scrollbar`}>
+      <main className={`w-full ${isFullScreenView ? 'p-0' : 'max-w-5xl p-4 sm:p-6 lg:p-8'} flex-grow ${sidebar.isSidebarOpen && !isFullScreenView ? 'md:pr-[280px]' : ''} transition-all duration-300 ease-in-out overflow-y-auto custom-scrollbar`}>
         
         {currentView === 'dashboard' && (
           <div className={currentThemeStyles.cardClasses}>
@@ -1119,12 +1067,12 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
                 <StarIcon className={`w-3.5 h-3.5 ${currentThemeStyles.cardTitleBarIconColorClass}`} />
             </div>
             <div className={`p-5 sm:p-6`}>
-              {dashboardWarningVisible && (
+              {dashboardWarning.dashboardWarningVisible && (
                   <div 
                       className={`relative mb-6 p-3 rounded-lg shadow-lg flex items-center text-sm text-center
                                   bg-yellow-400/80 dark:bg-yellow-600/80 text-black dark:text-white 
                                   border border-yellow-500 dark:border-yellow-700
-                                  ${dashboardWarningAnimation}`}
+                                  ${dashboardWarning.dashboardWarningAnimation}`}
                       role="status"
                   >
                       <MaterialInfoIcon className="w-5 h-5 mr-3 flex-shrink-0" />
