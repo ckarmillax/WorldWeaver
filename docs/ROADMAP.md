@@ -50,10 +50,9 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 - `utils/db.ts` virou shim de compatibilidade — zero imports quebrados
 - Removidos órfãos: `components/CharacterCreator.tsx` (duplicata), `MapCreator.tsx`
 - typecheck 0 erros, build ✓, dev server HTTP 200 ✓
-- **Pendente:** extrair hooks restantes do MainApplication (106 KB): busca
-  (entrelaçada com JSX — exige mover `staticNavigableItems` primeiro), timers do
-  dashboard warning, navegação; reativar noUnusedLocals gradualmente
-- **Parte 4:** hook `components/hooks/useAppNotification.ts` extraído ✅ (`ddaa290`)
+- **Parte 5:** 5 hooks extraídos ✅ (`useAppNotification`, `useDashboardWarning`,
+  `useSidebar`, `useIntroFlags`, `useSearch`) — MainApplication reduzido ~103KB → ~96KB
+- **Pendente:** reativar noUnusedLocals gradualmente
 
 ### 🔜 Fase 4 — Design System (visual consistente, cores originais)
 - Tokens unificados por tema (raio, sombra, espaçamento, tipografia)
