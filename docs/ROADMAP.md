@@ -36,20 +36,20 @@ Ponto de restauração: tag `v1.6.0.8-original`.
 - tsconfig: `noUnusedLocals/Parameters` desativados (ruído pré-existente de ~234 avisos;
   reativar incrementalmente durante a Fase 3)
 
-### 🚧 Fase 3 — Arquitetura em módulos (commit `52c695c` — parte 1 concluída)
+### 🚧 Fase 3 — Arquitetura em módulos (partes 1 e 2 concluídas — `52c695c`, `d683877`)
 ```
 core/data/IDataProvider.ts        # interface única de persistência ✅
 core/data/IndexedDBProvider.ts    # movida verbatim de utils/db.ts ✅ (mesma DB v18)
 core/data/index.ts                # porta pública; seleção dinâmica na Fase 5 ✅
 core/ai/AIService.ts              # contrato IA local (Ollama/RAG, Fase 5) ✅
-rpg_sheets/index.ts               # porta pública ✅ (RPGSheetsMenu ≠ rpg_system)
-rpg_system/index.ts               # porta pública ✅
-TCG_game/index.ts                 # porta pública ✅
 ```
+Portas públicas (`index.ts`) criadas e consumidas pelo `MainApplication`:
+rpg_sheets ✅ rpg_system ✅ TCG_game ✅ usermenu ✅ tutorial_mode ✅
+dice_roll ✅ interactive ✅ interactive_book ✅ settings ✅ app_data ✅
 - `utils/db.ts` virou shim de compatibilidade — zero imports quebrados
+- Removidos órfãos: `components/CharacterCreator.tsx` (duplicata), `MapCreator.tsx`
 - typecheck 0 erros, build ✓, dev server HTTP 200 ✓
-- **Pendente:** portas de usermenu, dice_roll, interactive_book, tutorial_mode,
-  settings; migrar imports do MainApplication para as portas; extrair hooks do
+- **Pendente:** portas de tomes_of_creation e data_sheet; extrair hooks do
   MainApplication (106 KB) módulo a módulo; reativar noUnusedLocals gradualmente
 
 ### 🔜 Fase 4 — Design System (visual consistente, cores originais)
