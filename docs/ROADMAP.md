@@ -36,7 +36,7 @@ Ponto de restauração: tag `v1.6.0.8-original`.
 - tsconfig: `noUnusedLocals/Parameters` desativados (ruído pré-existente de ~234 avisos;
   reativar incrementalmente durante a Fase 3)
 
-### 🚧 Fase 3 — Arquitetura em módulos (partes 1–3 concluídas — `52c695c`, `d683877`, `9dbb7e9`)
+### 🚧 Fase 3 — Arquitetura em módulos (partes 1–4 concluídas — até `ddaa290`)
 ```
 core/data/IDataProvider.ts        # interface única de persistência ✅
 core/data/IndexedDBProvider.ts    # movida verbatim de utils/db.ts ✅ (mesma DB v18)
@@ -50,8 +50,10 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 - `utils/db.ts` virou shim de compatibilidade — zero imports quebrados
 - Removidos órfãos: `components/CharacterCreator.tsx` (duplicata), `MapCreator.tsx`
 - typecheck 0 erros, build ✓, dev server HTTP 200 ✓
-- **Pendente:** extrair hooks do MainApplication (106 KB) módulo a módulo;
-  reativar noUnusedLocals gradualmente
+- **Pendente:** extrair hooks restantes do MainApplication (106 KB): busca
+  (entrelaçada com JSX — exige mover `staticNavigableItems` primeiro), timers do
+  dashboard warning, navegação; reativar noUnusedLocals gradualmente
+- **Parte 4:** hook `components/hooks/useAppNotification.ts` extraído ✅ (`ddaa290`)
 
 ### 🔜 Fase 4 — Design System (visual consistente, cores originais)
 - Tokens unificados por tema (raio, sombra, espaçamento, tipografia)
