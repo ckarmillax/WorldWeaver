@@ -54,13 +54,15 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
   `useSidebar`, `useIntroFlags`, `useSearch`) — MainApplication reduzido ~103KB → ~96KB
 - **Pendente:** reativar noUnusedLocals gradualmente
 
-### 🚧 Fase 4 — Design System (em andamento)
-- ✅ Tokens unificados criados (`core/design/tokens.ts`): raio, sombra, tipografia, espaçamento, transições, z-index
-- ✅ Tema de tokens `defaultDesignTokens` baseado no estilo retro do defaultTheme
-- ✅ `core/design/index.ts` — porta pública
-- 🔜 Componentes de UI base (Button, Card, Modal, Input) consumindo tokens
-- 🔜 Micro-interações (framer-motion), estados de loading/vazio, texturas CSS
-- 🔜 Aplicação gradual por módulo — nunca altera o visual existente, apenas unifica padrões
+### ✅ Fase 4 — Design System (concluída)
+- ✅ Tokens unificados (`core/design/tokens.ts`): raio, sombra, tipografia, espaçamento, transições, z-index
+- ✅ `defaultDesignTokens` baseado no estilo retro do defaultTheme
+- ✅ Componentes UI base (`components/ui/`): Button, Card, Input, Modal — todos consumindo tokens
+- ✅ Micro-interações (`framer-motion`): PageTransition, FadeIn, StaggerChildren
+- ✅ Estados visuais: Skeleton (loading), EmptyState (listas vazias), Spinner, Toast (notificação animada)
+- ✅ Texturas CSS por tema: grain, scanlines, parchment, paper, glitch, bokeh, fog, stars, pumpkin, slime, lace, magic
+- ✅ `core/design/textures.ts` + `textures.css` + `components/ui/TextureOverlay.tsx`
+- 🔜 Aplicação gradual por módulo — nunca altera o visual existente, apenas unifica padrões (próxima sessão)
 
 ### 🔜 Fase 5 — Backend local opcional
 - `backend/` Flask + SQLite + Alembic + FAISS + Ollama (RAG/Rina)
