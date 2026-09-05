@@ -54,9 +54,13 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
   `useSidebar`, `useIntroFlags`, `useSearch`) — MainApplication reduzido ~103KB → ~96KB
 - **Pendente:** reativar noUnusedLocals gradualmente
 
-### 🔜 Fase 4 — Design System (visual consistente, cores originais)
-- Tokens unificados por tema (raio, sombra, espaçamento, tipografia)
-- Micro-interações (framer-motion), estados de loading/vazio, texturas CSS
+### 🚧 Fase 4 — Design System (em andamento)
+- ✅ Tokens unificados criados (`core/design/tokens.ts`): raio, sombra, tipografia, espaçamento, transições, z-index
+- ✅ Tema de tokens `defaultDesignTokens` baseado no estilo retro do defaultTheme
+- ✅ `core/design/index.ts` — porta pública
+- 🔜 Componentes de UI base (Button, Card, Modal, Input) consumindo tokens
+- 🔜 Micro-interações (framer-motion), estados de loading/vazio, texturas CSS
+- 🔜 Aplicação gradual por módulo — nunca altera o visual existente, apenas unifica padrões
 
 ### 🔜 Fase 5 — Backend local opcional
 - `backend/` Flask + SQLite + Alembic + FAISS + Ollama (RAG/Rina)
