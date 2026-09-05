@@ -1,0 +1,26 @@
+# WorldWeaver Backend — Dependências Python
+# ==========================================
+
+# Framework web
+flask==3.1.1
+flask-cors==5.0.1
+flask-sqlalchemy==3.1.1
+sqlalchemy==2.0.38
+
+# Banco de dados
+alembic==1.14.1
+
+# IA local (Ollama)
+requests==2.32.3
+tenacity==9.0.0
+
+# Busca semântica (FAISS)
+faiss-cpu==1.10.0
+numpy==2.2.3
+
+# Utilitários
+python-dotenv==1.0.1
+pydantic==2.10.6
+
+# Desenvolvimento (opcional)
+pytest==8.3.4
