@@ -65,43 +65,22 @@ import { WindowControls } from './shared/CommonControls';
 import MinimizedWidgetGroup from './shared/MinimizedWidgetGroup';
 import { UserMenuApp } from '../usermenu';
 import { TCGStudioApp } from '../TCG_game';
-import TomesSubMenu from '../tomes_of_creation/TomesSubMenu';
+import {
+  TomesSubMenu,
+  WorldsSubMenu, WorldCreator, WorldViewer,
+  CartografarioSubMenu, MapCreator, MapViewer,
+  CalendarioSubMenu, CalendarCreator, CalendarViewer,
+  TimeCreator, TimeViewer, EventCreator, EventViewer, ChronologicalEventViewer,
+  EcossistarioSubMenu,
+  HerbarioSubMenu, PlantCreator, HerbariumCreator, HerbariumViewer, HerbariumDetailViewer,
+  LiterarioSubMenu, ObraCreator, ObraViewer,
+  MonetarioSubMenu, CurrencyCreator, CurrencyViewer,
+  BiomesSubMenu, BiomeCreator, BiomeViewer,
+  GlossarySubMenu, GlossaryCreator, GlossaryViewer,
+  CulturesSubMenu, CultureCreator, CultureViewer,
+  BestiarioSubMenu, CreatureCreator, CreatureViewer,
+} from '../tomes_of_creation';
 import TomesExplorer from './TomesExplorer'; 
-import WorldsSubMenu from '../tomes_of_creation/worlds/WorldsSubMenu'; 
-import WorldCreator from '../tomes_of_creation/worlds/WorldCreator';
-import WorldViewer from '../tomes_of_creation/worlds/WorldViewer';
-import CartografarioSubMenu from '../tomes_of_creation/cartography/CartografarioSubMenu';
-import MapCreator from '../tomes_of_creation/cartography/MapCreator';
-import MapViewer from '../tomes_of_creation/cartography/MapViewer';
-import CalendarioSubMenu from '../tomes_of_creation/calendario/CalendarioSubMenu';
-import CalendarCreator from '../tomes_of_creation/calendario/CalendarCreator';
-import CalendarViewer from '../tomes_of_creation/calendario/CalendarViewer';
-import TimeCreator from '../tomes_of_creation/calendario/TimeCreator';
-import TimeViewer from '../tomes_of_creation/calendario/TimeViewer';
-import EventCreator from '../tomes_of_creation/calendario/EventCreator';
-import EventViewer from '../tomes_of_creation/calendario/EventViewer';
-import ChronologicalEventViewer from '../tomes_of_creation/calendario/ChronologicalEventViewer';
-import EcossistarioSubMenu from '../tomes_of_creation/EcossistarioSubMenu';
-import HerbarioSubMenu from '../tomes_of_creation/herbario/HerbarioSubMenu';
-import PlantCreator from '../tomes_of_creation/herbario/PlantCreator';
-import HerbariumCreator from '../tomes_of_creation/herbario/HerbariumCreator';
-import HerbariumViewer from '../tomes_of_creation/herbario/HerbariumViewer';
-import HerbariumDetailViewer from '../tomes_of_creation/herbario/HerbariumDetailViewer';
-import LiterarioSubMenu from '../tomes_of_creation/literario/LiterarioSubMenu';
-import ObraCreator from '../tomes_of_creation/literario/ObraCreator';
-import ObraViewer from '../tomes_of_creation/literario/ObraViewer';
-import MonetarioSubMenu from '../tomes_of_creation/monetario/MonetarioSubMenu';
-import CurrencyCreator from '../tomes_of_creation/monetario/CurrencyCreator';
-import CurrencyViewer from '../tomes_of_creation/monetario/CurrencyViewer';
-import BiomesSubMenu from '../tomes_of_creation/BiomesSubMenu'; 
-import BiomeCreator from '../tomes_of_creation/BiomeCreator';   
-import BiomeViewer from '../tomes_of_creation/BiomeViewer';     
-import GlossarySubMenu from '../tomes_of_creation/glossary/GlossarySubMenu';
-import GlossaryCreator from '../tomes_of_creation/glossary/GlossaryCreator';
-import GlossaryViewer from '../tomes_of_creation/glossary/GlossaryViewer';
-import CulturesSubMenu from '../tomes_of_creation/cultures/CulturesSubMenu';
-import CultureCreator from '../tomes_of_creation/cultures/CultureCreator';
-import CultureViewer from '../tomes_of_creation/cultures/CultureViewer';
 import CharacterCreator from '../character_creation/CharacterCreator';
 import CharacterSubMenu from '../character_creation/CharacterSubMenu';
 import { CharApp } from '../character_creation/char_app/char_App'; // Import Character Studio App
@@ -116,15 +95,12 @@ import { DiceRollerApp } from '../dice_roll';
 import { RPGSystemApp } from '../rpg_system';
 import { SettingsSubMenu, LanguageSelectionModal } from '../settings';
 import { DataManagementSubMenu } from '../app_data';
-import DataSheetMenu from '../data_sheet/DataSheetMenu';
+import { DataSheetMenu } from '../data_sheet';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
 import { getAllItems as dbGetAllItems, STORE_NAMES, initDB, getItemById } from '../utils/db';
 import { loadDataList as tcgLoadDataList, STORES as tcgSTORES, TCGCard } from '../TCG_game';
-import BestiarioSubMenu from '../tomes_of_creation/bestiario/BestiarioSubMenu';
-import CreatureCreator from '../tomes_of_creation/bestiario/CreatureCreator';
-import CreatureViewer from '../tomes_of_creation/bestiario/CreatureViewer';
 
 
 interface MainApplicationProps {
@@ -1593,7 +1569,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
           <BiomeCreator
             currentThemeStyles={currentThemeStyles}
             translations={translations}
-            onGoBack={(message) => navigateTo('biomesSubMenu', message, 'tomeSection')}
+            onGoBack={(message?: string) => navigateTo('biomesSubMenu', message, 'tomeSection')}
             activeUserId={activeUserId}
             editingBiomeId={editingBiomeId}
           />
