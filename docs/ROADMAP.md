@@ -36,7 +36,7 @@ Ponto de restauração: tag `v1.6.0.8-original`.
 - tsconfig: `noUnusedLocals/Parameters` desativados (ruído pré-existente de ~234 avisos;
   reativar incrementalmente durante a Fase 3)
 
-### 🚧 Fase 3 — Arquitetura em módulos (partes 1 e 2 concluídas — `52c695c`, `d683877`)
+### 🚧 Fase 3 — Arquitetura em módulos (partes 1–3 concluídas — `52c695c`, `d683877`, `9dbb7e9`)
 ```
 core/data/IDataProvider.ts        # interface única de persistência ✅
 core/data/IndexedDBProvider.ts    # movida verbatim de utils/db.ts ✅ (mesma DB v18)
@@ -46,11 +46,12 @@ core/ai/AIService.ts              # contrato IA local (Ollama/RAG, Fase 5) ✅
 Portas públicas (`index.ts`) criadas e consumidas pelo `MainApplication`:
 rpg_sheets ✅ rpg_system ✅ TCG_game ✅ usermenu ✅ tutorial_mode ✅
 dice_roll ✅ interactive ✅ interactive_book ✅ settings ✅ app_data ✅
+tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 - `utils/db.ts` virou shim de compatibilidade — zero imports quebrados
 - Removidos órfãos: `components/CharacterCreator.tsx` (duplicata), `MapCreator.tsx`
 - typecheck 0 erros, build ✓, dev server HTTP 200 ✓
-- **Pendente:** portas de tomes_of_creation e data_sheet; extrair hooks do
-  MainApplication (106 KB) módulo a módulo; reativar noUnusedLocals gradualmente
+- **Pendente:** extrair hooks do MainApplication (106 KB) módulo a módulo;
+  reativar noUnusedLocals gradualmente
 
 ### 🔜 Fase 4 — Design System (visual consistente, cores originais)
 - Tokens unificados por tema (raio, sombra, espaçamento, tipografia)
