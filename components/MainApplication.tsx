@@ -1,4 +1,4 @@
-
+﻿
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { AppTheme, ThemeModeStyles } from '../themes/defaultTheme';
@@ -100,6 +100,7 @@ import { useAppNotification } from './hooks/useAppNotification';
 import { useDashboardWarning } from './hooks/useDashboardWarning';
 import { useSidebar } from './hooks/useSidebar';
 import { useIntroFlags } from './hooks/useIntroFlags';
+import { useSearch } from './hooks/useSearch';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
@@ -245,7 +246,6 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
 }) => {
   const [currentView, setCurrentView] = useState<MainApplicationView>('dashboard');
   const [previousView, setPreviousView] = useState<MainApplicationView | null>('dashboard');
-  const [searchTerm, setSearchTerm] = useState<string>('');
   const [isAppearanceModalOpen, setIsAppearanceModalOpen] = useState<boolean>(false);
   const [isLanguageModalOpen, setIsLanguageModalOpen] = useState<boolean>(false);
   
@@ -274,12 +274,6 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const setIsRPGSheetsIntroActive = introFlags.setIsRPGSheetsIntroActive;
   const setIsInteractiveBookIntroActive = introFlags.setIsInteractiveBookIntroActive;
   const setIsFormsIntroActive = introFlags.setIsFormsIntroActive;
-
-  const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
-  const [isSearchLoading, setIsSearchLoading] = useState<boolean>(false);
-  const [isSearchResultsVisible, setIsSearchResultsVisible] = useState<boolean>(false);
-  const searchInputRef = useRef<HTMLInputElement>(null);
-  const searchResultsRef = useRef<HTMLDivElement>(null);
 
   const [editingBiomeId, setEditingBiomeId] = useState<number | null>(null);
   const [editingPlantId, setEditingPlantId] = useState<number | null>(null);
@@ -531,130 +525,24 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   }, [shouldNavigateToTutorial, onTutorialNavigationComplete, navigateTo]);
   
 
-  useEffect(() => {
-    const handler = window.setTimeout(async () => {
-      if (searchTerm.trim() === '') {
-        setSearchResults([]);
-        if (document.activeElement !== searchInputRef.current) {
-            setIsSearchResultsVisible(false);
-        }
-        return;
-      }
-      setIsSearchLoading(true);
-      setIsSearchResultsVisible(true);
+  const search = useSearch({
+    activeUserId,
+    translations,
+    staticNavigableItems,
+    isDevModeActive,
+  });
 
-      const results: SearchResultItem[] = [];
-      const term = searchTerm.toLowerCase();
+  // Aliases para manter compatibilidade com o JSX existente
+  const searchTerm = search.searchTerm;
+  const setSearchTerm = search.setSearchTerm;
+  const searchResults = search.searchResults;
+  const isSearchLoading = search.isSearchLoading;
+  const isSearchResultsVisible = search.isSearchResultsVisible;
+  const setIsSearchResultsVisible = search.setIsSearchResultsVisible;
+  const searchInputRef = search.searchInputRef;
+  const searchResultsRef = search.searchResultsRef;
+  const handleSearchBlur = search.handleSearchBlur;
 
-      const addResultsFromDB = (items: any[], typeLabelKey: string, defaultTypeLabel: string, icon: React.ReactNode, navigateToView: MainApplicationView, idField: string = 'id', nameField: string = 'name', descFields: string[] = []) => {
-        items.forEach(item => {
-            if (!item || !item[nameField]) return;
-            const nameMatch = item[nameField].toLowerCase().startsWith(term);
-            
-            if (nameMatch) {
-                results.push({
-                    id: item[idField],
-                    name: item[nameField],
-                    type: translations[typeLabelKey] || defaultTypeLabel,
-                    icon: icon,
-                    navigateTo: navigateToView,
-                    itemId: item[idField],
-                    itemObject: item,
-                });
-            }
-        });
-      };
-
-      try {
-        const profiles = await dbGetAllItems<UserProfile>(STORE_NAMES.USER_PROFILES, null);
-        addResultsFromDB(profiles, 'search.type.userProfile', 'Perfil de Usuário', <MaterialAccountCircleIcon className="w-4 h-4" />, 'userCreator', 'id', 'name', ['nickname', 'bio']);
-
-        if (activeUserId) {
-          const [tomes, worlds, biomes, cultures, characters, rpgSheets, interactiveBooks, forms, glossaryEntries, calendars, timeSettings, events, maps, plants, herbaria, obras, customAttrs, creatures] = await Promise.all([
-             dbGetAllItems<Tome>(STORE_NAMES.TOMES, activeUserId),
-             dbGetAllItems<World>(STORE_NAMES.WORLDS, activeUserId),
-             dbGetAllItems<Biome>(STORE_NAMES.BIOMES, activeUserId),
-             dbGetAllItems<Culture>(STORE_NAMES.CULTURES, activeUserId),
-             dbGetAllItems<Character>(STORE_NAMES.CHARACTERS, activeUserId),
-             dbGetAllItems<RPGSheet>(STORE_NAMES.RPGSHEETS, activeUserId),
-             dbGetAllItems<InteractiveBook>(STORE_NAMES.INTERACTIVE_BOOKS, activeUserId),
-             dbGetAllItems<FormFile>(STORE_NAMES.FORMS, activeUserId),
-             dbGetAllItems<GlossaryEntry>(STORE_NAMES.GLOSSARY_ENTRIES, activeUserId),
-             dbGetAllItems<Calendar>(STORE_NAMES.CALENDARS, activeUserId),
-             dbGetAllItems<TimeSetting>(STORE_NAMES.TIME_SETTINGS, activeUserId),
-             dbGetAllItems<Event>(STORE_NAMES.EVENTS, activeUserId),
-             dbGetAllItems<MapItem>(STORE_NAMES.MAPS, activeUserId),
-             dbGetAllItems<Plant>(STORE_NAMES.PLANTS, activeUserId),
-             dbGetAllItems<Herbarium>(STORE_NAMES.HERBARIA, activeUserId),
-             dbGetAllItems<Obra>(STORE_NAMES.LITERARY_WORKS, activeUserId),
-             dbGetAllItems<CustomCulturalAttribute>(STORE_NAMES.CUSTOM_CULTURAL_ATTRIBUTES, activeUserId),
-             dbGetAllItems<Creature>(STORE_NAMES.CREATURES, activeUserId),
-          ]);
-          
-          addResultsFromDB(tomes, 'search.type.tome', 'Tomo', <MaterialMenuBookIcon className="w-4 h-4" />, 'tomesSubMenu', 'id', 'name', ['description']);
-          addResultsFromDB(worlds, 'search.type.world', 'Mundo', <MaterialPublicIcon className="w-4 h-4" />, 'worldViewer', 'id', 'name', ['mainLore', 'fundamentalLaws']);
-          addResultsFromDB(biomes, 'search.type.biome', 'Bioma', <MaterialForestIcon className="w-4 h-4" />, 'biomeViewer', 'id', 'name', ['characteristics']);
-          addResultsFromDB(cultures, 'search.type.culture', 'Cultura', <MaterialGroupsIcon className="w-4 h-4" />, 'cultureViewer', 'id', 'name', ['summary']);
-          addResultsFromDB(characters, 'search.type.character', 'Personagem', <MaterialAssignmentIcon className="w-4 h-4" />, 'characterSubMenu');
-          addResultsFromDB(rpgSheets, 'search.type.rpgSheet', 'Ficha de RPG', <MaterialAssignmentIcon className="w-4 h-4" />, 'rpgSheetsSubMenu');
-          addResultsFromDB(interactiveBooks, 'search.type.interactiveBook', 'Livro Interativo', <MaterialAutoStoriesIcon className="w-4 h-4" />, 'interactiveBookSubMenu', 'id', 'name', ['summary']);
-          addResultsFromDB(forms, 'search.type.form', 'Formulário', <MaterialDescriptionIcon className="w-4 h-4" />, 'formsSubMenu');
-          addResultsFromDB(glossaryEntries, 'search.type.glossaryEntry', 'Entrada de Glossário', <MaterialMenuBookIcon className="w-4 h-4" />, 'glossaryViewer', 'id', 'name', ['meaning', 'description']);
-          addResultsFromDB(calendars, 'search.type.calendar', 'Calendário', <MaterialCalendarMonthIcon className="w-4 h-4" />, 'calendarViewer', 'id', 'name', ['description']);
-          addResultsFromDB(timeSettings, 'search.type.timeSetting', 'Configuração de Tempo', <MaterialCalendarMonthIcon className="w-4 h-4" />, 'timeViewer', 'id', 'name', ['additionalInfo']);
-          addResultsFromDB(events, 'search.type.event', 'Evento', <MaterialEventIcon className="w-4 h-4" />, 'eventViewer', 'id', 'name', ['description', 'occurrenceDescription']);
-          addResultsFromDB(maps, 'search.type.map', 'Mapa', <MaterialMapIcon className="w-4 h-4" />, 'mapViewer', 'id', 'name', ['description']);
-          addResultsFromDB(plants, 'search.type.plant', 'Planta/Fungo', <MaterialGrassIcon className="w-4 h-4" />, 'herbarioSubMenu', 'id', 'name', ['characteristics']);
-          addResultsFromDB(herbaria, 'search.type.herbarium', 'Herbário', <MaterialFilterVintageIcon className="w-4 h-4" />, 'herbariumViewer', 'id', 'name', ['description']);
-          addResultsFromDB(obras, 'search.type.literaryWork', 'Obra Literária', <MaterialHistoryEduIcon className="w-4 h-4" />, 'obraViewer', 'id', 'name', ['description']);
-          addResultsFromDB(customAttrs, 'search.type.customCulturalAttribute', 'Atributo Cultural', <MaterialEditIcon className="w-4 h-4" />, 'culturesSubMenu');
-          addResultsFromDB(creatures, 'search.type.creature', 'Criatura', <MaterialPetsIcon className="w-4 h-4" />, 'creatureViewer', 'id', 'name', ['description']);
-        }
-
-        const tcgCards = await tcgLoadDataList<TCGCard>(tcgSTORES.CARDS);
-        addResultsFromDB(tcgCards, 'search.type.tcgCard', 'Carta de TCG', <MaterialStyleIcon className="w-4 h-4" />, 'cardWeaverStudio', 'id', 'name', ['effectText', 'flavorText']);
-
-        staticNavigableItems.forEach(staticItem => {
-          if (staticItem.devOnly && !isDevModeActive) return;
-
-          const itemName = translations[staticItem.nameKey] || staticItem.defaultName;
-          
-          if (itemName.toLowerCase().startsWith(term)) {
-            results.push({
-              id: staticItem.id,
-              name: itemName,
-              type: translations[staticItem.typeKey] || staticItem.defaultType,
-              icon: staticItem.icon,
-              navigateTo: staticItem.navigateTo,
-              itemId: staticItem.id, 
-              itemObject: staticItem.specialAction ? staticItem : undefined 
-            });
-          }
-        });
-
-      } catch (e) {
-        console.error("Search error:", e);
-        setSearchResults([]); 
-      }
-
-      setSearchResults(results.slice(0, 20)); 
-      setIsSearchLoading(false);
-      setIsSearchResultsVisible(true);
-
-    }, 300); 
-
-    return () => window.clearTimeout(handler);
-  }, [searchTerm, activeUserId, translations, staticNavigableItems, isDevModeActive]);
-
-  const handleSearchBlur = () => {
-    window.setTimeout(() => {
-      if (searchResultsRef.current && !searchResultsRef.current.contains(document.activeElement) && 
-          searchInputRef.current && document.activeElement !== searchInputRef.current) {
-        setIsSearchResultsVisible(false);
-      }
-    }, 150); 
-  };
-  
   const toggleThemeMode = () => {
     onSetThemeMode(themeMode === 'light' ? 'dark' : 'light');
   };
