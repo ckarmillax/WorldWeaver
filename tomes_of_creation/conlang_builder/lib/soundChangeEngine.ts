@@ -80,7 +80,7 @@ function interpretFromAndTo(input: string, charGroupMap: CharGroupMap): (string 
     const q = unit[0];
     const charGroup = charGroupMap[q];
     if (charGroup !== undefined) {
-      fromTo += "[^\" + escapeRegexp(charGroup.run) + \"]\" + unit.slice(1);
+      fromTo += "[^" + escapeRegexp(charGroup.run) + "]" + unit.slice(1);
     } else {
       fromTo += negate + unit;
     }

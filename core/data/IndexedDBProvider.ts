@@ -37,6 +37,8 @@ export const STORE_NAMES = {
   CONLANG_LEXICON: 'conlang_lexicon',
   CONLANG_PRESETS: 'conlang_presets',
   CONLANG_SYNTAX: 'conlang_syntax',
+  CHAR_CUSTOM_PARTS: 'char_custom_parts',
+  CHAR_SAVED_CONFIGS: 'char_saved_configs',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
@@ -69,6 +71,8 @@ const USER_SCOPED_STORES: StoreNameValue[] = [
   STORE_NAMES.CONLANG_LEXICON,
   STORE_NAMES.CONLANG_PRESETS,
   STORE_NAMES.CONLANG_SYNTAX,
+  STORE_NAMES.CHAR_CUSTOM_PARTS,
+  STORE_NAMES.CHAR_SAVED_CONFIGS,
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;

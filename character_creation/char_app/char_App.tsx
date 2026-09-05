@@ -1,9 +1,9 @@
 
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { Layer, CharacterPart, SavedCharacterConfiguration, PartCategory, SavedLayer } from './char_types';
+import { Layer, CharacterPart, SavedCharacterConfiguration, PartCategory, SavedLayer } from '../../core/types/character';
 import { DEFAULT_PARTS, PREVIEW_WIDTH, PREVIEW_HEIGHT, PART_CATEGORIES_ORDER, generateUUID } from './char_constants';
-import { db, addCustomPartToDB, getCustomPartsFromDB, mapCustomPartToCharacterPart, saveCharacterToDB, getAllSavedCharactersFromDB, deleteCharacterFromDB, deleteCustomPartFromDB, updateCustomPartImage } from './char_services/db';
+import { addCustomPartToDB, getCustomPartsFromDB, mapCustomPartToCharacterPart, saveCharacterToDB, getAllSavedCharactersFromDB, deleteCharacterFromDB, deleteCustomPartFromDB, updateCustomPartImage } from '../../core/services/CharacterDataService';
 import CharacterPreview from './char_components/CharacterPreview';
 import PartSelector from './char_components/PartSelector';
 import PartImporter from './char_components/PartImporter';

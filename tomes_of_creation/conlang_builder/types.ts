@@ -6,7 +6,8 @@
 
 // ==================== Idioma ====================
 export interface Language {
-  id: string;
+  id?: number;                   // chave numérica autoincrementada (IndexedDB)
+  slug: string;                  // identificador estável (UUID) para referência em grafo/FAISS
   worldId: number | null;
   name: string;
   displayName: string;
@@ -19,7 +20,7 @@ export interface Language {
 }
 
 // ==================== Character Groups ====================
-export type GroupType = 'consonant' | 'vowel' | 'diphthong' | 'custom';
+export type GroupType = 'consonant' | 'vowel' | 'diphthong' | 'liquid' | 'custom';
 
 export interface CharacterGroup {
   id: string;
@@ -80,6 +81,7 @@ export interface WordGenConfig {
   languageId: string;
   maxWordLength: number;          // 2-15 sílabas
   monosyllableRate: number;       // 0-100%
+  characterGroupDropoff: number;  // 0-100% chance de caractere não aparecer
   maxSyllables: number;           // 2-15
   capitalizeWords: boolean;
   sentencesPerText: number;       // 5-100
