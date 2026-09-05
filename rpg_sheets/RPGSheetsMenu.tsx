@@ -4,9 +4,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '../themes/defaultTheme';
 import { RPGSheet, Translations } from '../types'; 
 import { addItem, getAllItems, deleteItem, STORE_NAMES } from '../utils/db';
-import { WindowControls } from './shared/CommonControls';
-import { MaterialInfoIcon } from './shared/MaterialIcons'; // Added
+import { WindowControls } from '../components/shared/CommonControls';
+import { MaterialInfoIcon } from '../components/shared/MaterialIcons';
 
+/**
+ * RPGSheetsMenu — menu/CRUD leve de Registros de Personas.
+ * NÃO confundir com o módulo `rpg_system/` (fichas completas por sistema).
+ */
 interface RPGSheetsProps {
   currentThemeStyles: ThemeModeStyles;
   translations: Translations; 

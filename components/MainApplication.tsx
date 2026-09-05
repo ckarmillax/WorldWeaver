@@ -105,7 +105,7 @@ import CultureViewer from '../tomes_of_creation/cultures/CultureViewer';
 import CharacterCreator from '../character_creation/CharacterCreator';
 import CharacterSubMenu from '../character_creation/CharacterSubMenu';
 import { CharApp } from '../character_creation/char_app/char_App'; // Import Character Studio App
-import RPGSheets from './RPGSheets';
+import RPGSheets from '../rpg_sheets/RPGSheetsMenu';
 import RPGSheetsSubMenu from '../rpg_sheets/RPGSheetsSubMenu'; 
 import InteractiveBookEditor from './InteractiveBookEditor';
 import InteractiveBookSubMenu from '../interactive_book/InteractiveBookSubMenu';
