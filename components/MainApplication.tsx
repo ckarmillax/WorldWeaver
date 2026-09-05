@@ -96,6 +96,7 @@ import { RPGSystemApp } from '../rpg_system';
 import { SettingsSubMenu, LanguageSelectionModal } from '../settings';
 import { DataManagementSubMenu } from '../app_data';
 import { DataSheetMenu } from '../data_sheet';
+import { useAppNotification } from './hooks/useAppNotification';
 import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
 import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
 import SearchResultsDropdown from './SearchResultsDropdown';
@@ -288,8 +289,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   const [editingCreatureId, setEditingCreatureId] = useState<number | null>(null);
   const [isCreatureViewerFossilMode, setIsCreatureViewerFossilMode] = useState(false);
 
-  const [notification, setNotification] = useState<{type: 'warning' | 'success', messageKey: string} | null>(null);
-  const notificationTimeoutRef = useRef<number | undefined>(undefined);
+  const { notification, showNotification, dismissNotification } = useAppNotification();
 
   // State for dashboard floating warning
   const [dashboardWarningVisible, setDashboardWarningVisible] = useState<boolean>(false);
@@ -337,15 +337,6 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
   
   const activeUserId = useMemo(() => activeUserProfile?.id || null, [activeUserProfile]);
 
-  const showNotification = useCallback((args: {type: 'warning' | 'success', messageKey: string}) => {
-      if (notificationTimeoutRef.current) {
-        window.clearTimeout(notificationTimeoutRef.current);
-      }
-      setNotification({ type: args.type, messageKey: args.messageKey });
-      notificationTimeoutRef.current = window.setTimeout(() => {
-          setNotification(null);
-      }, 8000); // 8 seconds for the warning message to be read
-  }, []);
 
   const handleSaveClick = () => {
       // Since IndexedDB saves are transactional and happen on each operation,
@@ -1929,7 +1920,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
           role="status" aria-live="polite">
           {notification.type === 'success' ? <MaterialCheckCircleIcon className="w-5 h-5 mr-2 flex-shrink-0" /> : <MaterialInfoIcon className="w-5 h-5 mr-2 flex-shrink-0" />}
           <p>{translations[notification.messageKey] || notification.messageKey}</p>
-          <button onClick={() => setNotification(null)} className="ml-4 p-1 rounded-full hover:bg-black/10">
+          <button onClick={dismissNotification} className="ml-4 p-1 rounded-full hover:bg-black/10">
             <MaterialCloseIcon className="w-4 h-4"/>
           </button>
         </div>
