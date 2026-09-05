@@ -140,7 +140,7 @@ export function useSearch({
       }
     }, 300);
     return () => window.clearTimeout(handler);
-  }, [searchTerm, activeUserId, translations, staticNavigableItems, isDevModeActive]);
+  }, [searchTerm, activeUserId, translations, staticNavigableItems, isDevModeActive, tcgCards]);
 
   const handleSearchBlur = useCallback(() => {
     window.setTimeout(() => {
