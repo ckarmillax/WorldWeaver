@@ -1,16 +1,16 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialCreateNewFolderIcon,
   MaterialLocalLibraryIcon,
   MaterialInfoIcon,
-} from '../components/shared/MaterialIcons';
-import { InteractiveBookIntroPhaseType, ThemeName, ThemeMode, Translations } from '../types'; // Added Translations
-import InteractiveBookIntroScreen from './InteractiveBookIntroScreen';
-import SimpleTooltip from '../components/shared/SimpleTooltip';
+} from '@/components/shared/MaterialIcons';
+import { InteractiveBookIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import InteractiveBookIntroScreen from '@/interactive_book/InteractiveBookIntroScreen';
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
 
 interface InteractiveBookSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

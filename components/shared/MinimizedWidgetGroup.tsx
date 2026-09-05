@@ -1,10 +1,10 @@
 
 // components/shared/MinimizedWidgetGroup.tsx
 import React, { useRef, useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations } from '../../types';
-import { MaterialMenuBookIcon, MaterialDiceIcon, MaterialRPGSystemIcon, MaterialAccountCircleIcon, MaterialCloseIcon } from './MaterialIcons';
-import { tailwindColorToHex, getContrastingTextColor } from '../../utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialMenuBookIcon, MaterialDiceIcon, MaterialRPGSystemIcon, MaterialAccountCircleIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons';
+import { tailwindColorToHex, getContrastingTextColor } from '@/utils/colorUtils';
 
 interface MinimizedWidgetGroupProps {
   isManualMinimized: boolean;

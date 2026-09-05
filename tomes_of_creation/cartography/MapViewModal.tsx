@@ -1,9 +1,9 @@
 
 // tomes_of_creation/cartography/MapViewModal.tsx
 import React, { useEffect, useState } from 'react';
-import { MapViewModalProps } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon } from '../../components/shared/MaterialIcons';
+import { MapViewModalProps } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon } from '@/components/shared/MaterialIcons';
 
 const ANIMATION_DURATION = 300;
 

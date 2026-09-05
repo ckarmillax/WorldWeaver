@@ -1,5 +1,5 @@
 // themes/cyberpunkWorldTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // --- Color Palette (Cyberpunk World) ---
 const cyberPrimaryCyan = '#00FFFF'; // Bright Cyan

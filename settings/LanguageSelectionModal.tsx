@@ -1,10 +1,10 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialTranslateIcon } from '../components/shared/MaterialIcons';
-import { Translations, LanguageDisplayNames as LanguageDisplayNamesType } from '../types'; // Use LanguageDisplayNamesType or ensure LanguageDisplayNames from types.ts
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialTranslateIcon } from '@/components/shared/MaterialIcons';
+import { Translations, LanguageDisplayNames as LanguageDisplayNamesType } from '@/types'; // Use LanguageDisplayNamesType or ensure LanguageDisplayNames from types.ts
 
 interface LanguageSelectionModalProps {
   isOpen: boolean;

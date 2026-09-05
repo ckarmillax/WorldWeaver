@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { TomesIntroPhaseType } from '../types'; // Adjusted path relative to types.ts
-import { ThemeModeStyles } from '../themes/defaultTheme'; // Adjusted path relative to themes
-import { ThemeName, ThemeMode } from '../types'; // Adjusted path relative to types.ts
-import { LoadingSpinner } from '../components/shared/LoadingSpinner'; // Import from shared location
+import { TomesIntroPhaseType } from '@/types'; // Adjusted path relative to types.ts
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path relative to themes
+import { ThemeName, ThemeMode } from '@/types'; // Adjusted path relative to types.ts
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import from shared location
 
 interface TomesIntroScreenProps {
   currentPhase: TomesIntroPhaseType;

@@ -1,4 +1,4 @@
-import { Card, Deck, LoreEntry, InteractiveStory, GameRules } from '../tcg_types';
+import { Card, Deck, LoreEntry, InteractiveStory, GameRules } from '@/TCG_game/tcg_types';
 
 const DB_NAME = 'CardWeaverDB';
 const DB_VERSION = 2; // Incremented from 1 for schema change

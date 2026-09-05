@@ -1,10 +1,10 @@
 
 
 import React from 'react';
-import { RPGSheetsIntroPhaseType, Translations } from '../types';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { ThemeName, ThemeMode } from '../types';
-import { LoadingSpinner } from '../components/shared/LoadingSpinner'; // Import from shared location
+import { RPGSheetsIntroPhaseType, Translations } from '@/types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { ThemeName, ThemeMode } from '@/types';
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import from shared location
 
 interface RPGSheetsIntroScreenProps {
   currentPhase: RPGSheetsIntroPhaseType;

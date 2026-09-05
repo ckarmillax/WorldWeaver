@@ -1,18 +1,18 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Card, CardGameSystem, CardTypeYGO, CardTypeMTG, CardTypeCustom, CardTypeWildfrost, CardRarity, CardType, FoilType } from '../tcg_types';
-import CardPreview from './CardPreview';
-import Button from './tcg_common/Button';
-import Input from './tcg_common/Input';
-import TextArea from './tcg_common/TextArea';
-import Select from './tcg_common/Select';
-import ColorPicker from './tcg_common/ColorPicker';
-import { GAME_SYSTEMS, YGO_CARD_TYPES, MTG_CARD_TYPES, CUSTOM_CARD_TYPES, WILDFROST_CARD_TYPES, CARD_RARITIES, YGO_ATTRIBUTES, YGO_MONSTER_TYPES_SAMPLE, MTG_COLORS, WILDFROST_TRIBES_SAMPLE } from '../tcg_constants';
-import { PlusCircleIcon } from './icons/HeroIcons';
-import { getContrastingTextColor } from '../tcg_utils/colorUtils';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import { Translations } from '../../types';
+import { Card, CardGameSystem, CardTypeYGO, CardTypeMTG, CardTypeCustom, CardTypeWildfrost, CardRarity, CardType, FoilType } from '@/TCG_game/tcg_types';
+import CardPreview from '@/TCG_game/tcg_components/CardPreview';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import Input from '@/TCG_game/tcg_components/tcg_common/Input';
+import TextArea from '@/TCG_game/tcg_components/tcg_common/TextArea';
+import Select from '@/TCG_game/tcg_components/tcg_common/Select';
+import ColorPicker from '@/TCG_game/tcg_components/tcg_common/ColorPicker';
+import { GAME_SYSTEMS, YGO_CARD_TYPES, MTG_CARD_TYPES, CUSTOM_CARD_TYPES, WILDFROST_CARD_TYPES, CARD_RARITIES, YGO_ATTRIBUTES, YGO_MONSTER_TYPES_SAMPLE, MTG_COLORS, WILDFROST_TRIBES_SAMPLE } from '@/TCG_game/tcg_constants';
+import { PlusCircleIcon } from '@/TCG_game/tcg_components/icons/HeroIcons';
+import { getContrastingTextColor } from '@/TCG_game/tcg_utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import { Translations } from '@/types';
 
 
 interface CardCreatorProps {

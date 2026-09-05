@@ -1,13 +1,13 @@
 // tomes_of_creation/BiomeViewer.tsx
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Biome, Translations } from '../types';
-import { getAllItems, deleteItem, STORE_NAMES } from '../utils/db';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialNaturePeopleIcon, MaterialTerrainIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '../components/shared/MaterialIcons';
-import ConfirmationModal from '../components/shared/ConfirmationModal';
-import Tooltip from '../components/shared/Tooltip';
-import { calculateBrightness, tailwindColorToHex } from '../utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Biome, Translations } from '@/types';
+import { getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialNaturePeopleIcon, MaterialTerrainIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import Tooltip from '@/components/shared/Tooltip';
+import { calculateBrightness, tailwindColorToHex } from '@/utils/colorUtils';
 
 
 interface BiomeViewerProps {

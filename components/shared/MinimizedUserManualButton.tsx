@@ -1,9 +1,9 @@
 
 import React, { useRef } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations } from '../../types';
-import { MaterialMenuBookIcon, MaterialCloseIcon } from './MaterialIcons';
-import { tailwindColorToHex, getContrastingTextColor } from '../../utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialMenuBookIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons';
+import { tailwindColorToHex, getContrastingTextColor } from '@/utils/colorUtils';
 
 interface MinimizedUserManualButtonProps {
   onRestore: () => void;

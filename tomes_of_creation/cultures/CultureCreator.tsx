@@ -2,16 +2,16 @@
 
 // tomes_of_creation/cultures/CultureCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { World, Culture, Translations, CustomCulturalAttribute, CulturalCharacteristicKey } from '../../types';
-import { useGetAllItems, useAddItem, useUpdateItem, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES, getItemById } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialGroupsIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import { ATTRIBUTE_DEFINITIONS, CULTURAL_CHARACTERISTIC_KEYS } from './constants';
-import CustomAttributeModal from './CustomAttributeModal';
-import CustomAttributeManager from './CustomAttributeManager';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { World, Culture, Translations, CustomCulturalAttribute, CulturalCharacteristicKey } from '@/types';
+import { useGetAllItems, useAddItem, useUpdateItem, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES, getItemById } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialGroupsIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import { ATTRIBUTE_DEFINITIONS, CULTURAL_CHARACTERISTIC_KEYS } from '@/tomes_of_creation/cultures/constants';
+import CustomAttributeModal from '@/tomes_of_creation/cultures/CustomAttributeModal';
+import CustomAttributeManager from '@/tomes_of_creation/cultures/CustomAttributeManager';
 
 
 interface UnifiedAttributeDefinition {

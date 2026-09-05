@@ -1,9 +1,9 @@
 // tomes_of_creation/cartography/CartografarioSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialMapIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '../../components/shared/MaterialIcons';
-import { Translations, CartografarioSubMenuOptionKey } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialMapIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons';
+import { Translations, CartografarioSubMenuOptionKey } from '@/types';
 
 interface CartografarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import type { MainApplicationView, SearchResultItem, Translations, UserProfile, Tome, World, Biome, Culture, Character, RPGSheet, InteractiveBook, FormFile, GlossaryEntry, Calendar, TimeSetting, Event, MapItem, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '../../types';
-import { getAllItems as dbGetAllItems, STORE_NAMES } from '../../utils/db';
-import { loadDataList as tcgLoadDataList, STORES as tcgSTORES, TCGCard } from '../../TCG_game';
+import type { MainApplicationView, SearchResultItem, Translations, UserProfile, Tome, World, Biome, Culture, Character, RPGSheet, InteractiveBook, FormFile, GlossaryEntry, Calendar, TimeSetting, Event, MapItem, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/types';
+import { getAllItems as dbGetAllItems, STORE_NAMES } from '@/utils/db';
+import { loadDataList as tcgLoadDataList, STORES as tcgSTORES, TCGCard } from '@/TCG_game';
 
 interface StaticSearchableItemInternal {
   id: string;

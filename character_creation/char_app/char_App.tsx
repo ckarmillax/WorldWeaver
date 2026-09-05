@@ -1,22 +1,22 @@
 
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { Layer, CharacterPart, SavedCharacterConfiguration, PartCategory, SavedLayer } from '../../core/types/character';
-import { DEFAULT_PARTS, PREVIEW_WIDTH, PREVIEW_HEIGHT, PART_CATEGORIES_ORDER, generateUUID } from './char_constants';
-import { addCustomPartToDB, getCustomPartsFromDB, mapCustomPartToCharacterPart, saveCharacterToDB, getAllSavedCharactersFromDB, deleteCharacterFromDB, deleteCustomPartFromDB, updateCustomPartImage } from '../../core/services/CharacterDataService';
-import CharacterPreview from './char_components/CharacterPreview';
-import PartSelector from './char_components/PartSelector';
-import PartImporter from './char_components/PartImporter';
-import Toolbar from './char_components/Toolbar';
-import Modal from './char_components/Modal';
-import LayersPanel from './char_components/LayersPanel';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import Input from './char_components/tcg_common/Input';
-import Button from './char_components/tcg_common/Button';
-import { MaterialInfoIcon, MaterialCheckCircleIcon, MaterialCloseIcon } from '../../components/shared/MaterialIcons';
+import { Layer, CharacterPart, SavedCharacterConfiguration, PartCategory, SavedLayer } from '@/core/types/character';
+import { DEFAULT_PARTS, PREVIEW_WIDTH, PREVIEW_HEIGHT, PART_CATEGORIES_ORDER, generateUUID } from '@/character_creation/char_app/char_constants';
+import { addCustomPartToDB, getCustomPartsFromDB, mapCustomPartToCharacterPart, saveCharacterToDB, getAllSavedCharactersFromDB, deleteCharacterFromDB, deleteCustomPartFromDB, updateCustomPartImage } from '@/core/services/CharacterDataService';
+import CharacterPreview from '@/character_creation/char_app/char_components/CharacterPreview';
+import PartSelector from '@/character_creation/char_app/char_components/PartSelector';
+import PartImporter from '@/character_creation/char_app/char_components/PartImporter';
+import Toolbar from '@/character_creation/char_app/char_components/Toolbar';
+import Modal from '@/character_creation/char_app/char_components/Modal';
+import LayersPanel from '@/character_creation/char_app/char_components/LayersPanel';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import Input from '@/character_creation/char_app/char_components/tcg_common/Input';
+import Button from '@/character_creation/char_app/char_components/tcg_common/Button';
+import { MaterialInfoIcon, MaterialCheckCircleIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons';
 
 
 interface CharAppProps {

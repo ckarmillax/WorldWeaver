@@ -2,13 +2,13 @@
 
 // tomes_of_creation/calendario/TimeCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { TimeSetting, Calendar, World, Translations } from '../../types';
-import { useGetAllItems } from '../../app_data/crudHooks';
-import { STORE_NAMES, getItemById, addItem, updateItem } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialScheduleIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { TimeSetting, Calendar, World, Translations } from '@/types';
+import { useGetAllItems } from '@/app_data/crudHooks';
+import { STORE_NAMES, getItemById, addItem, updateItem } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialScheduleIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface TimeCreatorProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,22 +1,22 @@
 
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { Card, Deck, LoreEntry, InteractiveStory, GameRules, ActiveTab, TCGIntroPhaseType, CardGameSystem, CardRarity, CardTypeCustom, FoilType } from './tcg_types';
-import { APP_TITLE } from './tcg_constants';
-import CardCreator from './tcg_components/CardCreator';
-import DeckBuilder from './tcg_components/DeckBuilder';
-import RulesForge from './tcg_components/RulesForge';
-import CardShowcase from './tcg_components/CardShowcase'; 
-import WorldDeckViewer from './tcg_components/WorldDeckViewer';
-import { putItem, deleteItem, loadDataList, STORES, saveDataList } from './tcg_services/indexedDBService';
-import { CogIcon, PencilAltIcon, CollectionIcon, BookOpenIcon, AdjustmentsIcon, CreditCardIcon, TrashIcon } from './tcg_components/icons/HeroIcons'; 
-import { MaterialCheckCircleIcon as CheckCircleIcon, MaterialPublicIcon, MaterialInfoIcon } from '../components/shared/MaterialIcons';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import TCGIntroScreen from './tcg_intro';
-import { ThemeName, ThemeMode, Translations } from '../types'; 
-import { WindowControls } from '../components/shared/CommonControls';
-import ConfirmationModal from '../components/shared/ConfirmationModal';
-import Modal from '../character_creation/char_app/char_components/Modal';
+import { Card, Deck, LoreEntry, InteractiveStory, GameRules, ActiveTab, TCGIntroPhaseType, CardGameSystem, CardRarity, CardTypeCustom, FoilType } from '@/TCG_game/tcg_types';
+import { APP_TITLE } from '@/TCG_game/tcg_constants';
+import CardCreator from '@/TCG_game/tcg_components/CardCreator';
+import DeckBuilder from '@/TCG_game/tcg_components/DeckBuilder';
+import RulesForge from '@/TCG_game/tcg_components/RulesForge';
+import CardShowcase from '@/TCG_game/tcg_components/CardShowcase'; 
+import WorldDeckViewer from '@/TCG_game/tcg_components/WorldDeckViewer';
+import { putItem, deleteItem, loadDataList, STORES, saveDataList } from '@/TCG_game/tcg_services/indexedDBService';
+import { CogIcon, PencilAltIcon, CollectionIcon, BookOpenIcon, AdjustmentsIcon, CreditCardIcon, TrashIcon } from '@/TCG_game/tcg_components/icons/HeroIcons'; 
+import { MaterialCheckCircleIcon as CheckCircleIcon, MaterialPublicIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import TCGIntroScreen from '@/TCG_game/tcg_intro';
+import { ThemeName, ThemeMode, Translations } from '@/types'; 
+import { WindowControls } from '@/components/shared/CommonControls';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import Modal from '@/character_creation/char_app/char_components/Modal';
 
 
 interface TCGStudioAppProps {

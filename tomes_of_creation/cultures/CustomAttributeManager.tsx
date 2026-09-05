@@ -1,9 +1,9 @@
 // tomes_of_creation/cultures/CustomAttributeManager.tsx
 import React from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations, CustomCulturalAttribute } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialEditIcon, MaterialDeleteIcon } from '../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations, CustomCulturalAttribute } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialEditIcon, MaterialDeleteIcon } from '@/components/shared/MaterialIcons';
 
 interface CustomAttributeManagerProps {
   isOpen: boolean;

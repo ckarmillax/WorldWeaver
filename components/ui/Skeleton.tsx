@@ -1,5 +1,5 @@
 import React from 'react';
-import { defaultDesignTokens } from '../../core/design';
+import { defaultDesignTokens } from '@/core/design';
 
 interface SkeletonProps {
   variant?: 'text' | 'circular' | 'rectangular';

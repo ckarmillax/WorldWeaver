@@ -1,12 +1,12 @@
 
 // tomes_of_creation/calendario/ChronologicalEventViewer.tsx
 import React, { useState, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Event, World, Translations } from '../../types';
-import { useGetAllItems } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialEventIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Event, World, Translations } from '@/types';
+import { useGetAllItems } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialEventIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
 
 interface ChronologicalEventViewerProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,8 +1,8 @@
 // tomes_of_creation/bestiario/CreatureViewModal.tsx
 import React from 'react';
-import { Creature, CreatureViewModalProps } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialPetsIcon } from '../../components/shared/MaterialIcons';
+import { Creature, CreatureViewModalProps } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialPetsIcon } from '@/components/shared/MaterialIcons';
 
 const CreatureViewModal: React.FC<CreatureViewModalProps> = ({ isOpen, onClose, creature, themeStyles, translations }) => {
     if (!isOpen || !creature) return null;

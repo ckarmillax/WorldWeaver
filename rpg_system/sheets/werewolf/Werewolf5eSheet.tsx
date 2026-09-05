@@ -1,8 +1,8 @@
 // rpg_system/sheets/werewolf/Werewolf5eSheet.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialArrowBackIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
 
 interface Werewolf5eSheetProps {
   currentThemeStyles: ThemeModeStyles;

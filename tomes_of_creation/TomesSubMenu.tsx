@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialPublicIcon, MaterialMapIcon, MaterialTranslateIcon, MaterialMenuBookIcon,
   MaterialPetsIcon, MaterialGroupsIcon, MaterialLanIcon, MaterialShieldIcon,
@@ -11,10 +11,10 @@ import {
   MaterialRestaurantMenuIcon, MaterialBugReportIcon, MaterialTreasureChestIcon, MaterialCoinsIcon,
   MaterialToolboxIcon, MaterialBuildIcon, 
   MaterialInfoIcon,
-} from '../components/shared/MaterialIcons';
-import { TomesIntroPhaseType, ThemeName, ThemeMode, Translations } from '../types';
-import TomesIntroScreen from './TomesIntroScreen';
-import SimpleTooltip from '../components/shared/SimpleTooltip'; // Import the new SimpleTooltip
+} from '@/components/shared/MaterialIcons';
+import { TomesIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types';
+import TomesIntroScreen from '@/tomes_of_creation/TomesIntroScreen';
+import SimpleTooltip from '@/components/shared/SimpleTooltip'; // Import the new SimpleTooltip
 
 interface TomesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

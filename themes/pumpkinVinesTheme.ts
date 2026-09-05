@@ -1,5 +1,5 @@
 // themes/PumpkinVinesTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // --- Color Palette (Pumpkin Vines) ---
 const pumpkinOrange = '#E87500'; // Rich, vibrant pumpkin

@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
-import { WorldTooltipProps } from '../../types';
-import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '../../utils/colorUtils';
+import { WorldTooltipProps } from '@/types';
+import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '@/utils/colorUtils';
 
 const WorldTooltip = forwardRef<HTMLDivElement, WorldTooltipProps>(({
   isVisible,

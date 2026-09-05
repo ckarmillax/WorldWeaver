@@ -1,12 +1,12 @@
 // tomes_of_creation/cartography/MapViewer.tsx
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { MapItem, World, Translations } from '../../types'; 
-import { getAllItems, deleteItem, STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialMapIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '../../components/shared/MaterialIcons'; 
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import MapViewModal from './MapViewModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { MapItem, World, Translations } from '@/types'; 
+import { getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialMapIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/components/shared/MaterialIcons'; 
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import MapViewModal from '@/tomes_of_creation/cartography/MapViewModal';
 
 interface MapViewerProps {
   currentThemeStyles: ThemeModeStyles;

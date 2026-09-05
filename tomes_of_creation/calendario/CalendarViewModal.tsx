@@ -1,11 +1,11 @@
 
 // tomes_of_creation/calendario/CalendarViewModal.tsx
 import React, { useState, useEffect } from 'react';
-import { Calendar } from '../../types';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialArrowBackIcon, MaterialArrowForwardIcon } from '../../components/shared/MaterialIcons';
-import { Translations } from '../../types';
+import { Calendar } from '@/types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialArrowBackIcon, MaterialArrowForwardIcon } from '@/components/shared/MaterialIcons';
+import { Translations } from '@/types';
 
 interface CalendarViewModalProps {
   isOpen: boolean;

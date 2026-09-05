@@ -1,13 +1,13 @@
 // usermenu/UserMenuSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { Translations, UserMenuOptionKey } from '../types'; 
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { Translations, UserMenuOptionKey } from '@/types'; 
 import {
   MaterialPersonAddIcon,
   MaterialPersonSearchIcon,
   MaterialCheckCircleIcon, 
-} from '../components/shared/MaterialIcons';
+} from '@/components/shared/MaterialIcons';
 
 interface UserMenuSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

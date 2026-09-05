@@ -3,9 +3,9 @@
  * Integracao harmonica: SoundChangeEngine local + grafo Neo4j no backend.
  */
 import React from "react";
-import type { ThemeModeStyles } from "../../../../themes/defaultTheme";
-import type { Translations } from "../../../../types";
-import type { Language } from "../../types";
+import type { ThemeModeStyles } from "@/themes/defaultTheme";
+import type { Translations } from "@/types";
+import type { Language } from "@/tomes_of_creation/conlang_builder/types";
 
 interface Props { language: Language; currentThemeStyles: ThemeModeStyles; translations: Translations; activeUserId: number | null; }
 

@@ -2,7 +2,7 @@
  * Colang API Client
  * Comunicação com o backend Python (Flask) para IA local
  */
-import { ColangApiConfig, GenerateWordRequest, GenerateWordResponse, EvolveWordRequest, EvolveWordResponse } from '../types';
+import { ColangApiConfig, GenerateWordRequest, GenerateWordResponse, EvolveWordRequest, EvolveWordResponse } from '@/tomes_of_creation/conlang_builder/types';
 
 const DEFAULT_CONFIG: ColangApiConfig = {
   baseUrl: 'http://127.0.0.1:5000/api/conlang',

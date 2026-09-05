@@ -1,8 +1,8 @@
 // rpg_system/sheets/cthulhu/Cthulhu7eSheet.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialArrowBackIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
 
 interface Cthulhu7eSheetProps {
   currentThemeStyles: ThemeModeStyles;

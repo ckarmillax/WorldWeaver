@@ -1,12 +1,12 @@
 // tomes_of_creation/literario/ObraCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Obra, World, Translations } from '../../types';
-import { useGetAllItems, useAddItem, useUpdateItem } from '../../app_data/crudHooks';
-import { STORE_NAMES, getItemById } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialHistoryEduIcon, MaterialInfoIcon, MaterialCloseIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Obra, World, Translations } from '@/types';
+import { useGetAllItems, useAddItem, useUpdateItem } from '@/app_data/crudHooks';
+import { STORE_NAMES, getItemById } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialHistoryEduIcon, MaterialInfoIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface ObraCreatorProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,10 +1,10 @@
 // tomes_of_creation/cultures/CultureTooltip.tsx
 import React, { forwardRef, useMemo, useEffect } from 'react';
-import { CultureTooltipProps, CustomCulturalAttribute } from '../../types';
-import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '../../utils/colorUtils';
-import { ATTRIBUTE_DEFINITIONS } from './constants';
-import { useGetAllItems } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
+import { CultureTooltipProps, CustomCulturalAttribute } from '@/types';
+import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '@/utils/colorUtils';
+import { ATTRIBUTE_DEFINITIONS } from '@/tomes_of_creation/cultures/constants';
+import { useGetAllItems } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
 
 interface UnifiedAttributeDefinition {
     key: string;

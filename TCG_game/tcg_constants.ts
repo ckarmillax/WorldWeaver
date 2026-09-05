@@ -1,6 +1,6 @@
 
 
-import { CardGameSystem, CardTypeYGO, CardTypeMTG, CardTypeCustom, CardTypeWildfrost, CardRarity } from './tcg_types';
+import { CardGameSystem, CardTypeYGO, CardTypeMTG, CardTypeCustom, CardTypeWildfrost, CardRarity } from '@/TCG_game/tcg_types';
 
 export const APP_TITLE = "CardWeaver Studio";
 

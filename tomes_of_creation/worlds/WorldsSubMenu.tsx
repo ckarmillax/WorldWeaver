@@ -1,14 +1,14 @@
 // tomes_of_creation/worlds/WorldsSubMenu.tsx
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialPublicIcon,
   MaterialAddLocationAltIcon,
   MaterialViewListIcon,
   MaterialCheckCircleIcon,
-} from '../../components/shared/MaterialIcons';
-import { Translations, WorldSubMenuOptionKey } from '../../types';
+} from '@/components/shared/MaterialIcons';
+import { Translations, WorldSubMenuOptionKey } from '@/types';
 
 interface WorldsSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

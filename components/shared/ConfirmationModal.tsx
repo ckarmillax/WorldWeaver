@@ -1,9 +1,9 @@
 // components/shared/ConfirmationModal.tsx
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from './CommonControls';
-import { MaterialCloseIcon, MaterialWarningIcon, MaterialInfoIcon } from './MaterialIcons';
-import { Translations } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialWarningIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import { Translations } from '@/types';
 
 export interface SharedConfirmationModalProps {
   isOpen: boolean;

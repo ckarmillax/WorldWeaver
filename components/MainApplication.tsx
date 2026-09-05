@@ -1,11 +1,11 @@
 ﻿
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
-import { AppTheme, ThemeModeStyles } from '../themes/defaultTheme';
-import { ThemeName, ThemeMode, MainApplicationView, SettingsOptionKey, UserProfile, Translations, LanguageDisplayNames as LanguageDisplayNamesType, SearchResultItem, Tome, Character, RPGSheet, InteractiveBook, FormFile, Biome, World, GlossaryEntry, Culture, UserMenuOptionKey, MapItem, Calendar, TimeSetting, Event, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '../types'; 
-import AppearanceSettingsModal from './AppearanceSettingsModal';
-import Sidebar from './Sidebar'; 
-import { appImages } from '../images';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
+import { ThemeName, ThemeMode, MainApplicationView, SettingsOptionKey, UserProfile, Translations, LanguageDisplayNames as LanguageDisplayNamesType, SearchResultItem, Tome, Character, RPGSheet, InteractiveBook, FormFile, Biome, World, GlossaryEntry, Culture, UserMenuOptionKey, MapItem, Calendar, TimeSetting, Event, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/types'; 
+import AppearanceSettingsModal from '@/components/AppearanceSettingsModal';
+import Sidebar from '@/components/Sidebar'; 
+import { appImages } from '@/images';
 import { 
   MaterialHomeIcon, 
   MaterialSearchIcon, 
@@ -60,11 +60,11 @@ import {
   MaterialRPGSystemIcon,
   MaterialEditIcon,
   MaterialCoinsIcon,
-} from './shared/MaterialIcons';
-import { WindowControls } from './shared/CommonControls';
-import MinimizedWidgetGroup from './shared/MinimizedWidgetGroup';
-import { UserMenuApp } from '../usermenu';
-import { TCGStudioApp } from '../TCG_game';
+} from '@/components/shared/MaterialIcons';
+import { WindowControls } from '@/components/shared/CommonControls';
+import MinimizedWidgetGroup from '@/components/shared/MinimizedWidgetGroup';
+import { UserMenuApp } from '@/usermenu';
+import { TCGStudioApp } from '@/TCG_game';
 import {
   TomesSubMenu,
   WorldsSubMenu, WorldCreator, WorldViewer,
@@ -79,33 +79,33 @@ import {
   GlossarySubMenu, GlossaryCreator, GlossaryViewer,
   CulturesSubMenu, CultureCreator, CultureViewer,
   BestiarioSubMenu, CreatureCreator, CreatureViewer,
-} from '../tomes_of_creation';
-import TomesExplorer from './TomesExplorer'; 
-import CharacterCreator from '../character_creation/CharacterCreator';
-import CharacterSubMenu from '../character_creation/CharacterSubMenu';
-import { CharApp } from '../character_creation/char_app/char_App'; // Import Character Studio App
-import { RPGSheetsMenu as RPGSheets, RPGSheetsSubMenu } from '../rpg_sheets';
-import InteractiveBookEditor from './InteractiveBookEditor';
-import { InteractiveBookSubMenu } from '../interactive_book';
-import FormsSubMenu from './FormsSubMenu';
-import FormCreator from './FormCreator'; 
-import FormLibraryViewer from './FormLibraryViewer'; 
-import { InteractiveAssistantMenu } from '../interactive';
-import { DiceRollerApp } from '../dice_roll';
-import { RPGSystemApp } from '../rpg_system';
-import { SettingsSubMenu, LanguageSelectionModal } from '../settings';
-import { DataManagementSubMenu } from '../app_data';
-import { DataSheetMenu } from '../data_sheet';
-import { useAppNotification } from './hooks/useAppNotification';
-import { useDashboardWarning } from './hooks/useDashboardWarning';
-import { useSidebar } from './hooks/useSidebar';
-import { useIntroFlags } from './hooks/useIntroFlags';
-import { useSearch } from './hooks/useSearch';
-import { useWidgetManagement } from './hooks/useWidgetManagement';
-import { UserMenuSubMenu, UserCreator, UserSelector } from '../usermenu';
-import { TutorialStartModal, TutorialPlayer, UserManual } from '../tutorial_mode';
-import SearchResultsDropdown from './SearchResultsDropdown';
-import { STORE_NAMES, initDB, getItemById, getAllItems, updateItem } from '../core/data/IndexedDBProvider';
+} from '@/tomes_of_creation';
+import TomesExplorer from '@/components/TomesExplorer'; 
+import CharacterCreator from '@/character_creation/CharacterCreator';
+import CharacterSubMenu from '@/character_creation/CharacterSubMenu';
+import { CharApp } from '@/character_creation/char_app/char_App'; // Import Character Studio App
+import { RPGSheetsMenu as RPGSheets, RPGSheetsSubMenu } from '@/rpg_sheets';
+import InteractiveBookEditor from '@/components/InteractiveBookEditor';
+import { InteractiveBookSubMenu } from '@/interactive_book';
+import FormsSubMenu from '@/components/FormsSubMenu';
+import FormCreator from '@/components/FormCreator'; 
+import FormLibraryViewer from '@/components/FormLibraryViewer'; 
+import { InteractiveAssistantMenu } from '@/interactive';
+import { DiceRollerApp } from '@/dice_roll';
+import { RPGSystemApp } from '@/rpg_system';
+import { SettingsSubMenu, LanguageSelectionModal } from '@/settings';
+import { DataManagementSubMenu } from '@/app_data';
+import { DataSheetMenu } from '@/data_sheet';
+import { useAppNotification } from '@/components/hooks/useAppNotification';
+import { useDashboardWarning } from '@/components/hooks/useDashboardWarning';
+import { useSidebar } from '@/components/hooks/useSidebar';
+import { useIntroFlags } from '@/components/hooks/useIntroFlags';
+import { useSearch } from '@/components/hooks/useSearch';
+import { useWidgetManagement } from '@/components/hooks/useWidgetManagement';
+import { UserMenuSubMenu, UserCreator, UserSelector } from '@/usermenu';
+import { TutorialStartModal, TutorialPlayer, UserManual } from '@/tutorial_mode';
+import SearchResultsDropdown from '@/components/SearchResultsDropdown';
+import { STORE_NAMES, initDB, getItemById, getAllItems, updateItem } from '@/core/data/IndexedDBProvider';
 
 
 

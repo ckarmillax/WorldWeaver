@@ -1,9 +1,9 @@
 
 import React, { useState, useMemo } from 'react';
-import { Card, Deck, CardGameSystem } from '../tcg_types';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import Button from './tcg_common/Button';
-import { TrashIcon, PencilAltIcon } from './icons/HeroIcons';
+import { Card, Deck, CardGameSystem } from '@/TCG_game/tcg_types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import { TrashIcon, PencilAltIcon } from '@/TCG_game/tcg_components/icons/HeroIcons';
 
 interface WorldDeckViewerProps {
   decks: Deck[];

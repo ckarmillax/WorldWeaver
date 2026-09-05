@@ -1,5 +1,5 @@
 // themes/acidSlimeTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // Base styles for Acid Slime theme - modern, rounded, bubbly/gooey
 const acidButtonBase = "px-4 py-2 rounded-full font-semibold focus:outline-none focus:ring-2 transition-all duration-200 ease-in-out shadow-md hover:shadow-lg";

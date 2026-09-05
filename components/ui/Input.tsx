@@ -1,5 +1,5 @@
 import React from 'react';
-import { defaultDesignTokens } from '../../core/design';
+import { defaultDesignTokens } from '@/core/design';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

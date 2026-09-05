@@ -1,10 +1,10 @@
 
 
 import React from 'react';
-import { CharacterIntroPhaseType, Translations } from '../types'; 
-import { ThemeModeStyles } from '../themes/defaultTheme'; 
-import { ThemeName, ThemeMode } from '../types'; 
-import { LoadingSpinner } from '../components/shared/LoadingSpinner'; // Import from shared location
+import { CharacterIntroPhaseType, Translations } from '@/types'; 
+import { ThemeModeStyles } from '@/themes/defaultTheme'; 
+import { ThemeName, ThemeMode } from '@/types'; 
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import from shared location
 
 interface CharacterIntroScreenProps {
   currentPhase: CharacterIntroPhaseType;

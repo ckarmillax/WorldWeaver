@@ -1,8 +1,8 @@
 // tomes_of_creation/literario/ObraViewModal.tsx
 import React from 'react';
-import { ObraViewModalProps } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon } from '../../components/shared/MaterialIcons';
+import { ObraViewModalProps } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon } from '@/components/shared/MaterialIcons';
 
 const ObraViewModal: React.FC<ObraViewModalProps> = ({ isOpen, onClose, obra, themeStyles, translations }) => {
   if (!isOpen || !obra) return null;

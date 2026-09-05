@@ -1,16 +1,16 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialAssignmentIcon, 
   MaterialPaletteIcon,    
   MaterialInfoIcon,
-} from '../components/shared/MaterialIcons';
-import { CharacterIntroPhaseType, ThemeName, ThemeMode, Translations } from '../types'; // Added Translations
-import CharacterIntroScreen from './CharacterIntroScreen';
-import SimpleTooltip from '../components/shared/SimpleTooltip';
+} from '@/components/shared/MaterialIcons';
+import { CharacterIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import CharacterIntroScreen from '@/character_creation/CharacterIntroScreen';
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
 
 interface CharacterSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

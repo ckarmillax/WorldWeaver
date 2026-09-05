@@ -2,10 +2,10 @@
  * LanguageCreator — Formulario modal para criar/editar idioma
  */
 import React, { useState } from "react";
-import type { ThemeModeStyles } from "../../../themes/defaultTheme";
-import type { Translations } from "../../../types";
-import type { Language } from "../types";
-import { LANGUAGE_PRESETS } from "../data/presets";
+import type { ThemeModeStyles } from "@/themes/defaultTheme";
+import type { Translations } from "@/types";
+import type { Language } from "@/tomes_of_creation/conlang_builder/types";
+import { LANGUAGE_PRESETS } from "@/tomes_of_creation/conlang_builder/data/presets";
 
 interface Props {
   language: Language | null;

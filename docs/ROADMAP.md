@@ -89,3 +89,6 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 - ConlangBuilder: referência `C:\Users\ckarm\ColangToolbox` (pós-reestruturação)
 - Integração futura com CosySim via API local
 
+## Arquitetura
+- Ver `docs/ARCHITECTURE.md` — arquitetura-alvo e plano de reorganização estrutural por feature (camadas `src/{app,core,design-system,shared,features}`, alias `@/*`, barrels por feature).
+

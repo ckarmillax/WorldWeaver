@@ -1,11 +1,11 @@
 
 import React, { useState, ChangeEvent, FormEvent } from 'react';
-import { PartCategory } from '../char_types';
-import { PART_CATEGORIES_ORDER } from '../char_constants';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
-import { Translations } from '../../../types'; // Adjusted path
-import { WindowControls } from '../../../components/shared/CommonControls';
-import { MaterialCloseIcon } from '../../../components/shared/MaterialIcons';
+import { PartCategory } from '@/character_creation/char_app/char_types';
+import { PART_CATEGORIES_ORDER } from '@/character_creation/char_app/char_constants';
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
+import { Translations } from '@/types'; // Adjusted path
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon } from '@/components/shared/MaterialIcons';
 
 interface PartImporterProps {
   onImport: (name: string, category: PartCategory, imageData: string, width: number, height: number) => Promise<void>;

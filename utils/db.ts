@@ -13,5 +13,5 @@ export {
   deleteItemsByUserId,
   deleteAllDataForUser,
   indexedDBProvider,
-} from '../core/data/IndexedDBProvider';
-export type { StoreNameValue } from '../core/data/IndexedDBProvider';
+} from '@/core/data/IndexedDBProvider';
+export type { StoreNameValue } from '@/core/data/IndexedDBProvider';

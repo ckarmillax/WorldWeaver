@@ -5,7 +5,7 @@
  * um `slug: string` estavel para referencias em grafo/vector store.
  */
 import { useState, useCallback, useEffect } from "react";
-import { getAllItems, addItem, updateItem, deleteItem, getItemById, type StoreNameValue } from "../../../core/data/IndexedDBProvider";
+import { getAllItems, addItem, updateItem, deleteItem, getItemById, type StoreNameValue } from "@/core/data/IndexedDBProvider";
 
 interface ConlangRow {
   id?: number;

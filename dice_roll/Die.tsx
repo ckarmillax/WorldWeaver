@@ -1,7 +1,7 @@
 // dice_roll/Die.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { DieType } from './diceUtils';
-import { ThemeModeStyles } from '../themes/defaultTheme';
+import { DieType } from '@/dice_roll/diceUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
 
 interface DieProps {
   type: DieType;

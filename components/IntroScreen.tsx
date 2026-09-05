@@ -1,8 +1,8 @@
 
 import React from 'react';
-import { IntroPhase, ThemeName, ThemeMode, Translations } from '../types'; 
-import { ThemeModeStyles } from '../themes/defaultTheme'; 
-import { LoadingSpinner } from './shared/LoadingSpinner'; // Import from shared location
+import { IntroPhase, ThemeName, ThemeMode, Translations } from '@/types'; 
+import { ThemeModeStyles } from '@/themes/defaultTheme'; 
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import from shared location
 
 interface IntroScreenProps {
   currentPhase: IntroPhase;

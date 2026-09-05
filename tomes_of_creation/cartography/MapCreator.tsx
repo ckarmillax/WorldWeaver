@@ -2,12 +2,12 @@
 
 // tomes_of_creation/cartography/MapCreator.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { MapItem, World, Translations } from '../../types';
-import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialMapIcon, MaterialFileUploadIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { MapItem, World, Translations } from '@/types';
+import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialMapIcon, MaterialFileUploadIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface MapCreatorProps {
   currentThemeStyles: ThemeModeStyles;

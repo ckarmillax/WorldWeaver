@@ -1,10 +1,10 @@
 
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { FormFile, FormField, FormFieldType, FormFieldOption, Translations } from '../types'; 
-import { addItem, updateItem, getItemById, STORE_NAMES } from '../utils/db';
-import { WindowControls } from './shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { FormFile, FormField, FormFieldType, FormFieldOption, Translations } from '@/types'; 
+import { addItem, updateItem, getItemById, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialEditNoteIcon, MaterialRuleIcon, MaterialFileUploadIcon, MaterialToggleOnIcon,
   MaterialListAltIcon, MaterialMicIcon, MaterialBuildIcon, MaterialTextFieldsIcon,
@@ -23,8 +23,8 @@ import {
   MaterialHorizontalRuleIcon, MaterialInfoIcon, MaterialReportProblemIcon, MaterialDataObjectIcon, MaterialDialpadIcon,
   MaterialCheckBoxOutlineBlankIcon, MaterialEditAttributesIcon, MaterialQuestionMarkIcon, 
   MaterialExpandMoreIcon, MaterialExpandLessIcon, // Added icons
-} from './shared/MaterialIcons';
-import ConfirmationModal from './shared/ConfirmationModal';
+} from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 
 interface FormCreatorProps {

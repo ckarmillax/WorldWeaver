@@ -1,9 +1,9 @@
 
 import React, { useRef } from 'react';
-import { Layer } from '../char_types';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialMinimizeIcon, MaterialOpenInFullIcon } from '../../../components/shared/MaterialIcons';
+import { Layer } from '@/character_creation/char_app/char_types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialMinimizeIcon, MaterialOpenInFullIcon } from '@/components/shared/MaterialIcons';
 
 // Simple SVG Icons for controls
 const FlipIcon = () => <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M7 16V4m0 12L3 8m4 8l4-8m4 8V4m0 12l4-8m-4 8l-4-8" /></svg>;

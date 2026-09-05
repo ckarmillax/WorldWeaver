@@ -1,8 +1,8 @@
 // rpg_system/sheets/cyberpunk_red/CyberpunkRedSheet.tsx
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialArrowBackIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
 
 interface CyberpunkRedSheetProps {
   currentThemeStyles: ThemeModeStyles;

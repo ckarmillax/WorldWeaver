@@ -1,5 +1,5 @@
 // usermenu/index.ts — porta pública do módulo.
-export { UserMenuApp } from './UserMenuApp';
-export { default as UserMenuSubMenu } from './UserMenuSubMenu';
-export { default as UserCreator } from './UserCreator';
-export { UserSelector } from './UserSelector';
+export { UserMenuApp } from '@/usermenu/UserMenuApp';
+export { default as UserMenuSubMenu } from '@/usermenu/UserMenuSubMenu';
+export { default as UserCreator } from '@/usermenu/UserCreator';
+export { UserSelector } from '@/usermenu/UserSelector';

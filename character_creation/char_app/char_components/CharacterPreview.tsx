@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { Layer, CharacterPart } from '../char_types';
-import { PREVIEW_WIDTH, PREVIEW_HEIGHT } from '../char_constants';
+import { Layer, CharacterPart } from '@/character_creation/char_app/char_types';
+import { PREVIEW_WIDTH, PREVIEW_HEIGHT } from '@/character_creation/char_app/char_constants';
 
 interface CharacterPreviewProps {
   layers: Layer[];

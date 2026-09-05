@@ -1,10 +1,10 @@
 // tomes_of_creation/cultures/CustomAttributeModal.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations, CustomCulturalAttribute } from '../../types';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCloseIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations, CustomCulturalAttribute } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface CustomAttributeModalProps {
   isOpen: boolean;

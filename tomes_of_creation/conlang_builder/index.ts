@@ -5,18 +5,18 @@
  * (CharGroupEditor, SoundChangeEditor, MorphoSyntaxEditor, etc.)
  * serão adicionados conforme forem criados.
  */
-export * from './types';
-export * from './hooks/useConlangDB';
-export * from './hooks/useWordGen';
-export * from './hooks/useWordEvolve';
-export { SoundChangeEngine } from './lib/soundChangeEngine';
-export { LANGUAGE_PRESETS } from './data/presets';
-export { checkApiHealth, setApiConfig } from './api/colangApi';
+export * from '@/tomes_of_creation/conlang_builder/types';
+export * from '@/tomes_of_creation/conlang_builder/hooks/useConlangDB';
+export * from '@/tomes_of_creation/conlang_builder/hooks/useWordGen';
+export * from '@/tomes_of_creation/conlang_builder/hooks/useWordEvolve';
+export { SoundChangeEngine } from '@/tomes_of_creation/conlang_builder/lib/soundChangeEngine';
+export { LANGUAGE_PRESETS } from '@/tomes_of_creation/conlang_builder/data/presets';
+export { checkApiHealth, setApiConfig } from '@/tomes_of_creation/conlang_builder/api/colangApi';
 
 // Componentes
-export { ColangSubMenu } from './components/ColangSubMenu';
-export { LanguagePanel } from './components/LanguagePanel';
-export { LanguageCreator } from './components/LanguageCreator';
-export { WordGenerator } from './components/wg/WordGenerator';
-export { WordEvolver } from './components/we/WordEvolver';
-export { LexiconBrowser } from './components/lex/LexiconBrowser';
+export { ColangSubMenu } from '@/tomes_of_creation/conlang_builder/components/ColangSubMenu';
+export { LanguagePanel } from '@/tomes_of_creation/conlang_builder/components/LanguagePanel';
+export { LanguageCreator } from '@/tomes_of_creation/conlang_builder/components/LanguageCreator';
+export { WordGenerator } from '@/tomes_of_creation/conlang_builder/components/wg/WordGenerator';
+export { WordEvolver } from '@/tomes_of_creation/conlang_builder/components/we/WordEvolver';
+export { LexiconBrowser } from '@/tomes_of_creation/conlang_builder/components/lex/LexiconBrowser';

@@ -1,7 +1,7 @@
 
 
 import React from 'react';
-import { ThemeModeStyles } from '../../../../themes/defaultTheme';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

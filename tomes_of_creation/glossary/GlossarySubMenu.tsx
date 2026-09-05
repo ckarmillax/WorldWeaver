@@ -1,15 +1,15 @@
 // tomes_of_creation/glossary/GlossarySubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialTranslateIcon,
   MaterialMenuBookIcon,
   MaterialNoteAddIcon,
   MaterialLocalLibraryIcon,
   MaterialCheckCircleIcon
-} from '../../components/shared/MaterialIcons';
-import { Translations, MainApplicationView } from '../../types';
+} from '@/components/shared/MaterialIcons';
+import { Translations, MainApplicationView } from '@/types';
 
 interface GlossarySubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,16 +1,16 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialNoteAddIcon,  
   MaterialStyleIcon,    
   MaterialInfoIcon,
-} from '../components/shared/MaterialIcons';
-import { RPGSheetsIntroPhaseType, ThemeName, ThemeMode, Translations } from '../types'; // Added Translations
-import RPGSheetsIntroScreen from './RPGSheetsIntroScreen';
-import SimpleTooltip from '../components/shared/SimpleTooltip';
+} from '@/components/shared/MaterialIcons';
+import { RPGSheetsIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import RPGSheetsIntroScreen from '@/rpg_sheets/RPGSheetsIntroScreen';
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
 
 interface RPGSheetsSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

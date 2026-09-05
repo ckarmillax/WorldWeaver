@@ -1,8 +1,8 @@
 // rpg_system/sheets/pathfinder2e/Pathfinder2eSheet.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialArrowBackIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
 
 interface Pathfinder2eSheetProps {
   currentThemeStyles: ThemeModeStyles;

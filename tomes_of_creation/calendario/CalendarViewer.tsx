@@ -1,13 +1,13 @@
 // tomes_of_creation/calendario/CalendarViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Calendar, World, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCalendarMonthIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import CalendarViewModal from './CalendarViewModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Calendar, World, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCalendarMonthIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import CalendarViewModal from '@/tomes_of_creation/calendario/CalendarViewModal';
 
 interface CalendarViewerProps {
   currentThemeStyles: ThemeModeStyles;

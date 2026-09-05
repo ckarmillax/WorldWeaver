@@ -1,4 +1,4 @@
-import { getTextureClasses, type TextureType } from '../../core/design/textures';
+import { getTextureClasses, type TextureType } from '@/core/design/textures';
 
 interface TextureOverlayProps {
   themeName: string;
@@ -15,5 +15,5 @@ export function getThemeTextureClass(themeName: string, textureMap: Record<strin
 }
 
 // Re-export para conveniência
-export { getTextureClasses, type TextureType } from '../../core/design/textures';
-export { themeTextureMap } from '../../core/design/textures';
+export { getTextureClasses, type TextureType } from '@/core/design/textures';
+export { themeTextureMap } from '@/core/design/textures';

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
   label?: string;

@@ -1,9 +1,9 @@
 // tomes_of_creation/herbario/HerbarioSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialGrassIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSpaIcon, MaterialCheckCircleIcon } from '../../components/shared/MaterialIcons';
-import { Translations, HerbarioSubMenuOptionKey } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialGrassIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSpaIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons';
+import { Translations, HerbarioSubMenuOptionKey } from '@/types';
 
 interface HerbarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

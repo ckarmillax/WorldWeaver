@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { MainApplicationView } from '../../types';
+import type { MainApplicationView } from '@/types';
 
 interface UseWidgetManagementOptions {
   navigateTo: (view: MainApplicationView) => void;

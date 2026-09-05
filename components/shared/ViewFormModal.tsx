@@ -1,10 +1,10 @@
 // components/shared/ViewFormModal.tsx
 import React, { useEffect, useState, useCallback } from 'react';
-import { FormFile, FormField, FormFieldOption, Translations, FormFieldType, ViewFormModalProps } from '../../types';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from './CommonControls';
-import { MaterialCloseIcon, MaterialDescriptionIcon, MaterialInfoIcon, MaterialCheckCircleIcon } from './MaterialIcons';
-import { updateItem, STORE_NAMES } from '../../utils/db'; 
+import { FormFile, FormField, FormFieldOption, Translations, FormFieldType, ViewFormModalProps } from '@/types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialDescriptionIcon, MaterialInfoIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons';
+import { updateItem, STORE_NAMES } from '@/utils/db'; 
 
 const ANIMATION_DURATION = 300;
 const TOAST_DURATION = 3000;

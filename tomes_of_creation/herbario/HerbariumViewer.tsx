@@ -1,12 +1,12 @@
 // tomes_of_creation/herbario/HerbariumViewer.tsx
 import React, { useState, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Herbarium, World, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialGrassIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialViewListIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Herbarium, World, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialGrassIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialViewListIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface HerbariumViewerProps {
   currentThemeStyles: ThemeModeStyles;

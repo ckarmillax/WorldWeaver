@@ -1,5 +1,5 @@
 // themes/oldScrollTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // Base styles for Old Scroll theme - inspired by ancient manuscripts and CRPGs
 const oldScrollButtonBase = "px-4 py-2 rounded font-medium focus:outline-none focus:ring-2 transition-all duration-150 ease-in-out shadow-md hover:shadow-lg border-2 active:shadow-sm active:translate-y-px";

@@ -1,9 +1,9 @@
 // tomes_of_creation/calendario/CalendarioSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCalendarMonthIcon, MaterialScheduleIcon, MaterialEventIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSettingsIcon, MaterialCheckCircleIcon } from '../../components/shared/MaterialIcons'; 
-import { Translations, MainApplicationView } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCalendarMonthIcon, MaterialScheduleIcon, MaterialEventIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSettingsIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons'; 
+import { Translations, MainApplicationView } from '@/types';
 
 interface CalendarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

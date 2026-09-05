@@ -1,12 +1,12 @@
 // tomes_of_creation/calendario/EventViewer.tsx
 import React, { useState, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Event, World, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialEventIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Event, World, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialEventIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface EventViewerProps {
   currentThemeStyles: ThemeModeStyles;

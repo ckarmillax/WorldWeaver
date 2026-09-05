@@ -1,10 +1,10 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialSchoolIcon } from '../components/shared/MaterialIcons';
-import { Translations } from '../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialSchoolIcon } from '@/components/shared/MaterialIcons';
+import { Translations } from '@/types';
 
 interface TutorialStartModalProps {
   isOpen: boolean;

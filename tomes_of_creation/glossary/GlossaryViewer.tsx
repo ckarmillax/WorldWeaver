@@ -1,11 +1,11 @@
 // tomes_of_creation/glossary/GlossaryViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { World, GlossaryEntry, Translations } from '../../types';
-import { getAllItems, deleteItem, STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialPublicIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialMenuBookIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { World, GlossaryEntry, Translations } from '@/types';
+import { getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialPublicIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialMenuBookIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface GlossaryViewerProps {
   currentThemeStyles: ThemeModeStyles;

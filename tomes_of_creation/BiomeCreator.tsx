@@ -1,12 +1,12 @@
 
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Biome, BiomeRarity, DegradationResistanceLevel, Translations } from '../types';
-import { addItem, getItemById, updateItem, STORE_NAMES } from '../utils/db';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialFileUploadIcon, MaterialNaturePeopleIcon, MaterialTerrainIcon, MaterialInfoIcon } from '../components/shared/MaterialIcons';
-import ConfirmationModal from '../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Biome, BiomeRarity, DegradationResistanceLevel, Translations } from '@/types';
+import { addItem, getItemById, updateItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialFileUploadIcon, MaterialNaturePeopleIcon, MaterialTerrainIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 
 interface BiomeCreatorProps {

@@ -1,9 +1,9 @@
 // tomes_of_creation/literario/LiterarioSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialHistoryEduIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '../../components/shared/MaterialIcons';
-import { Translations, LiterarioSubMenuOptionKey } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialHistoryEduIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons';
+import { Translations, LiterarioSubMenuOptionKey } from '@/types';
 
 interface LiterarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

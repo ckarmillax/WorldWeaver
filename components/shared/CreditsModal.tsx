@@ -1,9 +1,9 @@
 // components/shared/CreditsModal.tsx
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from './CommonControls';
-import { MaterialCloseIcon, MaterialHeartIcon } from './MaterialIcons';
-import { Translations } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialHeartIcon } from '@/components/shared/MaterialIcons';
+import { Translations } from '@/types';
 
 interface CreditsModalProps {
   isOpen: boolean;

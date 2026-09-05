@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
 
 interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;

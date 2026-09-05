@@ -1,12 +1,12 @@
 // tomes_of_creation/cultures/CultureViewer.tsx
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Culture, World, Translations } from '../../types';
-import { getAllItems, deleteItem, STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialGroupsIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import CultureTooltip from './CultureTooltip';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Culture, World, Translations } from '@/types';
+import { getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialGroupsIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import CultureTooltip from '@/tomes_of_creation/cultures/CultureTooltip';
 
 interface CultureViewerProps {
   currentThemeStyles: ThemeModeStyles;

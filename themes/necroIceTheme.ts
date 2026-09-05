@@ -1,5 +1,5 @@
 // themes/necroIceTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // --- Color Palette (Necro Ice) ---
 const iceBlueLight = '#E0F7FA';    // Very Pale Cyan/Blue (accents, highlights)

@@ -1,13 +1,13 @@
 // tomes_of_creation/bestiario/CreatureViewer.tsx
 import React, { useState, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Creature, World, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialPetsIcon, MaterialPestControlRodentIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import CreatureViewModal from './CreatureViewModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Creature, World, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialPetsIcon, MaterialPestControlRodentIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import CreatureViewModal from '@/tomes_of_creation/bestiario/CreatureViewModal';
 
 interface CreatureViewerProps {
     currentThemeStyles: ThemeModeStyles;

@@ -1,10 +1,10 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { GameRules } from '../tcg_types';
-import Button from './tcg_common/Button';
-import Input from './tcg_common/Input';
-import TextArea from './tcg_common/TextArea';
-import { ThemeModeStyles } from '../../themes/defaultTheme'; // Adjusted path
+import { GameRules } from '@/TCG_game/tcg_types';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import Input from '@/TCG_game/tcg_components/tcg_common/Input';
+import TextArea from '@/TCG_game/tcg_components/tcg_common/TextArea';
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
 
 interface RulesForgeProps {
   initialRules: GameRules; // The ruleset being edited, or a blank one

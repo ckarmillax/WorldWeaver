@@ -1,13 +1,13 @@
 // tomes_of_creation/literario/ObraViewer.tsx
 import React, { useState, useMemo } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Obra, World, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialHistoryEduIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
-import ObraViewModal from './ObraViewModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Obra, World, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialHistoryEduIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import ObraViewModal from '@/tomes_of_creation/literario/ObraViewModal';
 
 interface ObraViewerProps {
   currentThemeStyles: ThemeModeStyles;

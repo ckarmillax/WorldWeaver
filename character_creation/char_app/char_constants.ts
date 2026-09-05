@@ -1,5 +1,5 @@
 
-import { PartCategory, CharacterPart } from './char_types';
+import { PartCategory, CharacterPart } from '@/character_creation/char_app/char_types';
 
 export const PART_CATEGORIES_ORDER: PartCategory[] = [
   PartCategory.BACKGROUND,

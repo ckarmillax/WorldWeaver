@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { TutorialStep, Translations } from '../types'; // Added Translations
-import { tutorialSteps } from './tutorialData';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialArrowBackIcon, MaterialArrowForwardIcon, MaterialCloseIcon, MaterialSchoolIcon } from '../components/shared/MaterialIcons';
-import { appImages } from '../images';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { TutorialStep, Translations } from '@/types'; // Added Translations
+import { tutorialSteps } from '@/tutorial_mode/tutorialData';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialArrowBackIcon, MaterialArrowForwardIcon, MaterialCloseIcon, MaterialSchoolIcon } from '@/components/shared/MaterialIcons';
+import { appImages } from '@/images';
 
 interface TutorialPlayerProps {
   currentThemeStyles: ThemeModeStyles;

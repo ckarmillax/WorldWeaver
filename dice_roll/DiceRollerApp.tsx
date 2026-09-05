@@ -1,12 +1,12 @@
 // dice_roll/DiceRollerApp.tsx
 import React, { useState, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Translations } from '../types';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialDiceIcon, MaterialInfoIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '../components/shared/MaterialIcons';
-import Die from './Die';
-import { DieType, DICE_TYPES, rollDie, generateUniqueId, isVampireDie } from './diceUtils';
-import SimpleTooltip from '../components/shared/SimpleTooltip';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialDiceIcon, MaterialInfoIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons';
+import Die from '@/dice_roll/Die';
+import { DieType, DICE_TYPES, rollDie, generateUniqueId, isVampireDie } from '@/dice_roll/diceUtils';
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
 
 interface DiceRollerAppProps {
   currentThemeStyles: ThemeModeStyles;

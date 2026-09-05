@@ -589,7 +589,7 @@ export interface BiomeTooltipProps { // Specific to BiomeViewer's current Toolti
   isVisible: boolean;
   content: Biome | null;
   position: { x: number; y: number };
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -597,7 +597,7 @@ export interface WorldTooltipProps { // Specific for WorldViewer
   isVisible: boolean;
   content: World | null;
   position: { x: number; y: number };
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -605,7 +605,7 @@ export interface CultureTooltipProps { // Specific for CultureViewer
   isVisible: boolean;
   content: Culture | null;
   position: { x: number; y: number };
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -613,7 +613,7 @@ export interface CreatureTooltipProps { // Specific for CreatureViewer
   isVisible: boolean;
   content: Creature | null;
   position: { x: number; y: number };
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -623,7 +623,7 @@ export interface SimpleTooltipProps { // New generic tooltip
   isVisible: boolean;
   text: string | null;
   position: { x: number; y: number } | null;
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
 }
 
 // --- Calendar Types ---
@@ -659,7 +659,7 @@ export interface ViewFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   form: FormFile | null;
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles; 
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles; 
   translations: Translations;
   activeUserId?: number | null; 
 }
@@ -669,7 +669,7 @@ export interface MapViewModalProps {
   isOpen: boolean;
   onClose: () => void;
   map: MapItem | null;
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -678,7 +678,7 @@ export interface ObraViewModalProps {
   isOpen: boolean;
   onClose: () => void;
   obra: Obra | null;
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }
 
@@ -687,6 +687,6 @@ export interface CreatureViewModalProps {
   isOpen: boolean;
   onClose: () => void;
   creature: Creature | null;
-  themeStyles: import('./themes/defaultTheme').ThemeModeStyles;
+  themeStyles: import('@/themes/defaultTheme').ThemeModeStyles;
   translations: Translations;
 }

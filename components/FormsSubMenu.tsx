@@ -1,17 +1,17 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from './shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialNoteAddIcon,
   MaterialFolderSpecialIcon,
   MaterialCheckCircleIcon,
   MaterialInfoIcon,
-} from './shared/MaterialIcons';
-import { FormsIntroPhaseType, ThemeName, ThemeMode, Translations, FormSubMenuOptionKey } from '../types'; // Added Translations
-import FormsIntroScreen from './FormsIntroScreen'; // Import the new intro screen
-import SimpleTooltip from './shared/SimpleTooltip';
+} from '@/components/shared/MaterialIcons';
+import { FormsIntroPhaseType, ThemeName, ThemeMode, Translations, FormSubMenuOptionKey } from '@/types'; // Added Translations
+import FormsIntroScreen from '@/components/FormsIntroScreen'; // Import the new intro screen
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
 
 interface FormsSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

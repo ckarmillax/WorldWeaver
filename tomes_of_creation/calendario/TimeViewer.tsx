@@ -1,12 +1,12 @@
 // tomes_of_creation/calendario/TimeViewer.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { TimeSetting, Translations } from '../../types';
-import { useGetAllItems, useDeleteItem } from '../../app_data/crudHooks';
-import { STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialScheduleIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { TimeSetting, Translations } from '@/types';
+import { useGetAllItems, useDeleteItem } from '@/app_data/crudHooks';
+import { STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialScheduleIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface TimeViewerProps {
   currentThemeStyles: ThemeModeStyles;

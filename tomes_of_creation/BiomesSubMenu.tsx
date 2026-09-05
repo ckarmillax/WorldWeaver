@@ -1,9 +1,9 @@
 // tomes_of_creation/BiomesSubMenu.tsx
 import React, { useEffect } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialForestIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '../components/shared/MaterialIcons';
-import { Translations, BiomeSubMenuOptionKey } from '../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialForestIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/components/shared/MaterialIcons';
+import { Translations, BiomeSubMenuOptionKey } from '@/types';
 
 interface BiomesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,12 +1,12 @@
 // components/FormLibraryViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { FormFile, Translations } from '../types'; 
-import { getAllItems, deleteItem, STORE_NAMES } from '../utils/db';
-import { WindowControls } from './shared/CommonControls';
-import { MaterialFolderSpecialIcon, MaterialDeleteIcon, MaterialEditIcon, MaterialOpenInFullIcon, MaterialInfoIcon } from './shared/MaterialIcons'; 
-import ConfirmationModal from './shared/ConfirmationModal';
-import ViewFormModal from './shared/ViewFormModal'; 
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { FormFile, Translations } from '@/types'; 
+import { getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialFolderSpecialIcon, MaterialDeleteIcon, MaterialEditIcon, MaterialOpenInFullIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons'; 
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import ViewFormModal from '@/components/shared/ViewFormModal'; 
 
 interface FormLibraryViewerProps {
   currentThemeStyles: ThemeModeStyles;

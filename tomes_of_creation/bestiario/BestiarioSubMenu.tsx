@@ -1,11 +1,11 @@
 // tomes_of_creation/bestiario/BestiarioSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import { 
   MaterialPetsIcon, MaterialAddIcon, MaterialViewListIcon, MaterialPestControlRodentIcon, MaterialCheckCircleIcon 
-} from '../../components/shared/MaterialIcons';
-import { Translations, BestiarioSubMenuOptionKey } from '../../types';
+} from '@/components/shared/MaterialIcons';
+import { Translations, BestiarioSubMenuOptionKey } from '@/types';
 
 interface BestiarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,9 +1,9 @@
 // tomes_of_creation/monetario/MonetarioSubMenu.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCoinsIcon, MaterialAddIcon, MaterialViewListIcon } from '../../components/shared/MaterialIcons';
-import { Translations, MainApplicationView } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCoinsIcon, MaterialAddIcon, MaterialViewListIcon } from '@/components/shared/MaterialIcons';
+import { Translations, MainApplicationView } from '@/types';
 
 interface MonetarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

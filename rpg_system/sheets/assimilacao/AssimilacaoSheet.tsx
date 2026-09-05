@@ -1,8 +1,8 @@
 // rpg_system/sheets/assimilacao/AssimilacaoSheet.tsx
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
-import { MaterialArrowBackIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
 
 interface AssimilacaoSheetProps {
   currentThemeStyles: ThemeModeStyles;

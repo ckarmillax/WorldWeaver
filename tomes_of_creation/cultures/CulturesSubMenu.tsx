@@ -1,9 +1,9 @@
 // tomes_of_creation/cultures/CulturesSubMenu.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialGroupsIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon, MaterialPsychologyIcon, MaterialTempleHinduIcon } from '../../components/shared/MaterialIcons';
-import { Translations, CultureSubMenuOptionKey } from '../../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialGroupsIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon, MaterialPsychologyIcon, MaterialTempleHinduIcon } from '@/components/shared/MaterialIcons';
+import { Translations, CultureSubMenuOptionKey } from '@/types';
 
 interface CulturesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

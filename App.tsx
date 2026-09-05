@@ -1,23 +1,23 @@
 
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { IntroPhase, ThemeName, ThemeMode, UserProfile, Translations, MainApplicationView } from './types'; // Added MainApplicationView
-import IntroScreen from './components/IntroScreen';
-import { MainApplication } from './components/MainApplication';
-import { defaultTheme, AppTheme, ThemeModeStyles } from './themes/defaultTheme';
-import { vampireTheme } from './themes/vampireTheme';
-import { acidSlimeTheme } from './themes/acidSlimeTheme';
-import { purpleWitchTheme } from './themes/purpleWitchTheme';
-import { oldScrollTheme } from './themes/oldScrollTheme';
-import { kawaiiDreamsTheme } from './themes/kawaiiDreamsTheme';
-import { pumpkinVinesTheme } from './themes/pumpkinVinesTheme';
-import { comicStoryTheme } from './themes/comicStoryTheme';
-import { necroIceTheme } from './themes/necroIceTheme'; 
-import { cyberpunkWorldTheme } from './themes/cyberpunkWorldTheme';
-import { initDB, getItemById, STORE_NAMES } from './utils/db';
-import { defaultLanguage, availableLanguages, getAvailableLanguage } from './locales/config';
-import LanguageSelectionModal from './settings/LanguageSelectionModal'; // Import for first-time use
-import { LoadingSpinner } from './components/shared/LoadingSpinner'; // Import shared spinner
+import { IntroPhase, ThemeName, ThemeMode, UserProfile, Translations, MainApplicationView } from '@/types'; // Added MainApplicationView
+import IntroScreen from '@/components/IntroScreen';
+import { MainApplication } from '@/components/MainApplication';
+import { defaultTheme, AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
+import { vampireTheme } from '@/themes/vampireTheme';
+import { acidSlimeTheme } from '@/themes/acidSlimeTheme';
+import { purpleWitchTheme } from '@/themes/purpleWitchTheme';
+import { oldScrollTheme } from '@/themes/oldScrollTheme';
+import { kawaiiDreamsTheme } from '@/themes/kawaiiDreamsTheme';
+import { pumpkinVinesTheme } from '@/themes/pumpkinVinesTheme';
+import { comicStoryTheme } from '@/themes/comicStoryTheme';
+import { necroIceTheme } from '@/themes/necroIceTheme'; 
+import { cyberpunkWorldTheme } from '@/themes/cyberpunkWorldTheme';
+import { initDB, getItemById, STORE_NAMES } from '@/utils/db';
+import { defaultLanguage, availableLanguages, getAvailableLanguage } from '@/locales/config';
+import LanguageSelectionModal from '@/settings/LanguageSelectionModal'; // Import for first-time use
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import shared spinner
 
 const themes: Record<ThemeName, AppTheme> = {
   default: defaultTheme,

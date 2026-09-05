@@ -2,13 +2,13 @@
 
 // tomes_of_creation/calendario/CalendarCreator.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Calendar, World, Translations, Month } from '../../types';
-import { useGetAllItems } from '../../app_data/crudHooks';
-import { STORE_NAMES, getItemById, addItem, updateItem } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialCalendarMonthIcon, MaterialInfoIcon, MaterialAddIcon, MaterialDeleteIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Calendar, World, Translations, Month } from '@/types';
+import { useGetAllItems } from '@/app_data/crudHooks';
+import { STORE_NAMES, getItemById, addItem, updateItem } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCalendarMonthIcon, MaterialInfoIcon, MaterialAddIcon, MaterialDeleteIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface CalendarCreatorProps {
   currentThemeStyles: ThemeModeStyles;

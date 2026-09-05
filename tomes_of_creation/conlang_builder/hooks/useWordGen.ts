@@ -3,9 +3,9 @@
  * Baseado no algoritmo WGoutput.tsx do ColangToolbox
  */
 import { useState, useCallback } from 'react';
-import { SoundChangeEngine } from '../lib/soundChangeEngine';
-import { CharacterGroup, Transform, SoundChange, WordGenConfig, WordGenResult } from '../types';
-import { checkApiHealth, generateWords as apiGenerateWords } from '../api/colangApi';
+import { SoundChangeEngine } from '@/tomes_of_creation/conlang_builder/lib/soundChangeEngine';
+import { CharacterGroup, Transform, SoundChange, WordGenConfig, WordGenResult } from '@/tomes_of_creation/conlang_builder/types';
+import { checkApiHealth, generateWords as apiGenerateWords } from '@/tomes_of_creation/conlang_builder/api/colangApi';
 
 export function useWordGeneration() {
   const [isGenerating, setIsGenerating] = useState(false);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { defaultDesignTokens } from '../../core/design';
+import { defaultDesignTokens } from '@/core/design';
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg';

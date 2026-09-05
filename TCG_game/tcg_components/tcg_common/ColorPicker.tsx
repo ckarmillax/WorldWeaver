@@ -1,10 +1,10 @@
 
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, RGBColor, HSLColor } from '../../tcg_utils/colorUtils';
-import Input from './Input';
-import Button from './Button';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, RGBColor, HSLColor } from '@/TCG_game/tcg_utils/colorUtils';
+import Input from '@/TCG_game/tcg_components/tcg_common/Input';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
 
 interface ColorPickerProps {
   value: string; // Current color in HEX format

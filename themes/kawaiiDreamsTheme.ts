@@ -1,5 +1,5 @@
 // themes/kawaiiDreamsTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // --- Color Palette (Pastel Dreams) ---
 const pastelPink = '#FFD1DC'; // Light Pink

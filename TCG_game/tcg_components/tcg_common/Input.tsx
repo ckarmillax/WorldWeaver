@@ -3,7 +3,7 @@
 // This file is kept to avoid breaking TCG Studio's local imports but should be considered obsolete for future development.
 // A proper fix would involve creating a shared component library.
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;

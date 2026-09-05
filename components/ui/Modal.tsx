@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { defaultDesignTokens } from '../../core/design';
+import { defaultDesignTokens } from '@/core/design';
 
 interface ModalProps {
   isOpen: boolean;

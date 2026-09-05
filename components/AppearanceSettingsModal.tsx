@@ -2,8 +2,8 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from './shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import { 
   MaterialDesktopWindowsIcon, 
   MaterialCloseIcon, 
@@ -16,8 +16,8 @@ import {
   MaterialFlashOnIcon,
   MaterialSkullIcon,
   MaterialDeveloperBoardIcon
-} from './shared/MaterialIcons';
-import { ThemeName, ThemeMode, Translations } from '../types';
+} from '@/components/shared/MaterialIcons';
+import { ThemeName, ThemeMode, Translations } from '@/types';
 
 interface AppearanceSettingsModalProps {
   isOpen: boolean;

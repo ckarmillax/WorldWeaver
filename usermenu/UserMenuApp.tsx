@@ -2,14 +2,14 @@
 
 // usermenu/UserMenuApp.tsx
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Translations, UserMenuOptionKey, UserProfile } from '../types';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialCloseIcon, MaterialKeyboardArrowDownIcon, MaterialAccountCircleIcon, MaterialArrowBackIcon } from '../components/shared/MaterialIcons';
-import UserMenuSubMenu from './UserMenuSubMenu';
-import UserCreator from './UserCreator';
-import { UserSelector } from './UserSelector';
-import { ThemeMode } from '../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations, UserMenuOptionKey, UserProfile } from '@/types';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon, MaterialKeyboardArrowDownIcon, MaterialAccountCircleIcon, MaterialArrowBackIcon } from '@/components/shared/MaterialIcons';
+import UserMenuSubMenu from '@/usermenu/UserMenuSubMenu';
+import UserCreator from '@/usermenu/UserCreator';
+import { UserSelector } from '@/usermenu/UserSelector';
+import { ThemeMode } from '@/types';
 
 interface UserMenuAppProps {
   currentThemeStyles: ThemeModeStyles;

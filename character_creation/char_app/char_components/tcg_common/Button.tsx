@@ -1,7 +1,7 @@
 
 
 import React from 'react';
-import { ThemeModeStyles } from '../../../../themes/defaultTheme'; 
+import { ThemeModeStyles } from '@/themes/defaultTheme'; 
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   themeStyles: ThemeModeStyles;

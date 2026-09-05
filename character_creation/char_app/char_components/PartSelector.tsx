@@ -1,10 +1,10 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import { CharacterPart, PartCategory } from '../char_types';
-import { PART_CATEGORIES_ORDER } from '../char_constants';
-import PartItem from './PartItem';
-import { ThemeModeStyles } from '../../../themes/defaultTheme';
-import { Translations } from '../../../types';
+import { CharacterPart, PartCategory } from '@/character_creation/char_app/char_types';
+import { PART_CATEGORIES_ORDER } from '@/character_creation/char_app/char_constants';
+import PartItem from '@/character_creation/char_app/char_components/PartItem';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
 
 interface PartSelectorProps {
   availableParts: CharacterPart[];

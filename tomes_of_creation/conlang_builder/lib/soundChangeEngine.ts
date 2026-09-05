@@ -6,7 +6,7 @@
  * trackeando quais regras foram aplicadas.
  */
 
-import { CharacterGroup, Transform, SoundChange, RuleApplication, EvolutionOutputStyle } from '../types';
+import { CharacterGroup, Transform, SoundChange, RuleApplication, EvolutionOutputStyle } from '@/tomes_of_creation/conlang_builder/types';
 import escapeRegexp from 'escape-string-regexp';
 
 interface SoundChangeModified {

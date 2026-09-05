@@ -1,9 +1,9 @@
 
 
 import React, { forwardRef } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { Translations } from '../../types';
-import { tailwindColorToHex, getContrastingTextColor, calculateBrightness } from '../../utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
+import { tailwindColorToHex, getContrastingTextColor, calculateBrightness } from '@/utils/colorUtils';
 
 export interface TooltipProps {
   isVisible: boolean;

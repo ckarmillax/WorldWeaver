@@ -1,5 +1,5 @@
 // tomes_of_creation/cultures/constants.ts
-import { CulturalAttributeKey, CulturalCharacteristicKey } from "../../types";
+import { CulturalAttributeKey, CulturalCharacteristicKey } from "@/types";
 
 interface AttributeDefinition {
     key: CulturalAttributeKey;

@@ -2,8 +2,8 @@
  * Hook para evolução de palavras (Word Evolver)
  */
 import { useState, useCallback } from 'react';
-import { SoundChangeEngine } from '../lib/soundChangeEngine';
-import { CharacterGroup, Transform, SoundChange } from '../types';
+import { SoundChangeEngine } from '@/tomes_of_creation/conlang_builder/lib/soundChangeEngine';
+import { CharacterGroup, Transform, SoundChange } from '@/tomes_of_creation/conlang_builder/types';
 
 export function useWordEvolve() {
   const [isEvolving, setIsEvolving] = useState(false);

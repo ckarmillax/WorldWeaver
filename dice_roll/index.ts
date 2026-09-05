@@ -1,3 +1,3 @@
 // dice_roll/index.ts — porta pública do módulo.
-export { DiceRollerApp } from './DiceRollerApp';
-export * from './diceUtils';
+export { DiceRollerApp } from '@/dice_roll/DiceRollerApp';
+export * from '@/dice_roll/diceUtils';

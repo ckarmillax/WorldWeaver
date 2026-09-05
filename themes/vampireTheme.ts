@@ -1,5 +1,5 @@
 // themes/vampireTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // Base styles for Vampire theme - more modern, Aero-like
 const vampireButtonBase = "px-4 py-2 rounded-md font-medium focus:outline-none focus:ring-2 transition-all duration-150 ease-in-out shadow-sm hover:shadow-md";

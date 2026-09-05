@@ -1,12 +1,12 @@
 
 
 import React, { useState, useEffect } from 'react';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import { World, Translations } from '../../types';
-import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '../../utils/db';
-import { WindowControls } from '../../components/shared/CommonControls';
-import { MaterialFileUploadIcon, MaterialPublicIcon, MaterialInfoIcon } from '../../components/shared/MaterialIcons';
-import ConfirmationModal from '../../components/shared/ConfirmationModal';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { World, Translations } from '@/types';
+import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialFileUploadIcon, MaterialPublicIcon, MaterialInfoIcon } from '@/components/shared/MaterialIcons';
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
 
 interface WorldCreatorProps {
   currentThemeStyles: ThemeModeStyles;

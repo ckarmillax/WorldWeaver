@@ -1,11 +1,11 @@
 // usermenu/UserCreator.tsx
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { UserProfile, MoralAlignment, Translations, ThemeMode } from '../types'; 
-import { addItem, updateItem, getItemById, STORE_NAMES } from '../utils/db';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialAccountCircleIcon, MaterialFileUploadIcon } from '../components/shared/MaterialIcons';
-import { MORAL_ALIGNMENT_VALUES } from './constants';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { UserProfile, MoralAlignment, Translations, ThemeMode } from '@/types'; 
+import { addItem, updateItem, getItemById, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialAccountCircleIcon, MaterialFileUploadIcon } from '@/components/shared/MaterialIcons';
+import { MORAL_ALIGNMENT_VALUES } from '@/usermenu/constants';
 
 interface UserCreatorProps {
   currentThemeStyles: ThemeModeStyles;

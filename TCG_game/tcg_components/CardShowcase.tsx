@@ -1,11 +1,11 @@
 
 import React, { useState, useMemo } from 'react';
-import { Card } from '../tcg_types';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import Input from './tcg_common/Input';
-import Button from './tcg_common/Button';
-import CardPreview from './CardPreview';
-import { TrashIcon, PencilAltIcon } from './icons/HeroIcons';
+import { Card } from '@/TCG_game/tcg_types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import Input from '@/TCG_game/tcg_components/tcg_common/Input';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import CardPreview from '@/TCG_game/tcg_components/CardPreview';
+import { TrashIcon, PencilAltIcon } from '@/TCG_game/tcg_components/icons/HeroIcons';
 
 interface CardShowcaseProps {
   currentThemeStyles: ThemeModeStyles;

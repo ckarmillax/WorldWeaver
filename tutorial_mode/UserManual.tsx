@@ -1,11 +1,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { UserManualCategory, UserManualSection, Translations, ThemeMode } from '../types'; // Added Translations, ThemeMode
-import { userManualContent } from './userManualData';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialIcon, MaterialMenuBookIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '../components/shared/MaterialIcons'; 
-import { tailwindColorToHex, calculateBrightness, getContrastingTextColor } from '../utils/colorUtils';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { UserManualCategory, UserManualSection, Translations, ThemeMode } from '@/types'; // Added Translations, ThemeMode
+import { userManualContent } from '@/tutorial_mode/userManualData';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialIcon, MaterialMenuBookIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '@/components/shared/MaterialIcons'; 
+import { tailwindColorToHex, calculateBrightness, getContrastingTextColor } from '@/utils/colorUtils';
 
 interface UserManualProps {
   currentThemeStyles: ThemeModeStyles;

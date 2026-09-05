@@ -1,5 +1,5 @@
 // usermenu/constants.ts
-import { MoralAlignment } from '../types';
+import { MoralAlignment } from '@/types';
 
 // The labels for these values will now come from translation files (e.g., "moralAlignments.lawfulGood")
 export const MORAL_ALIGNMENT_VALUES: MoralAlignment[] = [

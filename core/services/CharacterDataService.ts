@@ -5,15 +5,15 @@
  * Isso garante que personagens e partes customizadas sejam visíveis
  * para todo o app (busca semântica, grafo, RAG, avatar maker, etc.).
  */
-import { STORE_NAMES, addItem, getAllItems, getItemById, updateItem, deleteItem } from '../data/IndexedDBProvider';
+import { STORE_NAMES, addItem, getAllItems, getItemById, updateItem, deleteItem } from '@/core/data/IndexedDBProvider';
 import {
   CustomPartStored,
   SavedCharacterConfiguration,
   PartCategory,
   CharacterPart,
   SavedLayer,
-} from '../types/character';
-import { generateUUID, getZIndexForCategory, PREVIEW_WIDTH, PREVIEW_HEIGHT } from '../../character_creation/char_app/char_constants';
+} from '@/core/types/character';
+import { generateUUID, getZIndexForCategory, PREVIEW_WIDTH, PREVIEW_HEIGHT } from '@/character_creation/char_app/char_constants';
 
 // ---------- Custom Parts ----------
 export const addCustomPartToDB = async (

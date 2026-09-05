@@ -2,7 +2,7 @@
  * Presets de idiomas comuns
  * Baseado em padrões reais de línguas do mundo
  */
-import { CharacterGroup, Transform } from '../types';
+import { CharacterGroup, Transform } from '@/tomes_of_creation/conlang_builder/types';
 
 export interface LanguagePreset {
   id: string;

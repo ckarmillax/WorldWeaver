@@ -1,9 +1,9 @@
 
 import React from 'react';
-import { TCGIntroPhaseType } from './tcg_types';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { ThemeName, ThemeMode } from '../types';
-import { LoadingSpinner } from '../components/shared/LoadingSpinner'; // Import from shared location
+import { TCGIntroPhaseType } from '@/TCG_game/tcg_types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { ThemeName, ThemeMode } from '@/types';
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner'; // Import from shared location
 
 interface TCGIntroScreenProps {
   currentPhase: TCGIntroPhaseType;

@@ -2,8 +2,8 @@
 //
 // Implementação IndexedDB do IDataProvider. Movida verbatim de utils/db.ts
 // (Fase 3) — nenhum comportamento alterado. Mesma DB: 'worldweaver-data', v18.
-import type { IDataProvider } from './IDataProvider';
-import { BaseItem } from '../../types';
+import type { IDataProvider } from '@/core/data/IDataProvider';
+import { BaseItem } from '@/types';
 
 const DB_NAME = 'worldweaver-data';
 const DB_VERSION = 19; // Incremented for ColangBuilder stores

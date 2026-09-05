@@ -1,5 +1,5 @@
 // themes/comicStoryTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // --- Color Palette (Persona 5 Inspired) ---
 const p5Red = '#FF0000'; // Pure, vibrant red

@@ -1,30 +1,30 @@
 // rpg_system/RPGSystemApp.tsx
 import React, { useState } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Translations } from '../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Translations } from '@/types';
 import { 
   MaterialCloseIcon, MaterialKeyboardArrowDownIcon, MaterialRPGSystemIcon, MaterialSkullIcon, MaterialPetsIcon,
   MaterialDeveloperBoardIcon, MaterialFlashOnIcon, MaterialStyleIcon, MaterialPublicIcon, MaterialQuestionMarkIcon,
   MaterialPsychologyIcon, MaterialDiamondIcon, MaterialSecurityIcon, MaterialSwordsIcon,
   MaterialSpellBookIcon, MaterialAnvilIcon, MaterialSpikedMaceIcon, MaterialInfoIcon,
-} from '../components/shared/MaterialIcons';
-import { WindowControls } from '../components/shared/CommonControls';
-import Dnd5eSheet from './sheets/dnd5e/Dnd5eSheet';
-import Pathfinder2eSheet from './sheets/pathfinder2e/Pathfinder2eSheet';
-import VampireTheMasqueradeSheet from './sheets/vampire/VampireTheMasqueradeSheet';
-import FinalFantasySheet from './sheets/final_fantasy/FinalFantasySheet';
-import TheWitcherSheet from './sheets/thewitcher/TheWitcherSheet';
-import Cthulhu7eSheet from './sheets/cthulhu/Cthulhu7eSheet';
-import Werewolf5eSheet from './sheets/werewolf/Werewolf5eSheet';
-import OrdemParanormalSheet from './sheets/ordem_paranormal/OrdemParanormalSheet';
-import TormentaSheet from './sheets/tormenta/TormentaSheet';
-import ThreeDetVictorySheet from './sheets/3dt_victory/ThreeDetVictorySheet';
-import AssimilacaoSheet from './sheets/assimilacao/AssimilacaoSheet';
-import CyberpunkRedSheet from './sheets/cyberpunk_red/CyberpunkRedSheet';
-import GurpsSheet from './sheets/gurps/GurpsSheet';
-import MutantesMalfeitoresSheet from './sheets/mutantes_malfeitores/MutantesMalfeitoresSheet';
-import WfrpSheet from './sheets/wfrp/WfrpSheet';
-import ShadowrunSheet from './sheets/shadowrun/ShadowrunSheet';
+} from '@/components/shared/MaterialIcons';
+import { WindowControls } from '@/components/shared/CommonControls';
+import Dnd5eSheet from '@/rpg_system/sheets/dnd5e/Dnd5eSheet';
+import Pathfinder2eSheet from '@/rpg_system/sheets/pathfinder2e/Pathfinder2eSheet';
+import VampireTheMasqueradeSheet from '@/rpg_system/sheets/vampire/VampireTheMasqueradeSheet';
+import FinalFantasySheet from '@/rpg_system/sheets/final_fantasy/FinalFantasySheet';
+import TheWitcherSheet from '@/rpg_system/sheets/thewitcher/TheWitcherSheet';
+import Cthulhu7eSheet from '@/rpg_system/sheets/cthulhu/Cthulhu7eSheet';
+import Werewolf5eSheet from '@/rpg_system/sheets/werewolf/Werewolf5eSheet';
+import OrdemParanormalSheet from '@/rpg_system/sheets/ordem_paranormal/OrdemParanormalSheet';
+import TormentaSheet from '@/rpg_system/sheets/tormenta/TormentaSheet';
+import ThreeDetVictorySheet from '@/rpg_system/sheets/3dt_victory/ThreeDetVictorySheet';
+import AssimilacaoSheet from '@/rpg_system/sheets/assimilacao/AssimilacaoSheet';
+import CyberpunkRedSheet from '@/rpg_system/sheets/cyberpunk_red/CyberpunkRedSheet';
+import GurpsSheet from '@/rpg_system/sheets/gurps/GurpsSheet';
+import MutantesMalfeitoresSheet from '@/rpg_system/sheets/mutantes_malfeitores/MutantesMalfeitoresSheet';
+import WfrpSheet from '@/rpg_system/sheets/wfrp/WfrpSheet';
+import ShadowrunSheet from '@/rpg_system/sheets/shadowrun/ShadowrunSheet';
 
 
 interface RPGSystemAppProps {

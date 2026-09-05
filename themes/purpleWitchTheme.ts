@@ -1,5 +1,5 @@
 // themes/purpleWitchTheme.ts
-import { AppTheme, ThemeModeStyles } from './defaultTheme';
+import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
 
 // Base styles for Purple Witch theme - elegant, mystical
 const witchButtonBase = "px-4 py-2 rounded-lg font-medium focus:outline-none focus:ring-2 transition-all duration-200 ease-in-out shadow-md hover:shadow-lg";

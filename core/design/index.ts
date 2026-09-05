@@ -1,5 +1,5 @@
-export { defaultDesignTokens } from './tokens';
-export type { DesignTokens } from './tokens';
+export { defaultDesignTokens } from '@/core/design/tokens';
+export type { DesignTokens } from '@/core/design/tokens';
 
-export { getTextureClasses, themeTextureMap } from './textures';
-export type { TextureType, TextureConfig } from './textures';
+export { getTextureClasses, themeTextureMap } from '@/core/design/textures';
+export type { TextureType, TextureConfig } from '@/core/design/textures';

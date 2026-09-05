@@ -1,8 +1,8 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
 import {
   MaterialPaletteIcon,
   MaterialAccountCircleIcon,
@@ -17,10 +17,10 @@ import {
   MaterialPlayCircleOutlineIcon,
   MaterialStopCircleOutlineIcon,
   MaterialHeartIcon,
-} from '../components/shared/MaterialIcons';
-import { SettingsOptionKey, Translations } from '../types';
-import SimpleTooltip from '../components/shared/SimpleTooltip';
-import CreditsModal from '../components/shared/CreditsModal';
+} from '@/components/shared/MaterialIcons';
+import { SettingsOptionKey, Translations } from '@/types';
+import SimpleTooltip from '@/components/shared/SimpleTooltip';
+import CreditsModal from '@/components/shared/CreditsModal';
 
 
 interface SettingsSubMenuProps {

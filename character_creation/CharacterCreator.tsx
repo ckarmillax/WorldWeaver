@@ -1,11 +1,11 @@
 
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { Character, Translations } from '../types'; 
-import { addItem, getAllItems, deleteItem, STORE_NAMES } from '../utils/db';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialInfoIcon } from '../components/shared/MaterialIcons'; // Added
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { Character, Translations } from '@/types'; 
+import { addItem, getAllItems, deleteItem, STORE_NAMES } from '@/utils/db';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialInfoIcon } from '@/components/shared/MaterialIcons'; // Added
 
 interface CharacterCreatorProps {
   currentThemeStyles: ThemeModeStyles;

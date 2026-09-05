@@ -1,10 +1,10 @@
 
 
 import React from 'react';
-import { ThemeModeStyles } from '../../../themes/defaultTheme'; // Adjusted path
-import { Translations } from '../../../types'; // Adjusted path
-import { WindowControls } from '../../../components/shared/CommonControls';
-import { MaterialCloseIcon } from '../../../components/shared/MaterialIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
+import { Translations } from '@/types'; // Adjusted path
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialCloseIcon } from '@/components/shared/MaterialIcons';
 
 
 interface ModalProps {

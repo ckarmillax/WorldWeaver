@@ -1,9 +1,9 @@
 // tomes_of_creation/EcossistarioSubMenu.tsx
 import React from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { MaterialForestIcon, MaterialLanIcon } from '../components/shared/MaterialIcons';
-import { Translations } from '../types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { MaterialForestIcon, MaterialLanIcon } from '@/components/shared/MaterialIcons';
+import { Translations } from '@/types';
 
 interface EcossistarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -14,6 +14,6 @@ export type {
   AISearchResponse,
   AIServiceConfig,
   IAService,
-} from './AIService';
+} from '@/core/ai/AIService';
 
-export { ApiProvider } from './ApiProvider';
+export { ApiProvider } from '@/core/ai/ApiProvider';

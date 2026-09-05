@@ -2,17 +2,17 @@
  * ColangSubMenu — Tela principal do modulo de conlangs
  */
 import React, { useState, useMemo } from "react";
-import type { ThemeModeStyles } from "../../../themes/defaultTheme";
-import type { Translations } from "../../../types";
-import { MaterialTranslateIcon, MaterialAutoStoriesIcon, MaterialPsychologyIcon } from "../../../components/shared/MaterialIcons";
-import { WindowControls } from "../../../components/shared/CommonControls";
-import { LanguagePanel } from "./LanguagePanel";
-import { LanguageCreator } from "./LanguageCreator";
-import { WordGenerator } from "./wg/WordGenerator";
-import { WordEvolver } from "./we/WordEvolver";
-import { LexiconBrowser } from "./lex/LexiconBrowser";
-import type { Language } from "../types";
-import { useConlangDB } from "../hooks/useConlangDB";
+import type { ThemeModeStyles } from "@/themes/defaultTheme";
+import type { Translations } from "@/types";
+import { MaterialTranslateIcon, MaterialAutoStoriesIcon, MaterialPsychologyIcon } from "@/components/shared/MaterialIcons";
+import { WindowControls } from "@/components/shared/CommonControls";
+import { LanguagePanel } from "@/tomes_of_creation/conlang_builder/components/LanguagePanel";
+import { LanguageCreator } from "@/tomes_of_creation/conlang_builder/components/LanguageCreator";
+import { WordGenerator } from "@/tomes_of_creation/conlang_builder/components/wg/WordGenerator";
+import { WordEvolver } from "@/tomes_of_creation/conlang_builder/components/we/WordEvolver";
+import { LexiconBrowser } from "@/tomes_of_creation/conlang_builder/components/lex/LexiconBrowser";
+import type { Language } from "@/tomes_of_creation/conlang_builder/types";
+import { useConlangDB } from "@/tomes_of_creation/conlang_builder/hooks/useConlangDB";
 
 type ColangTab = "wordGenerator" | "wordEvolver" | "lexicon";
 

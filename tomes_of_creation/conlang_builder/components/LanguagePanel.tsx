@@ -2,10 +2,10 @@
  * LanguagePanel — Lista lateral de idiomas
  */
 import React from "react";
-import type { ThemeModeStyles } from "../../../themes/defaultTheme";
-import type { Translations } from "../../../types";
-import type { Language } from "../types";
-import { MaterialAddIcon } from "../../../components/shared/MaterialIcons";
+import type { ThemeModeStyles } from "@/themes/defaultTheme";
+import type { Translations } from "@/types";
+import type { Language } from "@/tomes_of_creation/conlang_builder/types";
+import { MaterialAddIcon } from "@/components/shared/MaterialIcons";
 
 interface Props {
   languages: Language[];

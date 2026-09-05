@@ -1,14 +1,14 @@
 
 import React, { useState, useCallback, useMemo } from 'react';
-import { Card, Deck, CardGameSystem } from '../tcg_types';
-import Button from './tcg_common/Button';
-import Input from './tcg_common/Input';
-import Select from './tcg_common/Select';
-import CardPreview from './CardPreview';
-import { GAME_SYSTEMS } from '../tcg_constants';
-import { PlusCircleIcon, TrashIcon } from './icons/HeroIcons';
-import { ThemeModeStyles } from '../../themes/defaultTheme';
-import Modal from '../../character_creation/char_app/char_components/Modal';
+import { Card, Deck, CardGameSystem } from '@/TCG_game/tcg_types';
+import Button from '@/TCG_game/tcg_components/tcg_common/Button';
+import Input from '@/TCG_game/tcg_components/tcg_common/Input';
+import Select from '@/TCG_game/tcg_components/tcg_common/Select';
+import CardPreview from '@/TCG_game/tcg_components/CardPreview';
+import { GAME_SYSTEMS } from '@/TCG_game/tcg_constants';
+import { PlusCircleIcon, TrashIcon } from '@/TCG_game/tcg_components/icons/HeroIcons';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import Modal from '@/character_creation/char_app/char_components/Modal';
 
 
 interface DeckBuilderProps {

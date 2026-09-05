@@ -6,7 +6,7 @@
 // implementação diretamente — importam via utils/db.ts (shim) ou
 // diretamente de core/data/index.ts quando a seleção dinâmica de
 // provider for ativada (Fase 5).
-import { BaseItem } from '../../types';
+import { BaseItem } from '@/types';
 
 export interface IDataProvider {
   initDB(): Promise<unknown>;

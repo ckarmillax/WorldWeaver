@@ -1,7 +1,7 @@
 // components/Sidebar.tsx
 import React from 'react';
-import { UserProfile, ThemeMode, Translations } from '../types';
-import { ThemeModeStyles } from '../themes/defaultTheme';
+import { UserProfile, ThemeMode, Translations } from '@/types';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { 
     MaterialAccountCircleIcon, 
     MaterialCloseIcon,
@@ -12,8 +12,8 @@ import {
     MaterialSchoolIcon, 
     MaterialDiceIcon,
     MaterialRPGSystemIcon, // New icon
-} from './shared/MaterialIcons';
-import { tailwindColorToHex } from '../utils/colorUtils';
+} from '@/components/shared/MaterialIcons';
+import { tailwindColorToHex } from '@/utils/colorUtils';
 
 
 interface SidebarProps {

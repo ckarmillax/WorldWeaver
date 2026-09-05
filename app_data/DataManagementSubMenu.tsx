@@ -2,13 +2,13 @@
 
 // app_data/DataManagementSubMenu.tsx
 import React, { useState, useCallback, ChangeEvent, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { STORE_NAMES as WORLDWEAVER_STORE_NAMES, initDB } from '../utils/db'; 
-import { clearAllTCGData, STORES as TCG_STORE_NAMES_CONST, openDB as tcgOpenDB } from '../TCG_game/tcg_services/indexedDBService'; 
-import { Translations } from '../types'; 
-import ConfirmationModal from '../components/shared/ConfirmationModal';
-import { defaultLanguage } from '../locales/config';
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { STORE_NAMES as WORLDWEAVER_STORE_NAMES, initDB } from '@/utils/db'; 
+import { clearAllTCGData, STORES as TCG_STORE_NAMES_CONST, openDB as tcgOpenDB } from '@/TCG_game/tcg_services/indexedDBService'; 
+import { Translations } from '@/types'; 
+import ConfirmationModal from '@/components/shared/ConfirmationModal';
+import { defaultLanguage } from '@/locales/config';
 import { 
   MaterialDownloadIcon,
   MaterialFileUploadIcon, 
@@ -16,7 +16,7 @@ import {
   MaterialSystemUpdateAltIcon, 
   MaterialInfoIcon,
   MaterialDeleteSweepIcon,
-} from '../components/shared/MaterialIcons';
+} from '@/components/shared/MaterialIcons';
 
 interface DataManagementSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

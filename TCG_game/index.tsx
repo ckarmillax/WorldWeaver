@@ -3,9 +3,9 @@
 
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './TCGStudioApp'; // Changed from './tcg_app'
-import { defaultTheme, ThemeModeStyles } from '../themes/defaultTheme'; // Import theme definitions
-import { ThemeName, ThemeMode, Translations } from '../types'; // Import ThemeName and ThemeMode
+import App from '@/TCG_game/TCGStudioApp'; // Changed from '@/TCG_game/tcg_app'
+import { defaultTheme, ThemeModeStyles } from '@/themes/defaultTheme'; // Import theme definitions
+import { ThemeName, ThemeMode, Translations } from '@/types'; // Import ThemeName and ThemeMode
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

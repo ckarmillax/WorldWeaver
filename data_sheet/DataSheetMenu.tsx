@@ -1,10 +1,10 @@
 
 
 import React, { useState, useEffect, useCallback, ChangeEvent, useRef } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { WindowControls } from '../components/shared/CommonControls';
-import { STORE_NAMES, getAllItems, addItem, initDB } from '../utils/db';
-import { Translations } from '../types'; // Added Translations
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { WindowControls } from '@/components/shared/CommonControls';
+import { STORE_NAMES, getAllItems, addItem, initDB } from '@/utils/db';
+import { Translations } from '@/types'; // Added Translations
 import { 
   MaterialDownloadIcon,
   MaterialFileUploadIcon, 
@@ -12,8 +12,8 @@ import {
   MaterialCategoryIcon,
   MaterialListAltIcon,
   MaterialFormatShapesIcon,
-} from '../components/shared/MaterialIcons';
-import { UserProfile, Character, Tome, RPGSheet, FormFile, BaseItem } from '../types';
+} from '@/components/shared/MaterialIcons';
+import { UserProfile, Character, Tome, RPGSheet, FormFile, BaseItem } from '@/types';
 
 interface DataSheetMenuProps {
   currentThemeStyles: ThemeModeStyles;

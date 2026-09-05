@@ -1,10 +1,10 @@
 // usermenu/UserSelector.tsx
 import React, { useState, useEffect, useCallback } from 'react';
-import { ThemeModeStyles } from '../themes/defaultTheme';
-import { UserProfile, Translations } from '../types'; 
-import { getAllItems, deleteItem, deleteAllDataForUser, STORE_NAMES } from '../utils/db'; 
-import { WindowControls } from '../components/shared/CommonControls';
-import ConfirmationModal from '../components/shared/ConfirmationModal'; // Updated import
+import { ThemeModeStyles } from '@/themes/defaultTheme';
+import { UserProfile, Translations } from '@/types'; 
+import { getAllItems, deleteItem, deleteAllDataForUser, STORE_NAMES } from '@/utils/db'; 
+import { WindowControls } from '@/components/shared/CommonControls';
+import ConfirmationModal from '@/components/shared/ConfirmationModal'; // Updated import
 import { 
   MaterialAccountCircleIcon, 
   MaterialEditIcon, 
@@ -12,7 +12,7 @@ import {
   MaterialCheckCircleIcon, 
   MaterialPlayCircleOutlineIcon, 
   MaterialStopCircleOutlineIcon,
-} from '../components/shared/MaterialIcons'; 
+} from '@/components/shared/MaterialIcons'; 
 // Locally defined hexToRgb and RGBColor interface if not globally available
 interface RGBColor { r: number; g: number; b: number; }
 
