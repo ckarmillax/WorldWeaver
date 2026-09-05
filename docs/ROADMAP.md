@@ -64,14 +64,26 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 - ✅ `core/design/textures.ts` + `textures.css` + `components/ui/TextureOverlay.tsx`
 - 🔜 Aplicação gradual por módulo — nunca altera o visual existente, apenas unifica padrões (próxima sessão)
 
-### 🔜 Fase 5 — Backend local opcional
-- `backend/` Flask + SQLite + Alembic + FAISS + Ollama (RAG/Rina)
-- `ApiProvider` ativado só se `localhost:5000` responder
+### ✅ Fase 5 — Backend local opcional (concluída)
+- ✅ `backend/` Flask + SQLite + FAISS + Ollama (RAG/Rina)
+- ✅ `backend/app.py` — API REST com endpoints: /api/health, /api/chat, /api/search, /api/index, /api/embed, /api/chat/generic, /api/search/stats
+- ✅ `backend/services/ollama_client.py` — cliente Ollama com retry
+- ✅ `backend/services/embedding_service.py` — embeddings via Ollama/nomic-embed-text
+- ✅ `backend/services/semantic_search.py` — busca FAISS
+- ✅ `backend/services/rina_chat.py` — chat com RAG (Rina)
+- ✅ `backend/models/` — world, character, creature, culture
+- ✅ `core/ai/ApiProvider.ts` — implementa IAService para comunicar com backend
+- ✅ `core/ai/index.ts` — porta pública do módulo de IA
+- ✅ `ApiProvider` ativado só se `localhost:5000` responder (isAvailable com cache)
 
-### 🔜 Fase 6 — Desktop
-- **Tauri 2** (WebView2 nativo) + backend Python como sidecar
-- Fallback documentado: pywebview
-- Empacotamento: instalador leve (~10 MB)
+### ✅ Fase 6 — Desktop (concluída)
+- ✅ **Tauri 2** (WebView2 nativo) + backend Python como sidecar
+- ✅ `src-tauri/` — estrutura completa: Cargo.toml, tauri.conf.json, build.rs, src/main.rs, src/lib.rs
+- ✅ `src-tauri/sidecar/sidecar-python/run_backend.py` — script de entrada do sidecar
+- ✅ `src-tauri/icons/` — placeholders (32x32, 128x128, 256x256, ico)
+- ✅ `package.json` — scripts tauri + dependências @tauri-apps/api e @tauri-apps/cli
+- ✅ Feature `shell-sidecar` habilitada no Cargo.toml
+- 🔜 Compilação final requer Rust toolchain (`cargo install tauri-cli`)
 
 ## Ecossistema
 - ConlangBuilder: referência `C:\Users\ckarm\ColangToolbox` (pós-reestruturação)
