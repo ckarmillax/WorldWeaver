@@ -7,16 +7,34 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependências / build
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
+# Dados locais e bancos
+*.db
+*.sqlite
+app_data/*.db
+
+# Ambientes
+venv/
+.venv/
+__pycache__/
+
+# Ferramentas de IA/assistentes (artefatos locais)
+.chunkhound*
+.aider*
+.cache/
+
+# SO / editor
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
+Thumbs.db
+~$*
 *.suo
 *.ntvs*
 *.njsproj

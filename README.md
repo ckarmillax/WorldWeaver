@@ -1,14 +1,16 @@
-# Run and deploy your AI Studio app
+# WorldWeaver
 
-This contains everything you need to run your app locally.
+Aplicativo **local-first** de worldbuilding para escritores, mestres de RPG e criadores de mundos.
 
-## Run Locally
+## Rodar localmente
 
-**Prerequisites:**  Node.js
+1. `npm install`
+2. `npm run dev` — abre em `http://localhost:5173`
+3. `npm run build` — build de produção em `dist/`
 
+## Arquitetura (v1.6.0.8 + restructure/v2)
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- **Frontend:** React 19 + TypeScript + Vite
+- **Dados:** IndexedDB (`utils/db.ts`, DB v18) — 100% local
+- **Módulos:** `tomes_of_creation`, `character_creation`, `rpg_sheets` (menus), `rpg_system` (fichas por sistema), `TCG_game` (CardWeaver Studio), `interactive_book`, `dice_roll`, `usermenu`, `settings`, `themes`, `tutorial_mode`, `locales`, `devmode`, `app_data`
+
