@@ -61,6 +61,7 @@ export const LexiconBrowser: React.FC<Props> = ({ language, currentThemeStyles, 
   const [msg, setMsg] = useState("");
 
   const [query, setQuery] = useState("");
+  const [tran, setTran] = useState<Record<string, string>>({});
   const [semantic, setSemantic] = useState<SemanticHit[] | null>(null);
   const [searching, setSearching] = useState(false);
   const [semanticBadge, setSemanticBadge] = useState<string | null>(null);
@@ -93,6 +94,14 @@ export const LexiconBrowser: React.FC<Props> = ({ language, currentThemeStyles, 
     } catch (err) {
       setMsg(err instanceof Error ? err.message : String(err));
     }
+  };
+
+  const translateDef = async (w: string, txt: string) => {
+    try {
+      const r = await fetch(BACKEND_URL + "/api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: txt, target: "Portugues" }), signal: AbortSignal.timeout(60000) });
+      const d = await r.json();
+      setTran((m) => ({ ...m, [w]: d.translation || "" }));
+    } catch { /* ignorar */ }
   };
 
   const runSemanticSearch = async () => {
@@ -201,6 +210,8 @@ export const LexiconBrowser: React.FC<Props> = ({ language, currentThemeStyles, 
               <span className="font-medium">{e.word}</span>
               {e.meaning && <span className="opacity-70 ml-2">— {e.meaning}</span>}
             </div>
+            <button onClick={() => translateDef(e.word, e.meaning || e.word)} className="text-xs opacity-70 hover:opacity-100 mr-2" title="Traduzir definicao p/ pt">Traduzir</button>
+            {tran[e.word] && <span className="text-xs opacity-70">{tran[e.word]}</span>}
             {typeof e.id === "number" && (
               <button
                 onClick={() => handleRemove(e.id as number)}
