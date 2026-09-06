@@ -58,3 +58,5 @@ export { default as CurrencyCreator } from '@/features/tomes/monetario/CurrencyC
 export { default as CurrencyViewer } from '@/features/tomes/monetario/CurrencyViewer';
 // Codex Arcanum — Boticário (poções/venenos/elixires)
 export { default as ApotecaSubMenu } from '@/features/tomes/apoteca/ApotecaSubMenu';
+// Codex Arcanum — Alquimiário (materiais + receitas)
+export { default as AlquimiarioSubMenu } from '@/features/tomes/alquimiario/AlquimiarioSubMenu';

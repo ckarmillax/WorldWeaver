@@ -438,6 +438,7 @@ export type MainApplicationView =
   'creatureViewer' |
   'creatureViewModal' |
   'boticarioSubMenu' |
+  'alquimiarioSubMenu' |
   'glossarySubMenu' |
   'glossaryCreator' |
   'glossaryViewer' |

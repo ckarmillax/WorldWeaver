@@ -80,6 +80,7 @@ import {
   CulturesSubMenu, CultureCreator, CultureViewer,
   BestiarioSubMenu, CreatureCreator, CreatureViewer,
   ApotecaSubMenu,
+  AlquimiarioSubMenu,
 } from '@/features/tomes';
 import TomesExplorer from '@/features/tomes/explorer/TomesExplorer'; 
 import CharacterCreator from '@/features/character/CharacterCreator';
@@ -163,7 +164,7 @@ interface StaticSearchableItemInternal {
 
 const MODULE_VIEWS_CONFIG = {
   tomes: {
-    views: ['tomesSubMenu', 'tomesExplorer', 'worldsSubMenu', 'worldCreator', 'worldViewer', 'cartografarioSubMenu', 'mapCreator', 'mapViewer', 'ecossistarioSubMenu', 'herbarioSubMenu', 'plantCreator', 'herbariumCreator', 'herbariumViewer', 'herbariumDetailViewer', 'calendarioSubMenu', 'calendarCreator', 'calendarViewer', 'timeCreator', 'timeViewer', 'eventCreator', 'eventViewer', 'chronologicalEventViewer', 'biomesSubMenu', 'biomeCreator', 'biomeViewer', 'glossarySubMenu', 'glossaryCreator', 'glossaryViewer', 'culturesSubMenu', 'cultureCreator', 'cultureViewer', 'literarioSubMenu', 'obraCreator', 'obraViewer', 'monetarioSubMenu', 'currencyCreator', 'currencyViewer', 'bestiarioSubMenu', 'creatureCreator', 'creatureViewer', 'creatureViewModal', 'boticarioSubMenu'] as MainApplicationView[],
+    views: ['tomesSubMenu', 'tomesExplorer', 'worldsSubMenu', 'worldCreator', 'worldViewer', 'cartografarioSubMenu', 'mapCreator', 'mapViewer', 'ecossistarioSubMenu', 'herbarioSubMenu', 'plantCreator', 'herbariumCreator', 'herbariumViewer', 'herbariumDetailViewer', 'calendarioSubMenu', 'calendarCreator', 'calendarViewer', 'timeCreator', 'timeViewer', 'eventCreator', 'eventViewer', 'chronologicalEventViewer', 'biomesSubMenu', 'biomeCreator', 'biomeViewer', 'glossarySubMenu', 'glossaryCreator', 'glossaryViewer', 'culturesSubMenu', 'cultureCreator', 'cultureViewer', 'literarioSubMenu', 'obraCreator', 'obraViewer', 'monetarioSubMenu', 'currencyCreator', 'currencyViewer', 'bestiarioSubMenu', 'creatureCreator', 'creatureViewer', 'creatureViewModal', 'boticarioSubMenu', 'alquimiarioSubMenu'] as MainApplicationView[],
     entry: 'tomesSubMenu' as MainApplicationView,
   },
   characters: {
@@ -489,7 +490,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
     { id: 'tomes-biomes-create', nameKey: 'biomesSubMenu.createBiome.title', defaultName: 'Criar Bioma', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialAddLocationAltIcon className="w-4 h-4" />, navigateTo: 'biomeCreator' },
     { id: 'tomes-biomes-view', nameKey: 'biomesSubMenu.viewBiomes.title', defaultName: 'Ver Biomas', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialViewListIcon className="w-4 h-4" />, navigateTo: 'biomeViewer' },
     { id: 'tomes-boticario', nameKey: 'tomesSubMenu.boticario.title', defaultName: 'Boticário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialScienceIcon className="w-4 h-4" />, navigateTo: 'boticarioSubMenu' },
-    { id: 'tomes-alquimiario', nameKey: 'tomesSubMenu.alquimiario.title', defaultName: 'Alquimiário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialFilterVintageIcon className="w-4 h-4" />, navigateTo: 'tomesSubMenu' },
+    { id: 'tomes-alquimiario', nameKey: 'tomesSubMenu.alquimiario.title', defaultName: 'Alquimiário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialFilterVintageIcon className="w-4 h-4" />, navigateTo: 'alquimiarioSubMenu' },
     { id: 'tomes-herbario', nameKey: 'tomesSubMenu.herbario.title', defaultName: 'Herbário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialGrassIcon className="w-4 h-4" />, navigateTo: 'herbarioSubMenu' },
     { id: 'tomes-receituario', nameKey: 'tomesSubMenu.receituario.title', defaultName: 'Receituário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialRestaurantMenuIcon className="w-4 h-4" />, navigateTo: 'tomesSubMenu' },
     { id: 'tomes-pragario', nameKey: 'tomesSubMenu.pragario.title', defaultName: 'Pragário', typeKey: 'search.type.tomeSection', defaultType: 'Seção de Tomos', icon: <MaterialBugReportIcon className="w-4 h-4" />, navigateTo: 'tomesSubMenu' },
@@ -624,6 +625,9 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
             break;
         case 'boticario':
             navigateTo('boticarioSubMenu', undefined, 'tomeSection');
+            break;
+        case 'alquimiario':
+            navigateTo('alquimiarioSubMenu', undefined, 'tomeSection');
             break;
         default:
             navigateTo('tomesExplorer');
@@ -1460,6 +1464,14 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
         )}
         {currentView === 'boticarioSubMenu' && (
           <ApotecaSubMenu
+            currentThemeStyles={currentThemeStyles}
+            translations={translations}
+            onGoBack={() => navigateTo('tomesSubMenu', undefined, 'tomeSection')}
+            activeUserId={activeUserId}
+          />
+        )}
+        {currentView === 'alquimiarioSubMenu' && (
+          <AlquimiarioSubMenu
             currentThemeStyles={currentThemeStyles}
             translations={translations}
             onGoBack={() => navigateTo('tomesSubMenu', undefined, 'tomeSection')}
