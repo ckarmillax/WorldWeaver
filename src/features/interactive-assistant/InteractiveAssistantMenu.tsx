@@ -63,13 +63,14 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     const t = text.trim();
     if (!t || chatting) return;
     lastUserRef.current = t;
+    const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
     setMessages((m) => [...m, { role: "user", content: t }]);
     setInput(""); setChatting(true);
     try {
       const r = await fetch(`${API}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: t, use_rag: true, system_prompt: persona }),
+        body: JSON.stringify({ message: t, use_rag: true, system_prompt: persona, history }),
         signal: AbortSignal.timeout(120000),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -79,7 +80,7 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: `(backend offline: ${e instanceof Error ? e.message : String(e)})` }]);
     } finally { setChatting(false); }
-  }, [chatting, persona]);
+  }, [chatting, persona, messages]);
 
   const speak = useCallback(async (text: string) => {
     if (!text) return;

@@ -32,7 +32,8 @@ class RinaChatService:
         self.ollama = get_ollama_client()
         self.search_service = get_semantic_search_service()
     
-    def chat(self, message: str, use_rag: bool = True, system_prompt: Optional[str] = None) -> Dict[str, Any]:
+    def chat(self, message: str, use_rag: bool = True, system_prompt: Optional[str] = None,
+                 history: Optional[List[Dict[str, str]]] = None) -> Dict[str, Any]:
         """
         Gera resposta da Rina.
 
@@ -40,6 +41,7 @@ class RinaChatService:
             message: Pergunta do usuário
             use_rag: Se True, busca contexto semântico antes de responder
             system_prompt: Sobrescreve o prompt de sistema (personalidade da Rina)
+            history: Mensagens anteriores (role user/assistant) p/ manter contexto
 
         Returns:
             Dict com 'response', 'context_used' e 'sources'
@@ -69,10 +71,15 @@ class RinaChatService:
             else:
                 prompt = message
             
-            messages = [
+            messages: List[Dict[str, str]] = [
                 {'role': 'system', 'content': system_prompt or SYSTEM_PROMPT},
-                {'role': 'user', 'content': prompt}
             ]
+            if history:
+                for h in history[-12:]:
+                    role = h.get('role')
+                    if role in ('user', 'assistant') and h.get('content'):
+                        messages.append({'role': role, 'content': h['content'][:2000]})
+            messages.append({'role': 'user', 'content': prompt})
             
             result = self.ollama.generate_chat(messages, temperature=0.7)
             response = result.get('message', {}).get('content', '')
