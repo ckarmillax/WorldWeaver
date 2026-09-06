@@ -238,6 +238,25 @@ def stt():
     return jsonify({'text': text})
 
 
+# ========== Rota de tradução ==========
+
+@app.route('/api/translate', methods=['POST'])
+def translate():
+    """Traduz texto via TranslateGemma (Ollama local)."""
+    from services.translate_service import translate as do_translate
+
+    data = request.get_json()
+    if not data or not data.get('text'):
+        return jsonify({'error': 'Campo "text" é obrigatório'}), 400
+
+    try:
+        result = do_translate(data['text'], target=data.get('target') or 'Português')
+    except Exception as exc:
+        return jsonify({'error': str(exc)}), 502
+
+    return jsonify({'translation': result})
+
+
 # ========== Inicialização ==========
 
 if __name__ == '__main__':

@@ -63,3 +63,7 @@ TTS_CACHE_DIR = os.getenv('TTS_CACHE_DIR', str(BASE_DIR / 'data' / 'tts_cache'))
 WHISPER_MODEL = os.getenv('WHISPER_MODEL', 'base')
 WHISPER_LANG = os.getenv('WHISPER_LANG', 'pt')
 WHISPER_OUTPUT_DIR = os.getenv('WHISPER_OUTPUT_DIR', str(BASE_DIR / 'data' / 'stt_cache'))
+
+# ========== Tradução local (TranslateGemma via Ollama) ==========
+# Tag do modelo no Ollama (ajuste se o nº difere no `aim list`).
+OLLAMA_MODEL_TRANSLATE = os.getenv('OLLAMA_MODEL_TRANSLATE', 'translatégemma:4b-it-q4_K_M')
