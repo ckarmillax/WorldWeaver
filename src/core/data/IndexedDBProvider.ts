@@ -6,7 +6,7 @@ import type { IDataProvider } from '@/core/data/IDataProvider';
 import { BaseItem } from '@/core/types';
 
 const DB_NAME = 'worldweaver-data';
-const DB_VERSION = 23; // v23: stores TCG (decks/lore/stories/gameRules) unificadas na DB central
+const DB_VERSION = 24; // v24: stores dos novos tomos (concoctions/alchemy_materials/alchemy_recipes/artifacts)
 
 export const STORE_NAMES = {
   TOMES: 'tomes',
@@ -47,6 +47,10 @@ export const STORE_NAMES = {
   TCG_LORE_ENTRIES: 'tcg_lore_entries',
   TCG_STORIES: 'tcg_stories',
   TCG_GAME_RULES: 'tcg_game_rules',
+  CONCOCTIONS: 'concoctions',
+  ALCHEMY_MATERIALS: 'alchemy_materials',
+  ALCHEMY_RECIPES: 'alchemy_recipes',
+  ARTIFACTS: 'artifacts',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
@@ -85,6 +89,10 @@ const USER_SCOPED_STORES: StoreNameValue[] = [
   STORE_NAMES.CHAT_MESSAGES,
   STORE_NAMES.LORE_ENTRIES,
   STORE_NAMES.RINA_CARDS,
+  STORE_NAMES.CONCOCTIONS,
+  STORE_NAMES.ALCHEMY_MATERIALS,
+  STORE_NAMES.ALCHEMY_RECIPES,
+  STORE_NAMES.ARTIFACTS,
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;

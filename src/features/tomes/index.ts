@@ -56,3 +56,5 @@ export { default as GlossaryViewer } from '@/features/tomes/glossary/GlossaryVie
 export { default as MonetarioSubMenu } from '@/features/tomes/monetario/MonetarioSubMenu';
 export { default as CurrencyCreator } from '@/features/tomes/monetario/CurrencyCreator';
 export { default as CurrencyViewer } from '@/features/tomes/monetario/CurrencyViewer';
+// Codex Arcanum — Boticário (poções/venenos/elixires)
+export { default as ApotecaSubMenu } from '@/features/tomes/apoteca/ApotecaSubMenu';

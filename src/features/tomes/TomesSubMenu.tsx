@@ -15,6 +15,7 @@ import {
 import { TomesIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/core/types';
 import TomesIntroScreen from '@/features/tomes/TomesIntroScreen';
 import SimpleTooltip from '@/shared/components/SimpleTooltip'; // Import the new SimpleTooltip
+import ActiveWorldBar from '@/shared/components/ActiveWorldBar';
 
 interface TomesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;
@@ -265,6 +266,9 @@ const TomesSubMenu: React.FC<TomesSubMenuProps> = ({
         <div className={`p-5 sm:p-6 ${currentThemeStyles.text} overflow-y-auto max-h-[calc(100vh-150px)] custom-scrollbar`}>
           {activeUserId === null ? infoBox : (
             <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                <ActiveWorldBar activeUserId={activeUserId} theme={currentThemeStyles} />
+              </div>
               {thematicCategories.map((category, catIndex) => (
                 <section key={category.key} aria-labelledby={`category-title-${category.key}`}>
                   <div className="mb-3">
