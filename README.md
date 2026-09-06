@@ -80,7 +80,6 @@ Retro Default · Old Scroll · Vampire Glass · Acid Slime · Purple Witch · Ka
 ## Ecossistema futuro
 
 - **ConlangBuilder** — baseado no ColangToolbox
-- **Integração CosySim** — via API local
 
 ## Licença
 
