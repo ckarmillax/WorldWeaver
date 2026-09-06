@@ -461,6 +461,7 @@ export type MainApplicationView =
   'formLibraryViewer' |
   'formViewer' |
   'cardWeaverStudio' |
+  'relationsModule' |
   'interactiveAssistantSubMenu' |
   'diceRoller' |
   'rpgSystem' |

@@ -6,7 +6,7 @@ import type { IDataProvider } from '@/core/data/IDataProvider';
 import { BaseItem } from '@/types';
 
 const DB_NAME = 'worldweaver-data';
-const DB_VERSION = 19; // Incremented for ColangBuilder stores
+const DB_VERSION = 20; // v20: store 'relations' (Teia das Relações)
 
 export const STORE_NAMES = {
   TOMES: 'tomes',
@@ -39,6 +39,7 @@ export const STORE_NAMES = {
   CONLANG_SYNTAX: 'conlang_syntax',
   CHAR_CUSTOM_PARTS: 'char_custom_parts',
   CHAR_SAVED_CONFIGS: 'char_saved_configs',
+  RELATIONS: 'relations',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
@@ -73,6 +74,7 @@ const USER_SCOPED_STORES: StoreNameValue[] = [
   STORE_NAMES.CONLANG_SYNTAX,
   STORE_NAMES.CHAR_CUSTOM_PARTS,
   STORE_NAMES.CHAR_SAVED_CONFIGS,
+  STORE_NAMES.RELATIONS,
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;

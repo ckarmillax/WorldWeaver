@@ -91,6 +91,7 @@ import FormsSubMenu from '@/features/forms/FormsSubMenu';
 import FormCreator from '@/features/forms/FormCreator'; 
 import FormLibraryViewer from '@/features/forms/FormLibraryViewer'; 
 import { InteractiveAssistantMenu } from '@/features/interactive-assistant';
+import { RelationsModule } from '@/features/relations';
 import { DiceRollerApp } from '@/features/dice-roll';
 import { RPGSystemApp } from '@/features/rpg/system';
 import { SettingsSubMenu, LanguageSelectionModal } from '@/features/settings';
@@ -510,6 +511,7 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
     { id: 'module-rpgsheets', nameKey: 'dashboard.rpgSheets.title', defaultName: 'Registros de Personas', typeKey: 'search.type.module', defaultType: 'Módulo', icon: <MaterialAssignmentIcon className="w-4 h-4" />, navigateTo: 'rpgSheetsSubMenu' },
     { id: 'module-interactivebook', nameKey: 'dashboard.interactiveBook.title', defaultName: 'Teia das Narrativas', typeKey: 'search.type.module', defaultType: 'Módulo', icon: <MaterialAutoStoriesIcon className="w-4 h-4" />, navigateTo: 'interactiveBookSubMenu' },
     { id: 'module-cardweaver', nameKey: 'dashboard.cardWeaverStudio.title', defaultName: 'CardWeaver Studio', typeKey: 'search.type.module', defaultType: 'Módulo', icon: <MaterialStyleIcon className="w-4 h-4" />, navigateTo: 'cardWeaverStudio' },
+    { id: 'module-relations', nameKey: 'dashboard.relations.title', defaultName: 'Teia das Relações', typeKey: 'search.type.module', defaultType: 'Módulo', icon: <MaterialPublicIcon className="w-4 h-4" />, navigateTo: 'relationsModule' },
     { id: 'module-forms', nameKey: 'dashboard.forms.title', defaultName: 'Formulários Mágicos', typeKey: 'search.type.module', defaultType: 'Módulo', icon: <MaterialDescriptionIcon className="w-4 h-4" />, navigateTo: 'formsSubMenu', devOnly: true },
     
     // Tools
@@ -1122,7 +1124,16 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
           </div>
         )}
 
-        {currentView === 'tomesSubMenu' && (
+        {currentView === 'relationsModule' && (
+        <RelationsModule
+          currentThemeStyles={currentThemeStyles}
+          translations={translations}
+          onGoBack={() => navigateTo('dashboard')}
+          activeUserId={activeUserId}
+          activeWorldId={null}
+        />
+      )}
+      {currentView === 'tomesSubMenu' && (
           <TomesSubMenu
             currentThemeStyles={currentThemeStyles}
             translations={translations}
