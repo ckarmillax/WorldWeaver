@@ -33,7 +33,8 @@ class RinaChatService:
         self.search_service = get_semantic_search_service()
     
     def chat(self, message: str, use_rag: bool = True, system_prompt: Optional[str] = None,
-                 history: Optional[List[Dict[str, str]]] = None) -> Dict[str, Any]:
+                 history: Optional[List[Dict[str, str]]] = None,
+                 lore_context: Optional[str] = None) -> Dict[str, Any]:
         """
         Gera resposta da Rina.
 
@@ -42,6 +43,7 @@ class RinaChatService:
             use_rag: Se True, busca contexto semântico antes de responder
             system_prompt: Sobrescreve o prompt de sistema (personalidade da Rina)
             history: Mensagens anteriores (role user/assistant) p/ manter contexto
+            lore_context: Texto injetado do lorebook (palavras-chave do usuário)
 
         Returns:
             Dict com 'response', 'context_used' e 'sources'
@@ -70,6 +72,8 @@ class RinaChatService:
                 prompt = CONTEXT_TEMPLATE.format(context=context, question=message)
             else:
                 prompt = message
+            if lore_context:
+                prompt = "[Lorebook]\n" + lore_context + "\n\n" + prompt
             
             messages: List[Dict[str, str]] = [
                 {'role': 'system', 'content': system_prompt or SYSTEM_PROMPT},

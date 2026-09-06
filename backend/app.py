@@ -58,9 +58,10 @@ def chat():
     use_rag = data.get('use_rag', True)
     system_prompt = data.get('system_prompt')
     history = data.get('history')
+    lore_context = data.get('lore_context')
 
     rina = get_rina_chat_service()
-    result = rina.chat(message, use_rag=use_rag, system_prompt=system_prompt, history=history)
+    result = rina.chat(message, use_rag=use_rag, system_prompt=system_prompt, history=history, lore_context=lore_context)
     
     return jsonify(result)
 

@@ -4,6 +4,7 @@ import { ThemeModeStyles } from "@/themes/defaultTheme";
 import { WindowControls } from "@/shared/components/CommonControls";
 import { MaterialSmartToyIcon, MaterialMicIcon, MaterialAutoAwesomeIcon } from "@/shared/components/MaterialIcons";
 import { Translations } from "@/types";
+import { useChatStore, useLoreStore, newThreadId } from "./chatStore";
 
 const API = "http://127.0.0.1:5000";
 const DEFAULT_PERSONA =
@@ -33,12 +34,27 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const [micState, setMicState] = useState<"idle" | "rec">("idle");
   const [flash, setFlash] = useState("");
+  const chat = useChatStore(undefined);
+  const lore = useLoreStore(undefined);
+  const [threadId, setThreadId] = useState("");
+  const [loreKw, setLoreKw] = useState("");
+  const [loreTxt, setLoreTxt] = useState("");
 
   const lastUserRef = useRef<string>("");
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunkRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (threadId || !chat.threads.length) return;
+    const last = chat.threads[chat.threads.length - 1];
+    setThreadId(last);
+    setMessages(chat.byThread(last).map((m) => ({ role: m.role, content: m.content })));
+  }, [threadId, chat.threads]);
+
+  const newBranch = () => { const nt = newThreadId(); setThreadId(nt); setMessages([]); setInput(""); };
+  const addLore = async () => { if (!loreKw.trim() || !loreTxt.trim()) return; await lore.add(loreKw, loreTxt); setLoreKw(""); setLoreTxt(""); };
 
   const flashMsg = (m: string) => { setFlash(m); setTimeout(() => setFlash(""), 2600); };
 
@@ -65,22 +81,25 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     lastUserRef.current = t;
     const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
     setMessages((m) => [...m, { role: "user", content: t }]);
-    setInput(""); setChatting(true);
+    if (threadId) void chat.appendMessage(threadId, "user", t);
+        const lctx = lore.entries.filter((e) => e.keyword && t.toLowerCase().includes(e.keyword.toLowerCase())).map((e) => e.text).join("\n");
+
     try {
       const r = await fetch(`${API}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: t, use_rag: true, system_prompt: persona, history }),
+        body: JSON.stringify({ message: t, use_rag: true, system_prompt: persona, history, lore_context: lctx }),
         signal: AbortSignal.timeout(120000),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       const response = (d as { response?: string }).response || "";
       setMessages((m) => [...m, { role: "assistant", content: response }]);
+      if (threadId) void chat.appendMessage(threadId, "assistant", response);
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: `(backend offline: ${e instanceof Error ? e.message : String(e)})` }]);
     } finally { setChatting(false); }
-  }, [chatting, persona, messages]);
+  }, [chatting, persona, messages, threadId, chat, lore.entries]);
 
   const speak = useCallback(async (text: string) => {
     if (!text) return;
@@ -168,6 +187,23 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
           </label>
           <button onClick={regenerate} className={`ml-auto ${currentThemeStyles.secondaryButtonClasses} !px-2 !py-0.5 !text-xs flex items-center gap-1`} title="Regenerar última resposta">⟳ Regenerar</button>
         </div>
+
+        <details className="mb-2">
+          <summary className="cursor-pointer text-xs opacity-80 select-none">Lorebook (palavras-chave injetadas no contexto)</summary>
+          <div className="mt-2 flex gap-2">
+            <input value={loreKw} onChange={(e) => setLoreKw(e.target.value)} placeholder="palavra-chave" className="w-32 px-2 py-1 rounded border text-xs bg-transparent" />
+            <input value={loreTxt} onChange={(e) => setLoreTxt(e.target.value)} placeholder="texto do lore" className="flex-1 px-2 py-1 rounded border text-xs bg-transparent" />
+            <button onClick={addLore} className="px-2 py-1 rounded text-xs border opacity-90">+ Lore</button>
+            <button onClick={newBranch} className="px-2 py-1 rounded text-xs border opacity-90">Novo ramo</button>
+          </div>
+          {lore.entries.length > 0 && (
+            <ul className="mt-1 space-y-1">
+              {lore.entries.map((en, i) => (
+                <li key={i} className="text-xs flex justify-between gap-2"><span><b>{en.keyword}</b>: {en.text}</span><button onClick={() => typeof en.id === "number" && lore.remove(en.id)} className="opacity-60">x</button></li>
+              ))}
+            </ul>
+          )}
+        </details>
 
         <details className="mb-2">
           <summary className="cursor-pointer text-xs opacity-80 select-none">Editar personalidade da Rina (system prompt)</summary>
