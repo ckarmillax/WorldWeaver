@@ -14,10 +14,11 @@ import { LexiconBrowser } from "@/features/tomes/conlang/components/lex/LexiconB
 import { CharGroupEditor } from "@/features/tomes/conlang/components/CharGroupEditor";
 import { SoundChangeEditor } from "@/features/tomes/conlang/components/SoundChangeEditor";
 import { MorphoSyntaxEditor } from "@/features/tomes/conlang/components/MorphoSyntaxEditor";
+import { ConceptListEditor } from "@/features/tomes/conlang/components/ConceptListEditor";
 import type { Language } from "@/features/tomes/conlang/types";
 import { useConlangDB } from "@/features/tomes/conlang/hooks/useConlangDB";
 
-type ColangTab = "charGroups" | "soundChanges" | "morphoSyntax" | "wordGenerator" | "wordEvolver" | "lexicon";
+type ColangTab = "charGroups" | "soundChanges" | "morphoSyntax" | "concepts" | "wordGenerator" | "wordEvolver" | "lexicon";
 
 interface Props {
   currentThemeStyles: ThemeModeStyles;
@@ -69,6 +70,7 @@ export const ColangSubMenu: React.FC<Props> = ({ currentThemeStyles, translation
     { key: "charGroups" as const, label: "Grupos de Caracteres", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
     { key: "soundChanges" as const, label: "Regras de Evolução", icon: <MaterialAutoStoriesIcon className="w-5 h-5" /> },
     { key: "morphoSyntax" as const, label: "Morfossintaxe", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
+    { key: "concepts" as const, label: "Conceitos/Swadesh", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
     { key: "wordGenerator" as const, label: "Gerador de Palavras", icon: <MaterialAutoStoriesIcon className="w-5 h-5" /> },
     { key: "wordEvolver" as const, label: "Evolucao de Palavras", icon: <MaterialPsychologyIcon className="w-5 h-5" /> },
     { key: "lexicon" as const, label: "Lexicon", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
@@ -116,6 +118,7 @@ export const ColangSubMenu: React.FC<Props> = ({ currentThemeStyles, translation
                 {activeTab === "charGroups" && <CharGroupEditor language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "soundChanges" && <SoundChangeEditor language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "morphoSyntax" && <MorphoSyntaxEditor language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
+                {activeTab === "concepts" && <ConceptListEditor language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "wordGenerator" && <WordGenerator language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "wordEvolver" && <WordEvolver language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "lexicon" && <LexiconBrowser language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}

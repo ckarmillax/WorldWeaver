@@ -20,6 +20,7 @@ export { LanguageCreator } from '@/features/tomes/conlang/components/LanguageCre
 export { CharGroupEditor } from '@/features/tomes/conlang/components/CharGroupEditor';
 export { SoundChangeEditor } from '@/features/tomes/conlang/components/SoundChangeEditor';
 export { MorphoSyntaxEditor } from '@/features/tomes/conlang/components/MorphoSyntaxEditor';
+export { ConceptListEditor } from '@/features/tomes/conlang/components/ConceptListEditor';
 export { WordGenerator } from '@/features/tomes/conlang/components/wg/WordGenerator';
 export { WordEvolver } from '@/features/tomes/conlang/components/we/WordEvolver';
 export { LexiconBrowser } from '@/features/tomes/conlang/components/lex/LexiconBrowser';
