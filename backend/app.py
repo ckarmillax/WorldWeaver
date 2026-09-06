@@ -113,6 +113,69 @@ def search_stats():
     return jsonify(stats)
 
 
+# ========== Rotas de embedding ==========
+
+@app.route('/api/embed', methods=['POST'])
+def embed():
+    """Gera embedding para um texto via Ollama."""
+    from services.ollama_client import get_ollama_client
+
+    data = request.get_json()
+    if not data or 'text' not in data:
+        return jsonify({'error': 'Campo "text" é obrigatório'}), 400
+
+    ollama = get_ollama_client()
+    embedding = ollama.generate_embedding(data['text'])
+    return jsonify({'embedding': embedding, 'dimension': len(embedding)})
+
+
+# ========== Rotas de Conlang (IA) ==========
+
+@app.route('/api/conlang/health', methods=['GET'])
+def conlang_health():
+    """Status do serviço de IA do ConlangBuilder."""
+    from services.ollama_client import get_ollama_client
+    return jsonify({'status': 'ok', 'ollama': get_ollama_client().health_check()})
+
+
+@app.route('/api/conlang/generate', methods=['POST'])
+def conlang_generate():
+    """Gera palavras/sílabas a partir de CharacterGroups."""
+    from services.conlang_service import generate_words
+
+    data = request.get_json() or {}
+    result = generate_words(
+        config=data.get('config', {}),
+        char_groups=data.get('charGroups', []),
+    )
+    return jsonify(result)
+
+
+@app.route('/api/conlang/evolve', methods=['POST'])
+def conlang_evolve():
+    """Evolui palavras aplicando transforms + sound changes."""
+    from services.conlang_service import evolve_words
+
+    data = request.get_json() or {}
+    result = evolve_words(
+        words=data.get('words', []),
+        transforms=data.get('transforms', []),
+        sound_changes=data.get('soundChanges', []),
+    )
+    return jsonify(result)
+
+
+@app.route('/api/conlang/suggest-change', methods=['POST'])
+def conlang_suggest_change():
+    """Sugere uma regra de sound change via LLM local."""
+    from services.conlang_service import suggest_change
+
+    data = request.get_json()
+    description = (data or {}).get('description', '')
+    if not description:
+        return jsonify({'error': 'Campo "description" é obrigatório'}), 400
+
+    return jsonify(suggest_change(description))
 # ========== Inicialização ==========
 
 if __name__ == '__main__':
