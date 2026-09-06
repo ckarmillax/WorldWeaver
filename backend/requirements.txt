@@ -24,3 +24,8 @@ pydantic==2.10.6
 
 # Desenvolvimento (opcional)
 pytest==8.3.4
+
+# ===== Opcionais: sumarização/IA extra =====
+# Instale no venv do backend p/ /api/summarize (BART/Pegasus):
+#   pip install transformers torch
+# transformer_is_opcional: transformers; torch

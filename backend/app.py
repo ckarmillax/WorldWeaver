@@ -238,6 +238,25 @@ def stt():
     return jsonify({'text': text})
 
 
+# ========== Rota de sumarização ==========
+
+@app.route('/api/summarize', methods=['POST'])
+def summarize():
+    """Resume um texto (BART/Pegasus via transformers local)."""
+    from services.summarize_service import summarize_text
+
+    data = request.get_json()
+    if not data or not data.get('text'):
+        return jsonify({'error': 'Campo "text" é obrigatório'}), 400
+
+    try:
+        summary = summarize_text(data['text'])
+    except Exception as exc:
+        return jsonify({'error': str(exc)}), 502
+
+    return jsonify({'summary': summary})
+
+
 # ========== Rota de tradução ==========
 
 @app.route('/api/translate', methods=['POST'])

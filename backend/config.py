@@ -67,3 +67,8 @@ WHISPER_OUTPUT_DIR = os.getenv('WHISPER_OUTPUT_DIR', str(BASE_DIR / 'data' / 'st
 # ========== Tradução local (TranslateGemma via Ollama) ==========
 # Tag do modelo no Ollama (ajuste se o nº difere no `aim list`).
 OLLAMA_MODEL_TRANSLATE = os.getenv('OLLAMA_MODEL_TRANSLATE', 'translatégemma:4b-it-q4_K_M')
+
+# ========== Sumarização (transformers / HF) ==========
+SUMMARIZER_MODEL = os.getenv('SUMMARIZER_MODEL', 'facebook/bart-large-cnn')
+SUMMARIZER_MAX = int(os.getenv('SUMMARIZER_MAX', 130))
+SUMMARIZER_MIN = int(os.getenv('SUMMARIZER_MIN', 40))
