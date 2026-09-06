@@ -7,6 +7,7 @@ import { STORE_NAMES, getItemById } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCoinsIcon, MaterialFileUploadIcon, MaterialInfoIcon, MaterialAddIcon, MaterialDeleteIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
+import { generateCoinRunes, renderCoinGlyphDataUrl } from '@/shared/lib/coinGlyph';
 
 interface CurrencyCreatorProps {
   currentThemeStyles: ThemeModeStyles;
@@ -23,6 +24,7 @@ const initialFormState: Partial<Currency> = {
   isBanknote: false,
   values: [{ id: `val-${Date.now()}`, value: 1 }],
   symbolImage: undefined,
+  rarity: '',
   worldId: undefined,
   cultureId: undefined,
 };
@@ -112,6 +114,14 @@ const CurrencyCreator: React.FC<CurrencyCreatorProps> = ({
     setFormData(prev => ({ ...prev, values: (prev.values || []).filter(v => v.id !== id) }));
   };
 
+  const handleGenerateSymbol = () => {
+    const runes = generateCoinRunes(2);
+    const svg = renderCoinGlyphDataUrl(runes);
+    setFormData(prev => ({ ...prev, symbolImage: svg }));
+    setSymbolPreview(svg);
+    setError(null);
+  };
+
   const filteredCultures = useMemo(() => {
     if (!cultures) return [];
     if (!formData.worldId) return cultures.filter(c => !c.worldId);
@@ -132,6 +142,7 @@ const CurrencyCreator: React.FC<CurrencyCreatorProps> = ({
         isBanknote: formData.isBanknote || false,
         values: formData.values.map(v => ({...v, value: Number(v.value) || 0 })),
         symbolImage: formData.symbolImage,
+        rarity: formData.rarity || '',
         worldId: formData.worldId,
         cultureId: formData.cultureId,
     };
@@ -175,6 +186,7 @@ const CurrencyCreator: React.FC<CurrencyCreatorProps> = ({
             <>
               <div><label htmlFor="name" className={labelBaseClasses} style={labelColorStyle}>{translations['currencyCreator.name.label']}<span className="text-red-500">*</span></label><input type="text" name="name" id="name" value={formData.name || ''} onChange={handleInputChange} className={inputBaseClasses} required /></div>
               <div><label htmlFor="description" className={labelBaseClasses} style={labelColorStyle}>{translations['currencyCreator.description.label']}</label><textarea name="description" id="description" value={formData.description || ''} onChange={handleInputChange} rows={3} className={inputBaseClasses} /></div>
+              <div><label htmlFor="rarity" className={labelBaseClasses} style={labelColorStyle}>{translations['currencyCreator.rarity.label'] || "Raridade"}</label><input type="text" name="rarity" id="rarity" value={formData.rarity || ''} onChange={handleInputChange} className={inputBaseClasses} placeholder={translations['currencyCreator.rarity.placeholder'] || "comum / rara / lendária..."} /></div>
               
               <div>
                 <span className={labelBaseClasses} style={labelColorStyle}>{translations['currencyCreator.type.label']}</span>
@@ -199,6 +211,7 @@ const CurrencyCreator: React.FC<CurrencyCreatorProps> = ({
                   {symbolPreview && <img src={symbolPreview} alt={translations['currencyCreator.symbol.previewAlt']} className="w-16 h-16 rounded-full object-contain border p-1" />}
                   <label htmlFor="symbol-upload" className={`${currentThemeStyles.secondaryButtonClasses} cursor-pointer`}><MaterialFileUploadIcon className="w-4 h-4 mr-2" />{translations['currencyCreator.symbol.chooseFile']}</label>
                   <input type="file" id="symbol-upload" name="symbolImage" onChange={handleSymbolChange} className="hidden" accept=".png,.jpg,.jpeg,.svg" />
+                  <button type="button" onClick={handleGenerateSymbol} className={`${currentThemeStyles.secondaryButtonClasses}`}><MaterialCoinsIcon className="w-4 h-4 mr-1" />{translations['currencyCreator.symbol.generate'] || "Gerar símbolo (glifos)"}</button>
                 </div>
                  <p className="text-xs opacity-70 mt-1">{translations['currencyCreator.symbol.hint']}</p>
               </div>

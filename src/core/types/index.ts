@@ -261,7 +261,8 @@ export interface Currency extends BaseItem {
   isCoin: boolean;
   isBanknote: boolean;
   values: CurrencyValue[];
-  symbolImage?: string; // base64
+  symbolImage?: string; // base64 ou data-url SVG (upload ou gerado via glifos)
+  rarity?: string;      // raridade da moeda (comum/rara/lendária...)
   worldId?: number;
   cultureId?: number;
   factionId?: number; // Future use
