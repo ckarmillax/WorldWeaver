@@ -32,7 +32,7 @@ export const KIND: Record<EntityKind, KindInfo> = {
   calendar:  { store: STORE_NAMES.CALENDARS,  plural: "Calendarios",       color: "#7986cb", worldId: true },
   event:     { store: STORE_NAMES.EVENTS,     plural: "Eventos",           color: "#ef5350", worldId: true },
   custom:    { store: STORE_NAMES.CUSTOM_CULTURAL_ATTRIBUTES, plural: "Costumes", color: "#c0a080", cultureId: true },
-  artifact:  { store: STORE_NAMES.RELATIONS,  plural: "Artefatos",         color: "#e6b31c" },
+  artifact:  { store: STORE_NAMES.ARTIFACTS, plural: "Artefatos", color: "#e6b31c", worldId: true, cultureId: true },
 };
 
 export const KIND_KEYS = Object.keys(KIND) as EntityKind[];
