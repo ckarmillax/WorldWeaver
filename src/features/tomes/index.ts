@@ -60,3 +60,5 @@ export { default as CurrencyViewer } from '@/features/tomes/monetario/CurrencyVi
 export { default as ApotecaSubMenu } from '@/features/tomes/apoteca/ApotecaSubMenu';
 // Codex Arcanum — Alquimiário (materiais + receitas)
 export { default as AlquimiarioSubMenu } from '@/features/tomes/alquimiario/AlquimiarioSubMenu';
+// Codex Arcanum — Relicário (artefatos & relíquias)
+export { default as RelicarioSubMenu } from '@/features/tomes/relicario/RelicarioSubMenu';

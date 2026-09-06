@@ -81,6 +81,7 @@ import {
   BestiarioSubMenu, CreatureCreator, CreatureViewer,
   ApotecaSubMenu,
   AlquimiarioSubMenu,
+  RelicarioSubMenu,
 } from '@/features/tomes';
 import TomesExplorer from '@/features/tomes/explorer/TomesExplorer'; 
 import CharacterCreator from '@/features/character/CharacterCreator';
@@ -164,7 +165,7 @@ interface StaticSearchableItemInternal {
 
 const MODULE_VIEWS_CONFIG = {
   tomes: {
-    views: ['tomesSubMenu', 'tomesExplorer', 'worldsSubMenu', 'worldCreator', 'worldViewer', 'cartografarioSubMenu', 'mapCreator', 'mapViewer', 'ecossistarioSubMenu', 'herbarioSubMenu', 'plantCreator', 'herbariumCreator', 'herbariumViewer', 'herbariumDetailViewer', 'calendarioSubMenu', 'calendarCreator', 'calendarViewer', 'timeCreator', 'timeViewer', 'eventCreator', 'eventViewer', 'chronologicalEventViewer', 'biomesSubMenu', 'biomeCreator', 'biomeViewer', 'glossarySubMenu', 'glossaryCreator', 'glossaryViewer', 'culturesSubMenu', 'cultureCreator', 'cultureViewer', 'literarioSubMenu', 'obraCreator', 'obraViewer', 'monetarioSubMenu', 'currencyCreator', 'currencyViewer', 'bestiarioSubMenu', 'creatureCreator', 'creatureViewer', 'creatureViewModal', 'boticarioSubMenu', 'alquimiarioSubMenu'] as MainApplicationView[],
+    views: ['tomesSubMenu', 'tomesExplorer', 'worldsSubMenu', 'worldCreator', 'worldViewer', 'cartografarioSubMenu', 'mapCreator', 'mapViewer', 'ecossistarioSubMenu', 'herbarioSubMenu', 'plantCreator', 'herbariumCreator', 'herbariumViewer', 'herbariumDetailViewer', 'calendarioSubMenu', 'calendarCreator', 'calendarViewer', 'timeCreator', 'timeViewer', 'eventCreator', 'eventViewer', 'chronologicalEventViewer', 'biomesSubMenu', 'biomeCreator', 'biomeViewer', 'glossarySubMenu', 'glossaryCreator', 'glossaryViewer', 'culturesSubMenu', 'cultureCreator', 'cultureViewer', 'literarioSubMenu', 'obraCreator', 'obraViewer', 'monetarioSubMenu', 'currencyCreator', 'currencyViewer', 'bestiarioSubMenu', 'creatureCreator', 'creatureViewer', 'creatureViewModal', 'boticarioSubMenu', 'alquimiarioSubMenu', 'relicarioSubMenu'] as MainApplicationView[],
     entry: 'tomesSubMenu' as MainApplicationView,
   },
   characters: {
@@ -628,6 +629,10 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
             break;
         case 'alquimiario':
             navigateTo('alquimiarioSubMenu', undefined, 'tomeSection');
+            break;
+        case 'relicario':
+        case 'artefatos':
+            navigateTo('relicarioSubMenu', undefined, 'tomeSection');
             break;
         default:
             navigateTo('tomesExplorer');
@@ -1472,6 +1477,14 @@ export const MainApplication: React.FC<MainApplicationProps> = ({
         )}
         {currentView === 'alquimiarioSubMenu' && (
           <AlquimiarioSubMenu
+            currentThemeStyles={currentThemeStyles}
+            translations={translations}
+            onGoBack={() => navigateTo('tomesSubMenu', undefined, 'tomeSection')}
+            activeUserId={activeUserId}
+          />
+        )}
+        {currentView === 'relicarioSubMenu' && (
+          <RelicarioSubMenu
             currentThemeStyles={currentThemeStyles}
             translations={translations}
             onGoBack={() => navigateTo('tomesSubMenu', undefined, 'tomeSection')}
