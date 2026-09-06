@@ -11,10 +11,11 @@ import { LanguageCreator } from "@/features/tomes/conlang/components/LanguageCre
 import { WordGenerator } from "@/features/tomes/conlang/components/wg/WordGenerator";
 import { WordEvolver } from "@/features/tomes/conlang/components/we/WordEvolver";
 import { LexiconBrowser } from "@/features/tomes/conlang/components/lex/LexiconBrowser";
+import { CharGroupEditor } from "@/features/tomes/conlang/components/CharGroupEditor";
 import type { Language } from "@/features/tomes/conlang/types";
 import { useConlangDB } from "@/features/tomes/conlang/hooks/useConlangDB";
 
-type ColangTab = "wordGenerator" | "wordEvolver" | "lexicon";
+type ColangTab = "charGroups" | "wordGenerator" | "wordEvolver" | "lexicon";
 
 interface Props {
   currentThemeStyles: ThemeModeStyles;
@@ -63,6 +64,7 @@ export const ColangSubMenu: React.FC<Props> = ({ currentThemeStyles, translation
   };
 
   const tabs = [
+    { key: "charGroups" as const, label: "Grupos de Caracteres", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
     { key: "wordGenerator" as const, label: "Gerador de Palavras", icon: <MaterialAutoStoriesIcon className="w-5 h-5" /> },
     { key: "wordEvolver" as const, label: "Evolucao de Palavras", icon: <MaterialPsychologyIcon className="w-5 h-5" /> },
     { key: "lexicon" as const, label: "Lexicon", icon: <MaterialTranslateIcon className="w-5 h-5" /> },
@@ -107,6 +109,7 @@ export const ColangSubMenu: React.FC<Props> = ({ currentThemeStyles, translation
                 ))}
               </div>
               <div className={currentThemeStyles.cardClasses}>
+                {activeTab === "charGroups" && <CharGroupEditor language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "wordGenerator" && <WordGenerator language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "wordEvolver" && <WordEvolver language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
                 {activeTab === "lexicon" && <LexiconBrowser language={activeLanguage} currentThemeStyles={currentThemeStyles} translations={translations} activeUserId={activeUserId} />}
