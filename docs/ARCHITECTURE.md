@@ -228,3 +228,23 @@ worldweaver/
 `MainApplication.tsx` (≈94 KB) é o hub que importa todos os módulos. A reorganização é **mecânica** (troca `../` por `@/`, reposiciona arquivos) e segura, mas **não reduz** o acoplamento por si só. Quebrar o monólito do shell fica registrado como trabalho de Onda futura, separado da reorganização de pastas.
 
 
+
+---
+
+## 10. Progresso da implementação (atualizado)
+
+Concluído nesta sequência de trabalho (branch `restructure/v2`):
+
+- Alias `@/*` -> `src/*` em todos os imports (commit `3b93349`).
+- Reorganização total sob `src/{app,core,design-system,shared,features}` + limpeza de resíduos (`ce381d4`).
+- Backend IA Conlang: `/api/embed` + `/api/conlang/{health,generate,evolve,suggest-change}` e `services/conlang_service.py` (`355bc7b`).
+- Abas do ConlangBuilder ligadas aos hooks+motor: `WordGenerator`, `WordEvolver`, `LexiconBrowser` (`6939309`).
+- Busca semântica (FaISS `/api/search`) + indexação `/api/index` no `LexiconBrowser` (`6d18b1f`).
+
+Nota sobre o silo `CardWeaverDB`: o TCG usa IDs string + schema não-BaseItem, enquanto o
+provider central usa `keyPath: "id"` com auto-increment numérico + BaseItem. Fusão física
+exige migração de dados existentes — tratada como tarefa de risco distinta (não incluída
+na reorganização, para preservar o TCG).
+
+Nota sobre a gestão de dados: `DataManagementSubMenu` já cobre o TCG
+(export/import/clear via `src/features/tcg/tcg_services/indexedDBService`).
