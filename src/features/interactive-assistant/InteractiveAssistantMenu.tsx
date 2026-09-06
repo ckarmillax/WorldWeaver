@@ -54,10 +54,11 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     if (threadId || !chat.threads.length) return;
     const last = chat.threads[chat.threads.length - 1];
     setThreadId(last);
-    setMessages(chat.byThread(last).map((m) => ({ role: m.role, content: m.content })));
+    const restored = chat.byThread(last).map((m) => ({ role: m.role, content: m.content }));
+    setMessages(restored.length ? restored : (cardStore.active?.firstMes ? [{ role: "assistant", content: cardStore.active.firstMes }] : []));
   }, [threadId, chat.threads]);
 
-  const newBranch = () => { const nt = newThreadId(); setThreadId(nt); setMessages([]); setInput(""); };
+  const newBranch = () => { const nt = newThreadId(); setThreadId(nt); setInput(""); const greet = cardStore.active?.firstMes; setMessages(greet ? [{ role: "assistant", content: greet }] : []); };
   const addLore = async () => { if (!loreKw.trim() || !loreTxt.trim()) return; await lore.add(loreKw, loreTxt); setLoreKw(""); setLoreTxt(""); };
 
   const flashMsg = (m: string) => { setFlash(m); setTimeout(() => setFlash(""), 2600); };
@@ -78,6 +79,32 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
   useEffect(() => { chatEndRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, chatting]);
 
   const savePersona = () => { localStorage.setItem(LS_PERSONA, persona); flashMsg("Personalidade salva."); };
+
+  const summarizeHistory = useCallback(async () => {
+    const text = messages.map((m) => m.content).filter(Boolean).join(String.fromCharCode(10)).slice(0, 6000);
+    if (!text) { flashMsg("Nada para resumir ainda."); return; }
+    setChatting(true);
+    try {
+      const r = await fetch(API + "/api/summarize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }), signal: AbortSignal.timeout(120000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      const summary = d.summary || "";
+      const out = "[Resumo da conversa]" + String.fromCharCode(10) + summary;
+      if (threadId) void chat.appendMessage(threadId, "assistant", out);
+      setMessages((m) => [...m, { role: "assistant", content: out }]);
+    } catch (e) { flashMsg("Sumarizacao indisponivel: " + (e instanceof Error ? e.message : String(e))); }
+    finally { setChatting(false); }
+  }, [messages, threadId, chat]);
+  const runTranslate = useCallback(async () => {
+    const t0 = input.trim();
+    if (!t0) { flashMsg("Digite algo para traduzir para pt."); return; }
+    try {
+      const r = await fetch(API + "/api/translate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: t0, target: "Portugues" }), signal: AbortSignal.timeout(60000) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      if (d.translation) setInput(String(d.translation).trim());
+    } catch (e) { flashMsg("Traducao indisponivel: " + (e instanceof Error ? e.message : String(e))); }
+  }, [input]);
 
   const send = useCallback(async (text: string) => {
     const t = text.trim();
@@ -224,6 +251,10 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
           </div>
         </details>
         {flash && <p className="text-xs mb-2 text-amber-600">{flash}</p>}
+        <div className="flex flex-wrap gap-2 mb-2">
+          <button onClick={summarizeHistory} disabled={chatting} className="px-2 py-1 rounded text-xs border opacity-90">Resumir conversa</button>
+          <button onClick={runTranslate} className="px-2 py-1 rounded text-xs border opacity-90">Traduzir (pt)</button>
+        </div>
 
         <div className="flex-1 overflow-y-auto border rounded p-3 mb-2 space-y-2 min-h-[120px]">
           {messages.length === 0 && <p className="opacity-50 text-sm text-center pt-6">Converse com a Rina. Use o microfone para falar ou o alto-falante nas respostas.</p>}
