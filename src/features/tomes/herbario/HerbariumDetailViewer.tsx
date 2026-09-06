@@ -3,6 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { Plant, Herbarium, Translations } from '@/core/types';
 import { useGetAllItems, useGetItemById, useDeleteItem } from '@/features/app-data/crudHooks';
+import { useWorldScopedItems } from '@/features/tomes/shared/useWorldScopedItems';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialGrassIcon, MaterialSpaIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
@@ -27,7 +28,7 @@ const HerbariumDetailViewer: React.FC<HerbariumDetailViewerProps> = ({
 }) => {
   const [plantToDelete, setPlantToDelete] = useState<Plant | null>(null);
   const { data: herbarium, isLoading: isLoadingHerbarium } = useGetItemById<Herbarium>(STORE_NAMES.HERBARIA, herbariumId);
-  const { data: allPlants, isLoading: isLoadingPlants, refresh: refreshAllPlants } = useGetAllItems<Plant>(STORE_NAMES.PLANTS, activeUserId);
+  const { data: allPlants, isLoading: isLoadingPlants, refresh: refreshAllPlants } = useWorldScopedItems<Plant>(STORE_NAMES.PLANTS, activeUserId);
   const { performDelete: deletePlant } = useDeleteItem(STORE_NAMES.PLANTS);
   
   const plantsInHerbarium = useMemo(() => {

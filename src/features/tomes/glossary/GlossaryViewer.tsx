@@ -6,6 +6,7 @@ import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPublicIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialMenuBookIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
+import { useActiveWorld } from "@/core/world/activeWorld";
 
 interface GlossaryViewerProps {
   currentThemeStyles: ThemeModeStyles;
@@ -27,6 +28,7 @@ const GlossaryViewer: React.FC<GlossaryViewerProps> = ({
   const [selectedWorldId, setSelectedWorldId] = useState<'all' | number | 'none'>('all');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeWorldId] = useActiveWorld(activeUserId);
 
   const [showDeleteConfirmModal, setShowDeleteConfirmModal] = useState(false);
   const [entryToDelete, setEntryToDelete] = useState<GlossaryEntry | null>(null);
@@ -77,12 +79,14 @@ const GlossaryViewer: React.FC<GlossaryViewerProps> = ({
     }
   };
 
+  const effWorld: 'all' | number | 'none' = activeWorldId != null ? activeWorldId : selectedWorldId;
+
   const filteredAndGroupedEntries = React.useMemo(() => {
-    if (selectedWorldId === 'all') return {};
+    if (effWorld === 'all') return {};
 
     const filtered = glossaryEntries.filter(entry => {
-      if (selectedWorldId === 'none') return entry.worldId === undefined || entry.worldId === null;
-      return entry.worldId === selectedWorldId;
+      if (effWorld === 'none') return entry.worldId === undefined || entry.worldId === null;
+      return entry.worldId === effWorld;
     });
 
     return filtered.reduce((acc, entry) => {
@@ -95,7 +99,7 @@ const GlossaryViewer: React.FC<GlossaryViewerProps> = ({
       acc[groupName].sort((a, b) => a.name.localeCompare(b.name));
       return acc;
     }, {} as Record<string, GlossaryEntry[]>);
-  }, [glossaryEntries, selectedWorldId]);
+  }, [glossaryEntries, effWorld]);
 
   return (
     <>

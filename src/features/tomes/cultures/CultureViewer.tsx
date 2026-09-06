@@ -6,6 +6,7 @@ import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialGroupsIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
+import { useActiveWorld } from "@/core/world/activeWorld";
 import CultureTooltip from '@/features/tomes/cultures/CultureTooltip';
 
 interface CultureViewerProps {
@@ -28,6 +29,7 @@ const CultureViewer: React.FC<CultureViewerProps> = ({
   const [selectedWorldId, setSelectedWorldId] = useState<'all' | number | 'none'>('all');
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeWorldId] = useActiveWorld(activeUserId);
   
   const [showDeleteConfirmModal, setShowDeleteConfirmModal] = useState(false);
   const [cultureToDelete, setCultureToDelete] = useState<Culture | null>(null);
@@ -139,10 +141,13 @@ const CultureViewer: React.FC<CultureViewerProps> = ({
   }, [isTooltipPinned, activeTooltipCulture]);
 
   const filteredCultures = React.useMemo(() => {
-    if (selectedWorldId === 'all') return cultures;
-    if (selectedWorldId === 'none') return cultures.filter(c => c.worldId === undefined || c.worldId === null);
-    return cultures.filter(c => c.worldId === selectedWorldId);
-  }, [cultures, selectedWorldId]);
+    let base = cultures;
+    if (selectedWorldId === 'all') base = cultures;
+    else if (selectedWorldId === 'none') base = cultures.filter(c => c.worldId === undefined || c.worldId === null);
+    else base = cultures.filter(c => c.worldId === selectedWorldId);
+    if (activeWorldId != null) base = base.filter(c => c.worldId === activeWorldId);
+    return base;
+  }, [cultures, selectedWorldId, activeWorldId]);
 
   return (
     <>

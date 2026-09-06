@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { Currency, World, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
+import { useWorldScopedItems } from '@/features/tomes/shared/useWorldScopedItems';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCoinsIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
@@ -24,7 +25,7 @@ const CurrencyViewer: React.FC<CurrencyViewerProps> = ({
   onEditCurrency,
   activeUserId,
 }) => {
-    const { data: currencies, isLoading, refresh } = useGetAllItems<Currency>(STORE_NAMES.CURRENCIES, activeUserId);
+    const { data: currencies, isLoading, refresh } = useWorldScopedItems<Currency>(STORE_NAMES.CURRENCIES, activeUserId);
     const { data: worlds } = useGetAllItems<World>(STORE_NAMES.WORLDS, activeUserId);
     const { performDelete } = useDeleteItem(STORE_NAMES.CURRENCIES);
 

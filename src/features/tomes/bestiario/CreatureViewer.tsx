@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { Creature, World, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
+import { useWorldScopedItems } from '@/features/tomes/shared/useWorldScopedItems';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPetsIcon, MaterialPestControlRodentIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/shared/components/MaterialIcons';
@@ -26,7 +27,7 @@ const CreatureViewer: React.FC<CreatureViewerProps> = ({
     activeUserId,
     isFossilViewer,
 }) => {
-    const { data: creatures, isLoading, refresh } = useGetAllItems<Creature>(STORE_NAMES.CREATURES, activeUserId);
+    const { data: creatures, isLoading, refresh } = useWorldScopedItems<Creature>(STORE_NAMES.CREATURES, activeUserId);
     const { data: worlds } = useGetAllItems<World>(STORE_NAMES.WORLDS, activeUserId);
     const { performDelete } = useDeleteItem(STORE_NAMES.CREATURES);
 
