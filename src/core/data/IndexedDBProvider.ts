@@ -6,7 +6,7 @@ import type { IDataProvider } from '@/core/data/IDataProvider';
 import { BaseItem } from '@/core/types';
 
 const DB_NAME = 'worldweaver-data';
-const DB_VERSION = 22; // v22: store 'rina_cards'
+const DB_VERSION = 23; // v23: stores TCG (decks/lore/stories/gameRules) unificadas na DB central
 
 export const STORE_NAMES = {
   TOMES: 'tomes',
@@ -43,6 +43,10 @@ export const STORE_NAMES = {
   CHAT_MESSAGES: 'chat_messages',
   LORE_ENTRIES: 'lore_entries',
   RINA_CARDS: 'rina_cards',
+  TCG_DECKS: 'tcg_decks',
+  TCG_LORE_ENTRIES: 'tcg_lore_entries',
+  TCG_STORIES: 'tcg_stories',
+  TCG_GAME_RULES: 'tcg_game_rules',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
