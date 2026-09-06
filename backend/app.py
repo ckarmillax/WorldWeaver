@@ -56,9 +56,10 @@ def chat():
     
     message = data['message']
     use_rag = data.get('use_rag', True)
-    
+    system_prompt = data.get('system_prompt')
+
     rina = get_rina_chat_service()
-    result = rina.chat(message, use_rag=use_rag)
+    result = rina.chat(message, use_rag=use_rag, system_prompt=system_prompt)
     
     return jsonify(result)
 
@@ -176,6 +177,65 @@ def conlang_suggest_change():
         return jsonify({'error': 'Campo "description" é obrigatório'}), 400
 
     return jsonify(suggest_change(description))
+# ========== Rotas de voz (TTS/STT) ==========
+
+@app.route('/api/voice/health', methods=['GET'])
+def voice_health():
+    """Status do Kokoro (TTS)."""
+    from services.voice_service import get_voice_service
+    return jsonify(get_voice_service().health_check())
+
+
+@app.route('/api/voices', methods=['GET'])
+def voices():
+    """Lista vozes do Kokoro."""
+    from services.voice_service import get_voice_service
+    return jsonify({'voices': get_voice_service().list_voices()})
+
+
+@app.route('/api/tts', methods=['POST'])
+def tts():
+    """Gera audio TTS via Kokoro (voz padrão af_nicole, idioma 'p' = pt-BR)."""
+    from flask import Response
+    from services.voice_service import get_voice_service
+
+    data = request.get_json()
+    if not data or not data.get('text'):
+        return jsonify({'error': 'Campo "text" é obrigatório'}), 400
+
+    text = data['text']
+    try:
+        audio = get_voice_service().tts(
+            text,
+            voice=data.get('voice'),
+            lang=data.get('lang'),
+            speed=data.get('speed'),
+        )
+    except Exception as exc:
+        logger.error('TTS falhou: %s', exc)
+        return jsonify({'error': f'TTS indisponível: {exc}'}), 502
+
+    return Response(audio, mimetype='audio/mpeg')
+
+
+@app.route('/api/stt', methods=['POST'])
+def stt():
+    """Transcreve audio (multipart 'file') via Whisper."""
+    from services.voice_service import get_voice_service
+
+    if 'file' not in request.files:
+        return jsonify({'error': 'Campo "file" (multipart) é obrigatório'}), 400
+
+    f = request.files['file']
+    try:
+        text = get_voice_service().stt(f.read(), filename=f.filename or 'audio')
+    except Exception as exc:
+        logger.error('STT falhou: %s', exc)
+        return jsonify({'error': f'STT indisponível: {exc}'}), 502
+
+    return jsonify({'text': text})
+
+
 # ========== Inicialização ==========
 
 if __name__ == '__main__':

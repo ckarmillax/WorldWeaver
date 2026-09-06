@@ -46,3 +46,20 @@ EMBEDDING_CACHE_MAX_SIZE = int(os.getenv('EMBEDDING_CACHE_MAX_SIZE', 10000))
 # ========== Logs ==========
 LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
 LOG_FORMAT = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+
+# ========== Kokoro (TTS) / Whisper (STT) — voz ==========
+# Kokoro-FastAPI roda na porta 8880 (uvicorn api.src.main:app --port 8880).
+# Voz padrão da Rina = 'af_nicole'; 'lang_code' = 'p' = português.
+KOKORO_URL = os.getenv('KOKORO_URL', 'http://127.0.0.1:8880')
+KOKORO_MODEL = os.getenv('KOKORO_MODEL', 'kokoro')
+KOKORO_TTS_VOICE = os.getenv('KOKORO_TTS_VOICE', 'af_nicole')
+KOKORO_LANG = os.getenv('KOKORO_LANG', 'p')          # 'p' = português (Kokoro)
+KOKORO_SPEED = float(os.getenv('KOKORO_SPEED', 1.0))
+KOKORO_RESPONSE_FORMAT = os.getenv('KOKORO_RESPONSE_FORMAT', 'mp3')
+KOKORO_TIMEOUT = int(os.getenv('KOKORO_TIMEOUT', 60))
+TTS_CACHE_DIR = os.getenv('TTS_CACHE_DIR', str(BASE_DIR / 'data' / 'tts_cache'))
+
+# Whisper (openai-whisper CLI). Modelos: base | medium
+WHISPER_MODEL = os.getenv('WHISPER_MODEL', 'base')
+WHISPER_LANG = os.getenv('WHISPER_LANG', 'pt')
+WHISPER_OUTPUT_DIR = os.getenv('WHISPER_OUTPUT_DIR', str(BASE_DIR / 'data' / 'stt_cache'))
