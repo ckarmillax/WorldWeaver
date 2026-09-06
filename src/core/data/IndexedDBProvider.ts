@@ -6,7 +6,7 @@ import type { IDataProvider } from '@/core/data/IDataProvider';
 import { BaseItem } from '@/types';
 
 const DB_NAME = 'worldweaver-data';
-const DB_VERSION = 21; // v21: stores 'chat_messages' + 'lore_entries'
+const DB_VERSION = 22; // v22: store 'rina_cards'
 
 export const STORE_NAMES = {
   TOMES: 'tomes',
@@ -42,6 +42,7 @@ export const STORE_NAMES = {
   RELATIONS: 'relations',
   CHAT_MESSAGES: 'chat_messages',
   LORE_ENTRIES: 'lore_entries',
+  RINA_CARDS: 'rina_cards',
 } as const;
 
 export type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
@@ -79,6 +80,7 @@ const USER_SCOPED_STORES: StoreNameValue[] = [
   STORE_NAMES.RELATIONS,
   STORE_NAMES.CHAT_MESSAGES,
   STORE_NAMES.LORE_ENTRIES,
+  STORE_NAMES.RINA_CARDS,
 ];
 
 let dbPromise: Promise<IDBDatabase> | null = null;

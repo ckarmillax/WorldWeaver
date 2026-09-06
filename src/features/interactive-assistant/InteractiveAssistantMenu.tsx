@@ -5,6 +5,8 @@ import { WindowControls } from "@/shared/components/CommonControls";
 import { MaterialSmartToyIcon, MaterialMicIcon, MaterialAutoAwesomeIcon } from "@/shared/components/MaterialIcons";
 import { Translations } from "@/types";
 import { useChatStore, useLoreStore, newThreadId } from "./chatStore";
+import { useRinaCardStore, buildSystemPrompt, buildLoreContext, loadUserPersona } from "./cardStore";
+import { RinaStudio } from "./RinaStudio";
 
 const API = "http://127.0.0.1:5000";
 const DEFAULT_PERSONA =
@@ -35,6 +37,8 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
   const [micState, setMicState] = useState<"idle" | "rec">("idle");
   const [flash, setFlash] = useState("");
   const chat = useChatStore(undefined);
+  const cardStore = useRinaCardStore(undefined);
+  const [userPersona, setUserPersona] = useState<string>(() => loadUserPersona());
   const lore = useLoreStore(undefined);
   const [threadId, setThreadId] = useState("");
   const [loreKw, setLoreKw] = useState("");
@@ -82,13 +86,13 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     const history = messages.slice(-12).map((m) => ({ role: m.role, content: m.content }));
     setMessages((m) => [...m, { role: "user", content: t }]);
     if (threadId) void chat.appendMessage(threadId, "user", t);
-        const lctx = lore.entries.filter((e) => e.keyword && t.toLowerCase().includes(e.keyword.toLowerCase())).map((e) => e.text).join("\n");
+        const lctx = buildLoreContext(lore.entries, t);
 
     try {
       const r = await fetch(`${API}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: t, use_rag: true, system_prompt: persona, history, lore_context: lctx }),
+        body: JSON.stringify({ message: t, use_rag: true, system_prompt: buildSystemPrompt(cardStore.active, userPersona), history, lore_context: lctx }),
         signal: AbortSignal.timeout(120000),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -99,7 +103,7 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
     } catch (e) {
       setMessages((m) => [...m, { role: "assistant", content: `(backend offline: ${e instanceof Error ? e.message : String(e)})` }]);
     } finally { setChatting(false); }
-  }, [chatting, persona, messages, threadId, chat, lore.entries]);
+  }, [chatting, persona, messages, threadId, chat, lore.entries, cardStore.active, userPersona]);
 
   const speak = useCallback(async (text: string) => {
     if (!text) return;
@@ -187,6 +191,13 @@ export const InteractiveAssistantMenu: React.FC<Props> = ({ currentThemeStyles, 
           </label>
           <button onClick={regenerate} className={`ml-auto ${currentThemeStyles.secondaryButtonClasses} !px-2 !py-0.5 !text-xs flex items-center gap-1`} title="Regenerar última resposta">⟳ Regenerar</button>
         </div>
+
+<details className="mb-2">
+          <summary className="cursor-pointer text-xs opacity-80 select-none">RinaStudio (cartao, persona, lore)</summary>
+          <div className="mt-2">
+            <RinaStudio cardStore={cardStore} lore={lore} userPersona={userPersona} setUserPersona={setUserPersona} currentThemeStyles={currentThemeStyles} />
+          </div>
+        </details>
 
         <details className="mb-2">
           <summary className="cursor-pointer text-xs opacity-80 select-none">Lorebook (palavras-chave injetadas no contexto)</summary>

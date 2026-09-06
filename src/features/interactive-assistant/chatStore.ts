@@ -20,6 +20,9 @@ export interface LoreEntryRow {
   id?: number;
   keyword: string;
   text: string;
+  constant?: boolean;
+  priority?: number;
+  worldId?: number | null;
   createdAt?: string;
   updatedAt?: string;
   userId?: number;
@@ -74,8 +77,12 @@ export function useLoreStore(activeUserId?: number | null) {
     await addItem(STORE_NAMES.LORE_ENTRIES, { keyword: keyword.trim(), text: text.trim() } as never, activeUserId);
     await refresh();
   }, [activeUserId, refresh]);
+  const addFull = useCallback(async (row: { keyword: string; text: string; constant?: boolean; priority?: number; worldId?: number | null }) => {
+    await addItem(STORE_NAMES.LORE_ENTRIES, { keyword: row.keyword.trim(), text: row.text.trim(), constant: !!row.constant, priority: row.priority || 0, worldId: row.worldId ?? null } as never, activeUserId);
+    await refresh();
+  }, [activeUserId, refresh]);
   const remove = useCallback(async (id: number) => { await deleteItem(STORE_NAMES.LORE_ENTRIES, id); await refresh(); }, [refresh]);
-  return { entries, add, remove, refresh };
+  return { entries, add, addFull, remove, refresh };
 }
 
 export function newThreadId(): string {
