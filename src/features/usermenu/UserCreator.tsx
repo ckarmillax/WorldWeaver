@@ -1,7 +1,7 @@
 // usermenu/UserCreator.tsx
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { UserProfile, MoralAlignment, Translations, ThemeMode } from '@/types'; 
+import { UserProfile, MoralAlignment, Translations, ThemeMode } from '@/core/types'; 
 import { addItem, updateItem, getItemById, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialAccountCircleIcon, MaterialFileUploadIcon } from '@/shared/components/MaterialIcons';

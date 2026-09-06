@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';
-import { ThemeName, ThemeMode, MainApplicationView, SettingsOptionKey, UserProfile, Translations, LanguageDisplayNames as LanguageDisplayNamesType, SearchResultItem, Tome, Character, RPGSheet, InteractiveBook, FormFile, Biome, World, GlossaryEntry, Culture, UserMenuOptionKey, MapItem, Calendar, TimeSetting, Event, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/types'; 
+import { ThemeName, ThemeMode, MainApplicationView, SettingsOptionKey, UserProfile, Translations, LanguageDisplayNames as LanguageDisplayNamesType, SearchResultItem, Tome, Character, RPGSheet, InteractiveBook, FormFile, Biome, World, GlossaryEntry, Culture, UserMenuOptionKey, MapItem, Calendar, TimeSetting, Event, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/core/types'; 
 import AppearanceSettingsModal from '@/features/settings/AppearanceSettingsModal';
 import Sidebar from '@/app/shell/Sidebar'; 
 import { appImages } from '@/assets/images';

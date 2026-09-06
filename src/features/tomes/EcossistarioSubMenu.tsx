@@ -3,7 +3,7 @@ import React from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialForestIcon, MaterialLanIcon } from '@/shared/components/MaterialIcons';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 
 interface EcossistarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

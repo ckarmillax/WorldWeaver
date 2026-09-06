@@ -1,7 +1,7 @@
 // dice_roll/DiceRollerApp.tsx
 import React, { useState, useRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialDiceIcon, MaterialInfoIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 import Die from '@/features/dice-roll/Die';

@@ -18,7 +18,7 @@ import {
   MaterialStopCircleOutlineIcon,
   MaterialHeartIcon,
 } from '@/shared/components/MaterialIcons';
-import { SettingsOptionKey, Translations } from '@/types';
+import { SettingsOptionKey, Translations } from '@/core/types';
 import SimpleTooltip from '@/shared/components/SimpleTooltip';
 import CreditsModal from '@/shared/components/CreditsModal';
 

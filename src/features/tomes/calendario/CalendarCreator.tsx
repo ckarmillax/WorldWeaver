@@ -3,7 +3,7 @@
 // tomes_of_creation/calendario/CalendarCreator.tsx
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Calendar, World, Translations, Month } from '@/types';
+import { Calendar, World, Translations, Month } from '@/core/types';
 import { useGetAllItems } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById, addItem, updateItem } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

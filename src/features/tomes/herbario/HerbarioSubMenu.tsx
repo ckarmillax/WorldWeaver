@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialGrassIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSpaIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons';
-import { Translations, HerbarioSubMenuOptionKey } from '@/types';
+import { Translations, HerbarioSubMenuOptionKey } from '@/core/types';
 
 interface HerbarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

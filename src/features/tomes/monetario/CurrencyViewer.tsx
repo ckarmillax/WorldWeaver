@@ -1,7 +1,7 @@
 // tomes_of_creation/monetario/CurrencyViewer.tsx
 import React, { useState, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Currency, World, Translations } from '@/types';
+import { Currency, World, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

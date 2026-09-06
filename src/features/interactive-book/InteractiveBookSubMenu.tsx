@@ -8,7 +8,7 @@ import {
   MaterialLocalLibraryIcon,
   MaterialInfoIcon,
 } from '@/shared/components/MaterialIcons';
-import { InteractiveBookIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import { InteractiveBookIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/core/types'; // Added Translations
 import InteractiveBookIntroScreen from '@/features/interactive-book/InteractiveBookIntroScreen';
 import SimpleTooltip from '@/shared/components/SimpleTooltip';
 

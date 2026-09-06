@@ -1,7 +1,7 @@
 
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { IntroPhase, ThemeName, ThemeMode, UserProfile, Translations, MainApplicationView } from '@/types'; // Added MainApplicationView
+import { IntroPhase, ThemeName, ThemeMode, UserProfile, Translations, MainApplicationView } from '@/core/types'; // Added MainApplicationView
 import IntroScreen from '@/app/shell/IntroScreen';
 import { MainApplication } from '@/app/shell/MainApplication';
 import { defaultTheme, AppTheme, ThemeModeStyles } from '@/themes/defaultTheme';

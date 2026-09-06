@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialGroupsIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon, MaterialPsychologyIcon, MaterialTempleHinduIcon } from '@/shared/components/MaterialIcons';
-import { Translations, CultureSubMenuOptionKey } from '@/types';
+import { Translations, CultureSubMenuOptionKey } from '@/core/types';
 
 interface CulturesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

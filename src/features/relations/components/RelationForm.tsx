@@ -4,7 +4,7 @@ import { getAllItems } from "@/core/data/IndexedDBProvider";
 import type { Relation, RelationType, EntityKind } from "@/features/relations/types";
 import { KIND, KIND_KEYS, RELATION_TYPE, RELATION_TYPES } from "@/features/relations/types";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 
 interface Props {
   activeUserId: number | null;

@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useMemo, useState } from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import { WindowControls } from "@/shared/components/CommonControls";
 import { getAllItems } from "@/core/data/IndexedDBProvider";
 import { useRelations } from "./hooks/useRelations";

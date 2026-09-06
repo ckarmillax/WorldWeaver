@@ -1,7 +1,7 @@
 // tomes_of_creation/herbario/HerbariumDetailViewer.tsx
 import React, { useMemo, useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Plant, Herbarium, Translations } from '@/types';
+import { Plant, Herbarium, Translations } from '@/core/types';
 import { useGetAllItems, useGetItemById, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

@@ -4,7 +4,7 @@
  */
 import React, { useMemo, useState } from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import {
   CONLANG_STORES,
   type Language,

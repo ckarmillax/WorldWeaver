@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { IntroPhase, ThemeName, ThemeMode, Translations } from '@/types'; 
+import { IntroPhase, ThemeName, ThemeMode, Translations } from '@/core/types'; 
 import { ThemeModeStyles } from '@/themes/defaultTheme'; 
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner'; // Import from shared location
 

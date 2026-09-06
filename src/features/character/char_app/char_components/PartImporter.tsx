@@ -3,7 +3,7 @@ import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { PartCategory } from '@/features/character/char_app/char_types';
 import { PART_CATEGORIES_ORDER } from '@/features/character/char_app/char_constants';
 import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
-import { Translations } from '@/types'; // Adjusted path
+import { Translations } from '@/core/types'; // Adjusted path
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 

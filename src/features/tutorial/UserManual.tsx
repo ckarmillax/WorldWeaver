@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { UserManualCategory, UserManualSection, Translations, ThemeMode } from '@/types'; // Added Translations, ThemeMode
+import { UserManualCategory, UserManualSection, Translations, ThemeMode } from '@/core/types'; // Added Translations, ThemeMode
 import { userManualContent } from '@/features/tutorial/userManualData';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialIcon, MaterialMenuBookIcon, MaterialKeyboardArrowDownIcon, MaterialCloseIcon } from '@/shared/components/MaterialIcons'; 

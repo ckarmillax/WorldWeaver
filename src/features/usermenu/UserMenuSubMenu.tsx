@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
-import { Translations, UserMenuOptionKey } from '@/types'; 
+import { Translations, UserMenuOptionKey } from '@/core/types'; 
 import {
   MaterialPersonAddIcon,
   MaterialPersonSearchIcon,

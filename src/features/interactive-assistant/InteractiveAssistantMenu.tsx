@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ThemeModeStyles } from "@/themes/defaultTheme";
 import { WindowControls } from "@/shared/components/CommonControls";
 import { MaterialSmartToyIcon, MaterialMicIcon, MaterialAutoAwesomeIcon } from "@/shared/components/MaterialIcons";
-import { Translations } from "@/types";
+import { Translations } from "@/core/types";
 import { useChatStore, useLoreStore, newThreadId } from "./chatStore";
 import { useRinaCardStore, buildSystemPrompt, buildLoreContext, loadUserPersona } from "./cardStore";
 import { RinaStudio } from "./RinaStudio";

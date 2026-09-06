@@ -1,6 +1,6 @@
 // components/Sidebar.tsx
 import React from 'react';
-import { UserProfile, ThemeMode, Translations } from '@/types';
+import { UserProfile, ThemeMode, Translations } from '@/core/types';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { 
     MaterialAccountCircleIcon, 

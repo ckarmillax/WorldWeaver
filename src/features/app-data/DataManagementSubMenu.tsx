@@ -6,7 +6,7 @@ import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { STORE_NAMES as WORLDWEAVER_STORE_NAMES, initDB } from '@/core/utils/db'; 
 import { clearAllTCGData, STORES as TCG_STORE_NAMES_CONST, openDB as tcgOpenDB } from '@/features/tcg/tcg_services/indexedDBService'; 
-import { Translations } from '@/types'; 
+import { Translations } from '@/core/types'; 
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
 import { defaultLanguage } from '@/locales/config';
 import { 

@@ -2,7 +2,7 @@
 // tomes_of_creation/calendario/ChronologicalEventViewer.tsx
 import React, { useState, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Event, World, Translations } from '@/types';
+import { Event, World, Translations } from '@/core/types';
 import { useGetAllItems } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

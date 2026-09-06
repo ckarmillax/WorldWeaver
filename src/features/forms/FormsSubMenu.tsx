@@ -9,7 +9,7 @@ import {
   MaterialCheckCircleIcon,
   MaterialInfoIcon,
 } from '@/shared/components/MaterialIcons';
-import { FormsIntroPhaseType, ThemeName, ThemeMode, Translations, FormSubMenuOptionKey } from '@/types'; // Added Translations
+import { FormsIntroPhaseType, ThemeName, ThemeMode, Translations, FormSubMenuOptionKey } from '@/core/types'; // Added Translations
 import FormsIntroScreen from '@/features/forms/FormsIntroScreen'; // Import the new intro screen
 import SimpleTooltip from '@/shared/components/SimpleTooltip';
 

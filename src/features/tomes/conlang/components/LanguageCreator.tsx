@@ -3,7 +3,7 @@
  */
 import React, { useState } from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import type { Language } from "@/features/tomes/conlang/types";
 import { LANGUAGE_PRESETS } from "@/features/tomes/conlang/data/presets";
 

@@ -1,7 +1,7 @@
 // rpg_system/sheets/vampire/VampireTheMasqueradeSheet.tsx
 import React, { useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { MaterialArrowBackIcon } from '@/shared/components/MaterialIcons';
 
 interface VampireSheetProps {

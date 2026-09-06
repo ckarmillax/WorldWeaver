@@ -1,7 +1,7 @@
 // components/FormLibraryViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { FormFile, Translations } from '@/types'; 
+import { FormFile, Translations } from '@/core/types'; 
 import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialFolderSpecialIcon, MaterialDeleteIcon, MaterialEditIcon, MaterialOpenInFullIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons'; 

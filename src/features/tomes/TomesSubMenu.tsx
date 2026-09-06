@@ -12,7 +12,7 @@ import {
   MaterialToolboxIcon, MaterialBuildIcon, 
   MaterialInfoIcon,
 } from '@/shared/components/MaterialIcons';
-import { TomesIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types';
+import { TomesIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/core/types';
 import TomesIntroScreen from '@/features/tomes/TomesIntroScreen';
 import SimpleTooltip from '@/shared/components/SimpleTooltip'; // Import the new SimpleTooltip
 

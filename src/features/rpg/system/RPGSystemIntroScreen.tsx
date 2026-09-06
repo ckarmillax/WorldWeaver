@@ -1,6 +1,6 @@
 // rpg_system/RPGSystemIntroScreen.tsx
 import React from 'react';
-import { RPGSystemIntroPhaseType, ThemeName, ThemeMode } from '@/types'; 
+import { RPGSystemIntroPhaseType, ThemeName, ThemeMode } from '@/core/types'; 
 import { ThemeModeStyles } from '@/themes/defaultTheme'; 
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner';
 

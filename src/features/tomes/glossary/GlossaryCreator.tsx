@@ -1,7 +1,7 @@
 // tomes_of_creation/glossary/GlossaryCreator.tsx
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { World, GlossaryEntry, Translations } from '@/types';
+import { World, GlossaryEntry, Translations } from '@/core/types';
 import { addItem, updateItem, getItemById, getAllItems, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialMenuBookIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

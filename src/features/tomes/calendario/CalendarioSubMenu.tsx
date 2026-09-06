@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCalendarMonthIcon, MaterialScheduleIcon, MaterialEventIcon, MaterialAddIcon, MaterialViewListIcon, MaterialSettingsIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons'; 
-import { Translations, MainApplicationView } from '@/types';
+import { Translations, MainApplicationView } from '@/core/types';
 
 interface CalendarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

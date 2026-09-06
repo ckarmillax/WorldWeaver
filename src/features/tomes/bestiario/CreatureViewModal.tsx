@@ -1,6 +1,6 @@
 // tomes_of_creation/bestiario/CreatureViewModal.tsx
 import React from 'react';
-import { Creature, CreatureViewModalProps } from '@/types';
+import { Creature, CreatureViewModalProps } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialPetsIcon } from '@/shared/components/MaterialIcons';
 

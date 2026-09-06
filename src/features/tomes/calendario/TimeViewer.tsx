@@ -1,7 +1,7 @@
 // tomes_of_creation/calendario/TimeViewer.tsx
 import React, { useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { TimeSetting, Translations } from '@/types';
+import { TimeSetting, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

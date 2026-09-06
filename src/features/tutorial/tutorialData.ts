@@ -1,5 +1,5 @@
 
-import { TutorialStep } from '@/types';
+import { TutorialStep } from '@/core/types';
 
 export const tutorialSteps: TutorialStep[] = [
   {

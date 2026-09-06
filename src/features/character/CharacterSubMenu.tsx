@@ -8,7 +8,7 @@ import {
   MaterialPaletteIcon,    
   MaterialInfoIcon,
 } from '@/shared/components/MaterialIcons';
-import { CharacterIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import { CharacterIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/core/types'; // Added Translations
 import CharacterIntroScreen from '@/features/character/CharacterIntroScreen';
 import SimpleTooltip from '@/shared/components/SimpleTooltip';
 

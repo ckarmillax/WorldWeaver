@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialMapIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons';
-import { Translations, CartografarioSubMenuOptionKey } from '@/types';
+import { Translations, CartografarioSubMenuOptionKey } from '@/core/types';
 
 interface CartografarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

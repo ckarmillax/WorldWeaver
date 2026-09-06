@@ -1,6 +1,6 @@
 // tomes_of_creation/literario/ObraViewModal.tsx
 import React from 'react';
-import { ObraViewModalProps } from '@/types';
+import { ObraViewModalProps } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 

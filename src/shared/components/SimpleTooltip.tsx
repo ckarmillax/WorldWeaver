@@ -1,7 +1,7 @@
 // components/shared/SimpleTooltip.tsx
 import React, { forwardRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { SimpleTooltipProps } from '@/types';
+import { SimpleTooltipProps } from '@/core/types';
 import { tailwindColorToHex, getContrastingTextColor, calculateBrightness } from '@/core/utils/colorUtils';
 
 const SimpleTooltip = forwardRef<HTMLDivElement, SimpleTooltipProps>(({

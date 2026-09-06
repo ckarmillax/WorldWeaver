@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Biome, BiomeRarity, DegradationResistanceLevel, Translations } from '@/types';
+import { Biome, BiomeRarity, DegradationResistanceLevel, Translations } from '@/core/types';
 import { addItem, getItemById, updateItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialFileUploadIcon, MaterialNaturePeopleIcon, MaterialTerrainIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

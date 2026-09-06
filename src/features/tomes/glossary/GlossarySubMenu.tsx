@@ -9,7 +9,7 @@ import {
   MaterialLocalLibraryIcon,
   MaterialCheckCircleIcon
 } from '@/shared/components/MaterialIcons';
-import { Translations, MainApplicationView } from '@/types';
+import { Translations, MainApplicationView } from '@/core/types';
 
 interface GlossarySubMenuProps {
   currentThemeStyles: ThemeModeStyles;

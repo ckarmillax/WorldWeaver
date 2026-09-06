@@ -17,7 +17,7 @@ import {
   MaterialSkullIcon,
   MaterialDeveloperBoardIcon
 } from '@/shared/components/MaterialIcons';
-import { ThemeName, ThemeMode, Translations } from '@/types';
+import { ThemeName, ThemeMode, Translations } from '@/core/types';
 
 interface AppearanceSettingsModalProps {
   isOpen: boolean;

@@ -8,7 +8,7 @@ import {
   MaterialViewListIcon,
   MaterialCheckCircleIcon,
 } from '@/shared/components/MaterialIcons';
-import { Translations, WorldSubMenuOptionKey } from '@/types';
+import { Translations, WorldSubMenuOptionKey } from '@/core/types';
 
 interface WorldsSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

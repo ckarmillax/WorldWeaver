@@ -1,7 +1,7 @@
 // tomes_of_creation/literario/ObraViewer.tsx
 import React, { useState, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Obra, World, Translations } from '@/types';
+import { Obra, World, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

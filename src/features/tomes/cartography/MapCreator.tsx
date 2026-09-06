@@ -3,7 +3,7 @@
 // tomes_of_creation/cartography/MapCreator.tsx
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { MapItem, World, Translations } from '@/types';
+import { MapItem, World, Translations } from '@/core/types';
 import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialMapIcon, MaterialFileUploadIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

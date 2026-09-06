@@ -2,7 +2,7 @@
 
 import React, { forwardRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { tailwindColorToHex, getContrastingTextColor, calculateBrightness } from '@/core/utils/colorUtils';
 
 export interface TooltipProps {

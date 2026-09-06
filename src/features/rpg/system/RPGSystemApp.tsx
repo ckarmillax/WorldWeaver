@@ -1,7 +1,7 @@
 // rpg_system/RPGSystemApp.tsx
 import React, { useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { 
   MaterialCloseIcon, MaterialKeyboardArrowDownIcon, MaterialRPGSystemIcon, MaterialSkullIcon, MaterialPetsIcon,
   MaterialDeveloperBoardIcon, MaterialFlashOnIcon, MaterialStyleIcon, MaterialPublicIcon, MaterialQuestionMarkIcon,

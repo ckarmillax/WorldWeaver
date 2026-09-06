@@ -2,7 +2,7 @@
 import React from 'react';
 import { TCGIntroPhaseType } from '@/features/tcg/tcg_types';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { ThemeName, ThemeMode } from '@/types';
+import { ThemeName, ThemeMode } from '@/core/types';
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner'; // Import from shared location
 
 interface TCGIntroScreenProps {

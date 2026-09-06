@@ -1,7 +1,7 @@
 // tomes_of_creation/calendario/CalendarViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Calendar, World, Translations } from '@/types';
+import { Calendar, World, Translations } from '@/core/types';
 import { useGetAllItems, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

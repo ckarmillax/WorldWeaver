@@ -5,7 +5,7 @@ import { WindowControls } from '@/shared/components/CommonControls';
 import { 
   MaterialPetsIcon, MaterialAddIcon, MaterialViewListIcon, MaterialPestControlRodentIcon, MaterialCheckCircleIcon 
 } from '@/shared/components/MaterialIcons';
-import { Translations, BestiarioSubMenuOptionKey } from '@/types';
+import { Translations, BestiarioSubMenuOptionKey } from '@/core/types';
 
 interface BestiarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

@@ -1,7 +1,7 @@
 // tomes_of_creation/bestiario/CreatureCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Creature, World, Culture, Translations, CreatureAttribute, CreatureResistance } from '@/types';
+import { Creature, World, Culture, Translations, CreatureAttribute, CreatureResistance } from '@/core/types';
 import { useGetAllItems, useAddItem, useUpdateItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

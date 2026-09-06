@@ -1,7 +1,7 @@
 // tomes_of_creation/monetario/CurrencyCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Currency, World, Culture, Translations, CurrencyValue } from '@/types';
+import { Currency, World, Culture, Translations, CurrencyValue } from '@/core/types';
 import { useGetAllItems, useAddItem, useUpdateItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

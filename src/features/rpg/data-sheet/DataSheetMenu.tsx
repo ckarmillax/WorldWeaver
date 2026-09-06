@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, ChangeEvent, useRef } from 're
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { STORE_NAMES, getAllItems, addItem, initDB } from '@/core/utils/db';
-import { Translations } from '@/types'; // Added Translations
+import { Translations } from '@/core/types'; // Added Translations
 import { 
   MaterialDownloadIcon,
   MaterialFileUploadIcon, 
@@ -13,7 +13,7 @@ import {
   MaterialListAltIcon,
   MaterialFormatShapesIcon,
 } from '@/shared/components/MaterialIcons';
-import { UserProfile, Character, Tome, RPGSheet, FormFile, BaseItem } from '@/types';
+import { UserProfile, Character, Tome, RPGSheet, FormFile, BaseItem } from '@/core/types';
 
 interface DataSheetMenuProps {
   currentThemeStyles: ThemeModeStyles;

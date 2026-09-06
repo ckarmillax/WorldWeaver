@@ -3,7 +3,7 @@
 // Implementação IndexedDB do IDataProvider. Movida verbatim de utils/db.ts
 // (Fase 3) — nenhum comportamento alterado. Mesma DB: 'worldweaver-data', v18.
 import type { IDataProvider } from '@/core/data/IDataProvider';
-import { BaseItem } from '@/types';
+import { BaseItem } from '@/core/types';
 
 const DB_NAME = 'worldweaver-data';
 const DB_VERSION = 22; // v22: store 'rina_cards'

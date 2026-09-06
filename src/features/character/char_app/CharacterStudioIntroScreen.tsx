@@ -1,9 +1,9 @@
 
 
 import React from 'react';
-import { CharacterIntroPhaseType as CharacterStudioIntroPhaseType } from '@/types'; 
+import { CharacterIntroPhaseType as CharacterStudioIntroPhaseType } from '@/core/types'; 
 import { ThemeModeStyles } from '@/themes/defaultTheme'; 
-import { ThemeName, ThemeMode } from '@/types'; 
+import { ThemeName, ThemeMode } from '@/core/types'; 
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner';
 
 interface CharacterStudioIntroScreenProps {

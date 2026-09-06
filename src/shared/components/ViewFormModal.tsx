@@ -1,6 +1,6 @@
 // components/shared/ViewFormModal.tsx
 import React, { useEffect, useState, useCallback } from 'react';
-import { FormFile, FormField, FormFieldOption, Translations, FormFieldType, ViewFormModalProps } from '@/types';
+import { FormFile, FormField, FormFieldOption, Translations, FormFieldType, ViewFormModalProps } from '@/core/types';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialDescriptionIcon, MaterialInfoIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons';

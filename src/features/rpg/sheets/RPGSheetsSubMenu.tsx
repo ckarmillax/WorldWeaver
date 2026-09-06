@@ -8,7 +8,7 @@ import {
   MaterialStyleIcon,    
   MaterialInfoIcon,
 } from '@/shared/components/MaterialIcons';
-import { RPGSheetsIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/types'; // Added Translations
+import { RPGSheetsIntroPhaseType, ThemeName, ThemeMode, Translations } from '@/core/types'; // Added Translations
 import RPGSheetsIntroScreen from '@/features/rpg/sheets/RPGSheetsIntroScreen';
 import SimpleTooltip from '@/shared/components/SimpleTooltip';
 

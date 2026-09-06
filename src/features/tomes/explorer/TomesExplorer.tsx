@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Tome, Translations } from '@/types'; 
+import { Tome, Translations } from '@/core/types'; 
 import { addItem, getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialInfoIcon } from '@/shared/components/MaterialIcons'; // Added

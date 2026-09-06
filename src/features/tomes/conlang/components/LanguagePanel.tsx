@@ -3,7 +3,7 @@
  */
 import React from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import type { Language } from "@/features/tomes/conlang/types";
 import { MaterialAddIcon } from "@/shared/components/MaterialIcons";
 

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import type { MainApplicationView, SearchResultItem, Translations, UserProfile, Tome, World, Biome, Culture, Character, RPGSheet, InteractiveBook, FormFile, GlossaryEntry, Calendar, TimeSetting, Event, MapItem, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/types';
+import type { MainApplicationView, SearchResultItem, Translations, UserProfile, Tome, World, Biome, Culture, Character, RPGSheet, InteractiveBook, FormFile, GlossaryEntry, Calendar, TimeSetting, Event, MapItem, Plant, Herbarium, Obra, CustomCulturalAttribute, Creature } from '@/core/types';
 import { getAllItems as dbGetAllItems, STORE_NAMES } from '@/core/utils/db';
 import { loadDataList as tcgLoadDataList, STORES as tcgSTORES, TCGCard } from '@/features/tcg';
 

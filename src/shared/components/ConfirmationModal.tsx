@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialWarningIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 
 export interface SharedConfirmationModalProps {
   isOpen: boolean;

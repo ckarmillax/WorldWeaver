@@ -2,7 +2,7 @@
 // app_data/crudHooks.ts
 import { useState, useCallback, useEffect } from 'react';
 import { STORE_NAMES, getAllItems, addItem as dbAddItem, updateItem as dbUpdateItem, deleteItem as dbDeleteItem, getItemById as dbGetItemById } from '@/core/utils/db';
-import { BaseItem } from '@/types';
+import { BaseItem } from '@/core/types';
 
 type StoreNameValue = typeof STORE_NAMES[keyof typeof STORE_NAMES];
 

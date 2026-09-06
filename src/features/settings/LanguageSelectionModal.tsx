@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialTranslateIcon } from '@/shared/components/MaterialIcons';
-import { Translations, LanguageDisplayNames as LanguageDisplayNamesType } from '@/types'; // Use LanguageDisplayNamesType or ensure LanguageDisplayNames from types.ts
+import { Translations, LanguageDisplayNames as LanguageDisplayNamesType } from '@/core/types'; // Use LanguageDisplayNamesType or ensure LanguageDisplayNames from types.ts
 
 interface LanguageSelectionModalProps {
   isOpen: boolean;

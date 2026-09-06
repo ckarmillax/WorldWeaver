@@ -12,7 +12,7 @@ import { PlusCircleIcon } from '@/features/tcg/tcg_components/icons/HeroIcons';
 import { getContrastingTextColor } from '@/features/tcg/tcg_utils/colorUtils';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 
 
 interface CardCreatorProps {

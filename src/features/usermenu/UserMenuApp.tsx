@@ -3,13 +3,13 @@
 // usermenu/UserMenuApp.tsx
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations, UserMenuOptionKey, UserProfile } from '@/types';
+import { Translations, UserMenuOptionKey, UserProfile } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialKeyboardArrowDownIcon, MaterialAccountCircleIcon, MaterialArrowBackIcon } from '@/shared/components/MaterialIcons';
 import UserMenuSubMenu from '@/features/usermenu/UserMenuSubMenu';
 import UserCreator from '@/features/usermenu/UserCreator';
 import { UserSelector } from '@/features/usermenu/UserSelector';
-import { ThemeMode } from '@/types';
+import { ThemeMode } from '@/core/types';
 
 interface UserMenuAppProps {
   currentThemeStyles: ThemeModeStyles;

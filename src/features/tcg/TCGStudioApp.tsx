@@ -13,7 +13,7 @@ import { CogIcon, PencilAltIcon, CollectionIcon, BookOpenIcon, AdjustmentsIcon, 
 import { MaterialCheckCircleIcon as CheckCircleIcon, MaterialPublicIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import TCGIntroScreen from '@/features/tcg/tcg_intro';
-import { ThemeName, ThemeMode, Translations } from '@/types'; 
+import { ThemeName, ThemeMode, Translations } from '@/core/types'; 
 import { WindowControls } from '@/shared/components/CommonControls';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
 import Modal from '@/features/character/char_app/char_components/Modal';

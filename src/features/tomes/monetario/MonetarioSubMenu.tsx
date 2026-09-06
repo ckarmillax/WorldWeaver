@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCoinsIcon, MaterialAddIcon, MaterialViewListIcon } from '@/shared/components/MaterialIcons';
-import { Translations, MainApplicationView } from '@/types';
+import { Translations, MainApplicationView } from '@/core/types';
 
 interface MonetarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

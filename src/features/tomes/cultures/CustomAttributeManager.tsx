@@ -1,7 +1,7 @@
 // tomes_of_creation/cultures/CustomAttributeManager.tsx
 import React from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations, CustomCulturalAttribute } from '@/types';
+import { Translations, CustomCulturalAttribute } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon, MaterialEditIcon, MaterialDeleteIcon } from '@/shared/components/MaterialIcons';
 

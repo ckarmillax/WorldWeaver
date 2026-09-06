@@ -1,7 +1,7 @@
 // tomes_of_creation/cultures/CustomAttributeModal.tsx
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations, CustomCulturalAttribute } from '@/types';
+import { Translations, CustomCulturalAttribute } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';

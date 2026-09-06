@@ -1,6 +1,6 @@
 // tomes_of_creation/cultures/CultureTooltip.tsx
 import React, { forwardRef, useMemo, useEffect } from 'react';
-import { CultureTooltipProps, CustomCulturalAttribute } from '@/types';
+import { CultureTooltipProps, CustomCulturalAttribute } from '@/core/types';
 import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '@/core/utils/colorUtils';
 import { ATTRIBUTE_DEFINITIONS } from '@/features/tomes/cultures/constants';
 import { useGetAllItems } from '@/features/app-data/crudHooks';

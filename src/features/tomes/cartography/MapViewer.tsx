@@ -1,7 +1,7 @@
 // tomes_of_creation/cartography/MapViewer.tsx
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { MapItem, World, Translations } from '@/types'; 
+import { MapItem, World, Translations } from '@/core/types'; 
 import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialMapIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialOpenInFullIcon } from '@/shared/components/MaterialIcons'; 

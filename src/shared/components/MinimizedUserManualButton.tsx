@@ -1,7 +1,7 @@
 
 import React, { useRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { MaterialMenuBookIcon, MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 import { tailwindColorToHex, getContrastingTextColor } from '@/core/utils/colorUtils';
 

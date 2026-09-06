@@ -4,7 +4,7 @@ import { CharacterPart, PartCategory } from '@/features/character/char_app/char_
 import { PART_CATEGORIES_ORDER } from '@/features/character/char_app/char_constants';
 import PartItem from '@/features/character/char_app/char_components/PartItem';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 
 interface PartSelectorProps {
   availableParts: CharacterPart[];

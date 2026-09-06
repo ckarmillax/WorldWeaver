@@ -3,7 +3,7 @@
 // tomes_of_creation/cultures/CultureCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { World, Culture, Translations, CustomCulturalAttribute, CulturalCharacteristicKey } from '@/types';
+import { World, Culture, Translations, CustomCulturalAttribute, CulturalCharacteristicKey } from '@/core/types';
 import { useGetAllItems, useAddItem, useUpdateItem, useDeleteItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

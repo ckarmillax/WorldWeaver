@@ -3,7 +3,7 @@
  */
 import React, { useState, useMemo } from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import { MaterialTranslateIcon, MaterialAutoStoriesIcon, MaterialPsychologyIcon } from "@/shared/components/MaterialIcons";
 import { WindowControls } from "@/shared/components/CommonControls";
 import { LanguagePanel } from "@/features/tomes/conlang/components/LanguagePanel";

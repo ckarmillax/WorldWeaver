@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { World, Translations } from '@/types';
+import { World, Translations } from '@/core/types';
 import { addItem, getItemById, updateItem, getAllItems, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialFileUploadIcon, MaterialPublicIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

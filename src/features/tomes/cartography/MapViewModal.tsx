@@ -1,7 +1,7 @@
 
 // tomes_of_creation/cartography/MapViewModal.tsx
 import React, { useEffect, useState } from 'react';
-import { MapViewModalProps } from '@/types';
+import { MapViewModalProps } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 

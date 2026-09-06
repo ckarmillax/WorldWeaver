@@ -11,7 +11,7 @@ import Toolbar from '@/features/character/char_app/char_components/Toolbar';
 import Modal from '@/features/character/char_app/char_components/Modal';
 import LayersPanel from '@/features/character/char_app/char_components/LayersPanel';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
 import Input from '@/features/character/char_app/char_components/tcg_common/Input';

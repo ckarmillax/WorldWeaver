@@ -1,9 +1,9 @@
 
 
 import React from 'react';
-import { CharacterIntroPhaseType, Translations } from '@/types'; 
+import { CharacterIntroPhaseType, Translations } from '@/core/types'; 
 import { ThemeModeStyles } from '@/themes/defaultTheme'; 
-import { ThemeName, ThemeMode } from '@/types'; 
+import { ThemeName, ThemeMode } from '@/core/types'; 
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner'; // Import from shared location
 
 interface CharacterIntroScreenProps {

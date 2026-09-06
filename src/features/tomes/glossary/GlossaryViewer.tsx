@@ -1,7 +1,7 @@
 // tomes_of_creation/glossary/GlossaryViewer.tsx
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { World, GlossaryEntry, Translations } from '@/types';
+import { World, GlossaryEntry, Translations } from '@/core/types';
 import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPublicIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon, MaterialMenuBookIcon } from '@/shared/components/MaterialIcons';

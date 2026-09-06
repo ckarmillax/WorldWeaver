@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { TutorialStep, Translations } from '@/types'; // Added Translations
+import { TutorialStep, Translations } from '@/core/types'; // Added Translations
 import { tutorialSteps } from '@/features/tutorial/tutorialData';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialArrowBackIcon, MaterialArrowForwardIcon, MaterialCloseIcon, MaterialSchoolIcon } from '@/shared/components/MaterialIcons';

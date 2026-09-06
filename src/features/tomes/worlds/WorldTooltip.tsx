@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { WorldTooltipProps } from '@/types';
+import { WorldTooltipProps } from '@/core/types';
 import { getContrastingTextColor, calculateBrightness, tailwindColorToHex } from '@/core/utils/colorUtils';
 
 const WorldTooltip = forwardRef<HTMLDivElement, WorldTooltipProps>(({

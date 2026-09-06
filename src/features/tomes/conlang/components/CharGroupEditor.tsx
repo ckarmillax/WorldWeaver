@@ -5,7 +5,7 @@
  */
 import React, { useMemo, useState } from "react";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
-import type { Translations } from "@/types";
+import type { Translations } from "@/core/types";
 import { CONLANG_STORES, type GroupType } from "@/features/tomes/conlang/types";
 import { useConlangDB } from "@/features/tomes/conlang/hooks/useConlangDB";
 

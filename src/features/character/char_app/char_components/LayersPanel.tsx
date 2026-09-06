@@ -2,7 +2,7 @@
 import React, { useRef } from 'react';
 import { Layer } from '@/features/character/char_app/char_types';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { MaterialMinimizeIcon, MaterialOpenInFullIcon } from '@/shared/components/MaterialIcons';
 
 // Simple SVG Icons for controls

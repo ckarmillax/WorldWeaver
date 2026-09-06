@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { SearchResultItem, Translations } from '@/types';
+import { SearchResultItem, Translations } from '@/core/types';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 
 

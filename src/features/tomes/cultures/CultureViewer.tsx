@@ -1,7 +1,7 @@
 // tomes_of_creation/cultures/CultureViewer.tsx
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Culture, World, Translations } from '@/types';
+import { Culture, World, Translations } from '@/core/types';
 import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialGroupsIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { MainApplicationView } from '@/types';
+import type { MainApplicationView } from '@/core/types';
 
 type ModuleGroupName = 'tomes' | 'characters' | 'rpgSheets' | 'interactiveBook' | 'forms' | 'cardWeaver';
 

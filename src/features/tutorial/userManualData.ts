@@ -1,5 +1,5 @@
 
-import { UserManualContent } from '@/types';
+import { UserManualContent } from '@/core/types';
 
 export const userManualContent: UserManualContent = [
   {

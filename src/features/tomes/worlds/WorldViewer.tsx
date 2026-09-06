@@ -1,7 +1,7 @@
 // tomes_of_creation/worlds/WorldViewer.tsx
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { World, Translations } from '@/types';
+import { World, Translations } from '@/core/types';
 import { getAllItems, deleteItem, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPublicIcon, MaterialEditIcon, MaterialDeleteIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';

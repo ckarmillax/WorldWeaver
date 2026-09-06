@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { FormFile, FormField, FormFieldType, FormFieldOption, Translations } from '@/types'; 
+import { FormFile, FormField, FormFieldType, FormFieldOption, Translations } from '@/core/types'; 
 import { addItem, updateItem, getItemById, STORE_NAMES } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';
 import {

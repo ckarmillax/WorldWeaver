@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialForestIcon, MaterialAddLocationAltIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons';
-import { Translations, BiomeSubMenuOptionKey } from '@/types';
+import { Translations, BiomeSubMenuOptionKey } from '@/core/types';
 
 interface BiomesSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

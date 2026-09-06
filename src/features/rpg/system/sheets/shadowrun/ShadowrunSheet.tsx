@@ -1,7 +1,7 @@
 // rpg_system/sheets/shadowrun/ShadowrunSheet.tsx
 import React from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { Translations } from '@/types';
+import { Translations } from '@/core/types';
 import { MaterialArrowBackIcon } from '@/shared/components/MaterialIcons';
 
 interface ShadowrunSheetProps {

@@ -3,7 +3,7 @@
 // tomes_of_creation/calendario/TimeCreator.tsx
 import React, { useState, useEffect, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { TimeSetting, Calendar, World, Translations } from '@/types';
+import { TimeSetting, Calendar, World, Translations } from '@/core/types';
 import { useGetAllItems } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById, addItem, updateItem } from '@/core/utils/db';
 import { WindowControls } from '@/shared/components/CommonControls';

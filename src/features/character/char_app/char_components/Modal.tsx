@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme'; // Adjusted path
-import { Translations } from '@/types'; // Adjusted path
+import { Translations } from '@/core/types'; // Adjusted path
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialCloseIcon } from '@/shared/components/MaterialIcons';
 

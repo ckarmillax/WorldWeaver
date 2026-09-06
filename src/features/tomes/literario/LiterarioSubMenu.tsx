@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialHistoryEduIcon, MaterialNoteAddIcon, MaterialViewListIcon, MaterialCheckCircleIcon } from '@/shared/components/MaterialIcons';
-import { Translations, LiterarioSubMenuOptionKey } from '@/types';
+import { Translations, LiterarioSubMenuOptionKey } from '@/core/types';
 
 interface LiterarioSubMenuProps {
   currentThemeStyles: ThemeModeStyles;

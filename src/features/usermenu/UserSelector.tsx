@@ -1,7 +1,7 @@
 // usermenu/UserSelector.tsx
 import React, { useState, useEffect, useCallback } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
-import { UserProfile, Translations } from '@/types'; 
+import { UserProfile, Translations } from '@/core/types'; 
 import { getAllItems, deleteItem, deleteAllDataForUser, STORE_NAMES } from '@/core/utils/db'; 
 import { WindowControls } from '@/shared/components/CommonControls';
 import ConfirmationModal from '@/shared/components/ConfirmationModal'; // Updated import
