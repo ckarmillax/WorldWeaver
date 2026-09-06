@@ -1,31 +1,26 @@
 ﻿/**
  * RelationWeb — grafo force-directed (react-force-graph-2d).
- * Fisica continua (cooldownTicks=Infinity): a teia mexe sozinha sem parar,
+ * Recebe nodes/links prontos. Fisica continua: a teia mexe sozinha sem parar,
  * e ao arrastar um no ela estica e segue em movimento (igual ao BCSS).
  */
 import React, { useMemo, useState } from "react";
 import ForceGraph2D from "react-force-graph-2d";
-import type { Relation, RelationType } from "@/features/relations/types";
 import { KIND, RELATION_TYPE, type EntityKind } from "@/features/relations/types";
-import { toGraph, type GNode, type GLink } from "@/features/relations/lib/buildGraph";
+import type { RelationType } from "@/features/relations/types";
+import type { GNode, GLink } from "@/features/relations/lib/buildGraph";
 import type { ThemeModeStyles } from "@/themes/defaultTheme";
 
 type FNode = GNode & { x: number; y: number };
 type FLink = GLink & { source: string | FNode; target: string | FNode };
 
 interface Props {
-  relations: Relation[];
-  activeWorldId: number | null;
-  type: RelationType | "all";
+  nodes: GNode[];
+  links: GLink[];
   currentThemeStyles: ThemeModeStyles;
 }
 
-export const RelationWeb: React.FC<Props> = ({ relations, activeWorldId, type, currentThemeStyles }) => {
-  const { nodes, links } = useMemo(
-    () => toGraph(relations, { focusWorldId: activeWorldId, type }),
-    [relations, activeWorldId, type]
-  );
-  const data = useMemo(() => ({ nodes: nodes as FNode[], links: links as FLink[] }), [nodes, links]);
+export const RelationWeb: React.FC<Props> = ({ nodes, links, currentThemeStyles }) => {
+  const data = useMemo(() => ({ nodes: nodes as any, links: links as any }), [nodes, links]);
   const [highlight, setHighlight] = useState<string | null>(null);
 
   const connected = useMemo(() => {
@@ -35,7 +30,7 @@ export const RelationWeb: React.FC<Props> = ({ relations, activeWorldId, type, c
     return s;
   }, [highlight, links]);
 
-  const endId = (v: string | FNode) => (typeof v === "string" ? v : v.id);
+  const endId = (v: any) => (typeof v === "string" ? v : v?.id);
 
   return (
     <div className="relative" style={{ height: 520, backgroundColor: "rgba(12,8,8,0.96)" }}>
@@ -50,7 +45,7 @@ export const RelationWeb: React.FC<Props> = ({ relations, activeWorldId, type, c
         linkLabel={(l: any) => (l?.label as string) || ""}
         linkWidth={(l: any) => Math.min(3, 1 + Math.log2((l?.value as number) || 1))}
         linkColor={(l: any) => {
-          const c = RELATION_TYPE[l.type as RelationType]?.color || "#888";
+          const c = RELATION_TYPE[(l?.type as RelationType)]?.color || "#888";
           if (!connected) return c;
           return connected.has(endId(l.source)) && connected.has(endId(l.target)) ? c : "rgba(255,255,255,0.07)";
         }}
@@ -78,9 +73,6 @@ export const RelationWeb: React.FC<Props> = ({ relations, activeWorldId, type, c
       {highlight && (
         <span className="absolute top-1 left-2 text-xs text-white/80">Foco: {highlight} — clique de novo p/ limpar</span>
       )}
-      <div className="absolute bottom-1 right-2 flex gap-3 text-[10px] text-white/70 flex-wrap">
-        <span className="italic">a teia esta em movimento contínuo</span>
-      </div>
     </div>
   );
 };
