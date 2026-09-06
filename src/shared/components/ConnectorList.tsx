@@ -39,7 +39,7 @@ export const ConnectorList: React.FC<ConnectorListProps> = ({ theme, items, onCh
           <select
             value={it.kind}
             onChange={(e) => update(i, { kind: e.target.value as ItemSourceKind })}
-            className={`${theme.searchInputClasses} !pl-1.5 !pr-1.5 py-1 rounded border text-sm w-26`}
+            className={`${theme.searchInputClasses} !pl-1.5 !pr-1.5 py-1 rounded border text-sm w-28`}
           >
             {KINDS.map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}
           </select>
