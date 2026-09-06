@@ -4,6 +4,8 @@ import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { Creature, World, Culture, Translations, CreatureAttribute, CreatureResistance } from '@/core/types';
 import { useGetAllItems, useAddItem, useUpdateItem } from '@/features/app-data/crudHooks';
 import { STORE_NAMES, getItemById } from '@/core/utils/db';
+import { Concoction } from '@/features/tomes/apoteca/types';
+import { AlchemyMaterial } from '@/features/tomes/alquimiario/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPetsIcon, MaterialPestControlRodentIcon, MaterialFileUploadIcon, MaterialInfoIcon, MaterialAddIcon, MaterialDeleteIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
@@ -41,6 +43,20 @@ const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, t
 
     const { data: worlds } = useGetAllItems<World>(STORE_NAMES.WORLDS, activeUserId);
     const { data: cultures } = useGetAllItems<Culture>(STORE_NAMES.CULTURES, activeUserId);
+    const { data: concoctions } = useGetAllItems<Concoction>(STORE_NAMES.CONCOCTIONS, activeUserId);
+    const { data: materials } = useGetAllItems<AlchemyMaterial>(STORE_NAMES.ALCHEMY_MATERIALS, activeUserId);
+
+    // Vínculos do Bestiário -> Boticário/Alquimiário, filtrados pelo MESMO mundo (nada de outros mundos).
+    const linkedConcoctions = useMemo(
+        () => (concoctions || []).filter((c) => (formData.worldId == null || c.worldId === formData.worldId)),
+        [concoctions, formData.worldId],
+    );
+    const linkedMaterials = useMemo(
+        () => (materials || []).filter((m) => (formData.worldId == null || m.worldId === formData.worldId)),
+        [materials, formData.worldId],
+    );
+    const venomLinks = useMemo(() => linkedConcoctions.filter((c) => c.tipo === 'veneno'), [linkedConcoctions]);
+    const potionLinks = useMemo(() => linkedConcoctions.filter((c) => ['poção', 'elixir', 'antídoto', 'tônico', 'filtro'].includes(c.tipo)), [linkedConcoctions]);
     const [addCreature, { isLoading: isAdding }] = useAddItem<Creature>(STORE_NAMES.CREATURES);
     const [updateCreature, { isLoading: isUpdating }] = useUpdateItem<Creature>(STORE_NAMES.CREATURES);
     
@@ -251,6 +267,15 @@ const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, t
                                     ))}
                                 </div>
                             </fieldset>
+<div><fieldset className="p-3 border rounded"><legend className="font-semibold px-2">{translations['creatureCreator.links.title'] || "Vínculos mágicos (Boticário / Alquimiário)"}</legend>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div><label className={labelBaseClasses} style={labelColorStyle}><input type="checkbox" name="isPoisonous" checked={!!formData.isPoisonous} onChange={handleInputChange} className="form-checkbox mr-1" />{translations['creatureCreator.hasPoison.label'] || "Possui Veneno?"}</label></div>
+                                    <div><label htmlFor="associatedPoison" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePoison.label'] || "Veneno (Boticário)"}</label><select id="associatedPoison" name="associatedPoison" value={formData.associatedPoison || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}><option value="">{translations['creatureCreator.associatePoison.placeholder'] || "Selecione o veneno"}</option>{venomLinks.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}</select></div>
+                                    <div><label className={labelBaseClasses} style={labelColorStyle}><input type="checkbox" name="hasMedicinalProperties" checked={!!formData.hasMedicinalProperties} onChange={handleInputChange} className="form-checkbox mr-1" />{translations['creatureCreator.hasMedicinalProperties.label'] || "Propriedades medicinais?"}</label></div>
+                                    <div><label htmlFor="associatedPotion" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePotion.label'] || "Poção/Elixir (Boticário)"}</label><select id="associatedPotion" name="associatedPotion" value={formData.associatedPotion || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}><option value="">{translations['creatureCreator.associatePotion.placeholder'] || "Selecione"}</option>{potionLinks.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}</select></div>
+                                    <div className="md:col-span-2"><label htmlFor="associatedElement" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associateElement.label'] || "Elemento / Material (Alquimiário)"}</label><select id="associatedElement" name="associatedElement" value={formData.associatedElement || ''} onChange={handleInputChange} className={inputBaseClasses}><option value="">{translations['creatureCreator.associateElement.placeholder'] || "Selecione um material"}</option>{linkedMaterials.map((m) => <option key={m.id} value={m.name}>{m.name} ({m.tipo})</option>)}</select></div>
+                                </div>
+                            </fieldset></div>
                             
                             <div className="flex justify-end pt-4 border-t border-current/20 space-x-2"><button type="button" onClick={attemptGoBack} className={currentThemeStyles.secondaryButtonClasses}>{translations['general.cancel']}</button><button type="submit" className={currentThemeStyles.primaryButtonClasses} disabled={isAdding || isUpdating}>{isLoading ? translations['general.saving'] : translations['general.save']}</button></div>
                         </>

@@ -1,9 +1,10 @@
 // tomes_of_creation/herbario/PlantCreator.tsx
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ThemeModeStyles } from '@/themes/defaultTheme';
 import { Plant, World, Translations, Herbarium, PlantType } from '@/core/types';
 import { addItem, getItemById, updateItem, STORE_NAMES } from '@/core/utils/db';
 import { useGetAllItems } from '@/features/app-data/crudHooks';
+import { Concoction } from '@/features/tomes/apoteca/types';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialFileUploadIcon, MaterialSpaIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
@@ -48,6 +49,15 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
 
   const { data: worlds, isLoading: isLoadingWorlds } = useGetAllItems<World>(STORE_NAMES.WORLDS, activeUserId);
   const { data: herbaria, isLoading: isLoadingHerbaria } = useGetAllItems<Herbarium>(STORE_NAMES.HERBARIA, activeUserId);
+  const { data: concoctions } = useGetAllItems<Concoction>(STORE_NAMES.CONCOCTIONS, activeUserId);
+
+  // Concoctions do Boticário que pertencem ao MESMO mundo desta planta (nada de outros mundos).
+  const linkedConcoctions = useMemo(
+    () => (concoctions || []).filter((c) => (formData.worldId == null || c.worldId === formData.worldId)),
+    [concoctions, formData.worldId],
+  );
+  const poisonOptions = useMemo(() => linkedConcoctions.filter((c) => c.tipo === 'veneno'), [linkedConcoctions]);
+  const potionOptions = useMemo(() => linkedConcoctions.filter((c) => ['poção', 'elixir', 'antídoto', 'tônico', 'filtro'].includes(c.tipo)), [linkedConcoctions]);
 
 
   useEffect(() => {
@@ -212,8 +222,9 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
                   </label>
                   <div>
                       <label htmlFor="potionId" className={`${labelBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.potion.label'] || 'Poção/Elixir Associado'}</label>
-                      <select name="potionId" id="potionId" value={formData.potionId || ''} onChange={handleInputChange} className={`${inputBaseClasses} opacity-50 cursor-not-allowed`} disabled={!formData.hasMedicinalProperties}>
-                          <option value="">{translations['herbario.plantCreator.potion.placeholder'] || 'Integração futura com Boticário'}</option>
+                      <select name="potionId" id="potionId" value={formData.potionId || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}>
+                          <option value="">{potionOptions.length ? (translations['herbario.plantCreator.potion.placeholder'] || 'Selecione a poção/elixir (Boticário)') : 'Sem poções no Boticário deste mundo'}</option>
+                          {potionOptions.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.tipo})</option>)}
                       </select>
                   </div>
               </div>
@@ -225,8 +236,9 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
                   </label>
                   <div>
                       <label htmlFor="poisonId" className={`${labelBaseClasses} ${!formData.isPoisonous ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.poison.label']}</label>
-                      <select name="poisonId" id="poisonId" value={formData.poisonId || ''} onChange={handleInputChange} className={`${inputBaseClasses} opacity-50 cursor-not-allowed`} disabled>
-                          <option value="">{translations['herbario.plantCreator.poison.placeholder']}</option>
+                      <select name="poisonId" id="poisonId" value={formData.poisonId || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}>
+                          <option value="">{poisonOptions.length ? (translations['herbario.plantCreator.poison.placeholder'] || 'Selecione o veneno (Boticário)') : 'Sem venenos no Boticário deste mundo'}</option>
+                          {poisonOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>
                   </div>
               </div>
