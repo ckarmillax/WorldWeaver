@@ -142,6 +142,13 @@ worldweaver/
 - `TomesExplorer` (vem de `components/`) → `src/features/tomes/explorer/`.
 - `conlang_builder/` → `src/features/tomes/conlang/` — **modelo de referência** (api/components/hooks/lib/data/types já existem); mover como bloco, quase sem edição interna.
 - `tomes_of_creation/index.ts` → `features/tomes/index.ts` (tombos + biomes).
+### 5.5.1 Tomos novos (Codex Arcanum / Artificii)
+- **`apoteca/` (Boticário)** — Concoctions (poções/elixires/venenos/tônicos): nome/tipo + `atributos` custom (qualquer sistema) + `ingredientes[]` com conectores. Store `concoctions`.
+- **`alquimiario/` (Alquimiário)** — Materiais + Receitas: `alchemy_materials` / `alchemy_recipes`, receitas com conectores p/ origem.
+- **`relicario/` (Artefatos & Relíquias)** — `artifacts` (tipo/portador/cultura/raridade/condição/poderes/maldição/história + materialBase com conector). Alimenta a Teia (kind `artifact` → store `ARTIFACTS`).
+- **Gatekeeper de Mundo Ativo:** `core/world/activeWorld.ts` (store reativo por usuário) + `shared/components/ActiveWorldBar.tsx`. Todo tomo filtra por `worldId === mundoAtivo`; nada sem usuário ativo.
+- **Conectores:** `shared/components/ConnectorList.tsx` (lista de ingredientes/componentes que abre o item no tomo de origem).
+- **Símbolos de moeda:** `shared/lib/coinGlyph.ts` (gera runa no padrão silábico do Conlang + SVG de moeda) usado no `CurrencyCreator`.
 
 ### 5.6 `character_creation/` → `src/features/character/` — *(SEM barrel hoje)*
 - `CharacterCreator.tsx`, `CharacterSubMenu.tsx` + `char_app/` → `src/features/character/`.

@@ -91,3 +91,11 @@ tomes_of_creation ✅ (39 componentes) data_sheet ✅ — **12/12 módulos**
 ## Arquitetura
 - Ver `docs/ARCHITECTURE.md` — arquitetura-alvo e plano de reorganização estrutural por feature (camadas `src/{app,core,design-system,shared,features}`, alias `@/*`, barrels por feature).
 
+## ✅ Fase 3.1 — Tomos novos + fundação de Mundo Ativo
+- Boticário, Alquimiário e Relicário (Artefatos/Relíquias) implementados como tomos reais (`submenu + adicionar item + form`), filtrados por **mundo ativo + usuário**, com `atributos` custom. DB central em **v24** (`concoctions`, `alchemy_materials`, `alchemy_recipes`, `artifacts`).
+- **Conectores** reutilizáveis (`ConnectorList`) ligam receitas/ingredientes/materialBase ao tomo de origem.
+- **Herbário** e **Bestiário** agora vinculam veneno/poção → Boticário e elemento → Alquimiário, por mundo.
+- **Monetário**: campo `rarity` + botão "Gerar símbolo (glifos)" (SVG de moeda via `coinGlyph`, reusa o padrão silábico do Conlang).
+- **Teia**: kind `artifact` agora aponta p/ store `ARTIFACTS` (posse/ownership de relíquias).
+- CosySim removido do lado do WorldWeaver; `iniciar_worldweaver.bat` inicia o app.
+
