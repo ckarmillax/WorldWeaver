@@ -1,6 +1,6 @@
 ﻿# WorldWeaver — Arquitetura-Alvo e Plano de Reorganização Estrutural
 
-> Status: **documentado (planejado)** — nenhum arquivo foi movido ainda.
+> Status: **implementado (commits 3b93349 + ce381d4)** - codigo reorganizado sob src/.
 > Aplica-se à branch `restructure/v2`, a partir do HEAD `828d7f3`.
 > Este documento é o guia de referência para a reestruturação de pastas/arquivos.
 > Convenções: diretórios em **minúsculas**, componentes em **PascalCase** (.tsx), módulos/lógica em **camelCase** (.ts).
@@ -226,3 +226,5 @@ worldweaver/
 ## 9. Nota sobre o acoplamento central
 
 `MainApplication.tsx` (≈94 KB) é o hub que importa todos os módulos. A reorganização é **mecânica** (troca `../` por `@/`, reposiciona arquivos) e segura, mas **não reduz** o acoplamento por si só. Quebrar o monólito do shell fica registrado como trabalho de Onda futura, separado da reorganização de pastas.
+
+
