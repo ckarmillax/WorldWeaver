@@ -89,7 +89,14 @@ const HerbariumDetailViewer: React.FC<HerbariumDetailViewerProps> = ({
                           <li key={plant.id} className={`${currentThemeStyles.dashboardSectionClasses} !p-3 flex justify-between items-center !bg-opacity-50`}>
                               <div className="flex items-center">
                                   {plant.photo ? <img src={plant.photo} alt={plant.name} className="w-10 h-10 rounded-md object-cover mr-3"/> : <MaterialSpaIcon className="w-10 h-10 mr-3 opacity-50"/>}
-                                  <span>{plant.name}</span>
+                                  <div className="flex flex-col">
+                                      <span>{plant.name}</span>
+                                      {(plant.poisonLink?.nome || plant.potionLink?.nome) && (
+                                          <span className="text-[11px] opacity-75">
+                                              {plant.poisonLink?.nome ? `☠ ${plant.poisonLink.nome} ` : ''}{plant.potionLink?.nome ? `🧪 ${plant.potionLink.nome}` : ''}
+                                          </span>
+                                      )}
+                                  </div>
                               </div>
                               <div className="flex space-x-1">
                                   <button onClick={() => onEditPlant(plant.id!)} className={`${currentThemeStyles.secondaryButtonClasses} !p-1.5 !text-xs`}><MaterialEditIcon className="w-4 h-4"/></button>

@@ -84,6 +84,13 @@ const CreatureViewer: React.FC<CreatureViewerProps> = ({
                                     </div>
                                     <p className="font-semibold text-sm truncate">{creature.name}</p>
                                     <p className="text-xs opacity-70">{creature.type}</p>
+                                    {(creature.associatedPoison?.nome || creature.associatedPotion?.nome || creature.associatedElement?.nome) && (
+                                        <div className="text-[11px] opacity-80 mt-0.5 flex flex-wrap justify-center gap-x-2">
+                                            {creature.associatedPoison?.nome && <span>☠ {creature.associatedPoison.nome}</span>}
+                                            {creature.associatedPotion?.nome && <span>🧪 {creature.associatedPotion.nome}</span>}
+                                            {creature.associatedElement?.nome && <span>◈ {creature.associatedElement.nome}</span>}
+                                        </div>
+                                    )}
                                     <div className="mt-auto pt-2 w-full flex space-x-1.5 justify-center">
                                         <button onClick={() => setCreatureToView(creature)} className={`${currentThemeStyles.secondaryButtonClasses} !py-1 !px-2 text-xs flex-1`}><MaterialOpenInFullIcon className="w-3.5 h-3.5 mr-1"/>{translations['creatureViewer.viewButton']}</button>
                                         <button onClick={() => onEditCreature(creature.id!)} className={`${currentThemeStyles.secondaryButtonClasses} !py-1 !px-2 text-xs flex-1`}><MaterialEditIcon className="w-3.5 h-3.5 mr-1"/>{translations['general.edit']}</button>
