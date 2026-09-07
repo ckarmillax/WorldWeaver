@@ -5,6 +5,7 @@ import { Plant, World, Translations, Herbarium, PlantType } from '@/core/types';
 import { addItem, getItemById, updateItem, STORE_NAMES } from '@/core/utils/db';
 import { useGetAllItems } from '@/features/app-data/crudHooks';
 import { Concoction } from '@/features/tomes/apoteca/types';
+import { normalizeLinkRef, linkKey } from '@/features/tomes/shared/linkRefs';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialFileUploadIcon, MaterialSpaIcon, MaterialInfoIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
@@ -28,9 +29,9 @@ const initialFormState: Partial<Plant> = {
   worldId: undefined,
   herbariumId: undefined,
   isPoisonous: false,
-  poisonId: undefined,
+  poisonLink: undefined,
   hasMedicinalProperties: false,
-  potionId: undefined,
+  potionLink: undefined,
 };
 
 const PlantCreator: React.FC<PlantCreatorProps> = ({
@@ -67,8 +68,14 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
       getItemById<Plant>(STORE_NAMES.PLANTS, editingPlantId)
         .then(plant => {
           if (plant && plant.userId === activeUserId) {
-            setFormData(plant);
-            setInitialFormStateForEdit(plant);
+            const legacy = plant as unknown as Partial<Plant> & { poisonId?: number; potionId?: number };
+            const migrated: Partial<Plant> = {
+              ...plant,
+              poisonLink: plant.poisonLink ?? (legacy.poisonId != null ? { id: legacy.poisonId, nome: "" } : undefined),
+              potionLink: plant.potionLink ?? (legacy.potionId != null ? { id: legacy.potionId, nome: "" } : undefined),
+            };
+            setFormData(migrated);
+            setInitialFormStateForEdit(migrated);
             if (plant.photo) setPhotoPreview(plant.photo);
           } else {
             setError("Planta não encontrada ou acesso negado.");
@@ -90,7 +97,7 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
         const { checked } = e.target as HTMLInputElement;
         setFormData(prev => ({ ...prev, [name]: checked }));
     } else {
-        const processedValue = (name === 'worldId' || name === 'herbariumId' || name === 'poisonId' || name === 'potionId') ? (value ? parseInt(value, 10) : undefined) : value;
+        const processedValue = (name === 'worldId' || name === 'herbariumId') ? (value ? parseInt(value, 10) : undefined) : value;
         setFormData(prev => ({ ...prev, [name]: processedValue }));
     }
   };
@@ -132,9 +139,9 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
       worldId: formData.worldId,
       herbariumId: formData.herbariumId,
       isPoisonous: formData.isPoisonous || false,
-      poisonId: formData.poisonId,
+      poisonLink: normalizeLinkRef(formData.poisonLink),
       hasMedicinalProperties: formData.hasMedicinalProperties || false,
-      potionId: formData.potionId,
+      potionLink: normalizeLinkRef(formData.potionLink),
     };
     
     try {
@@ -221,8 +228,8 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
                       <span className={`${labelBaseClasses} mb-0`} style={labelColorStyle}>{translations['herbario.plantCreator.hasMedicinalProperties.label'] || 'Possui Propriedades Medicinais?'}</span>
                   </label>
                   <div>
-                      <label htmlFor="potionId" className={`${labelBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.potion.label'] || 'Poção/Elixir Associado'}</label>
-                      <select name="potionId" id="potionId" value={formData.potionId || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}>
+                      <label htmlFor="potionLink" className={`${labelBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.potion.label'] || 'Poção/Elixir Associado'}</label>
+                      <select name="potionLink" id="potionLink" value={linkKey(formData.potionLink)} onChange={(e) => { const pick = potionOptions.find((c) => String(c.id) === e.target.value); setFormData(prev => ({ ...prev, potionLink: pick ? { id: pick.id!, nome: pick.name } : undefined })); }} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}>
                           <option value="">{potionOptions.length ? (translations['herbario.plantCreator.potion.placeholder'] || 'Selecione a poção/elixir (Boticário)') : 'Sem poções no Boticário deste mundo'}</option>
                           {potionOptions.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.tipo})</option>)}
                       </select>
@@ -235,8 +242,8 @@ const PlantCreator: React.FC<PlantCreatorProps> = ({
                       <span className={`${labelBaseClasses} mb-0`} style={labelColorStyle}>{translations['herbario.plantCreator.isPoisonous.label']}</span>
                   </label>
                   <div>
-                      <label htmlFor="poisonId" className={`${labelBaseClasses} ${!formData.isPoisonous ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.poison.label']}</label>
-                      <select name="poisonId" id="poisonId" value={formData.poisonId || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}>
+                      <label htmlFor="poisonLink" className={`${labelBaseClasses} ${!formData.isPoisonous ? 'opacity-50' : ''}`} style={labelColorStyle}>{translations['herbario.plantCreator.poison.label']}</label>
+                      <select name="poisonLink" id="poisonLink" value={linkKey(formData.poisonLink)} onChange={(e) => { const pick = poisonOptions.find((c) => String(c.id) === e.target.value); setFormData(prev => ({ ...prev, poisonLink: pick ? { id: pick.id!, nome: pick.name } : undefined })); }} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}>
                           <option value="">{poisonOptions.length ? (translations['herbario.plantCreator.poison.placeholder'] || 'Selecione o veneno (Boticário)') : 'Sem venenos no Boticário deste mundo'}</option>
                           {poisonOptions.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                       </select>

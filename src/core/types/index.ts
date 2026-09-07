@@ -21,6 +21,12 @@ export interface BaseItem {
   userId?: number; // Identifies the user profile this item belongs to
 }
 
+/** Referência híbrida a um item de outro tomo: guarda o ID (canônico) + nome (cache p/ exibir). */
+export interface LinkRef {
+  id: number;
+  nome: string;
+}
+
 export interface Tome extends BaseItem {
   description?: string;
   // Add other Tome-specific fields
@@ -126,13 +132,13 @@ export interface Creature extends BaseItem {
   cultureId?: number | null;
   beliefId?: string; // placeholder
   isPoisonous: boolean;
-  associatedPoison?: string; // placeholder
+  associatedPoison?: LinkRef; // → Boticário (veneno)
   hasMedicinalProperties: boolean;
-  associatedPotion?: string; // placeholder
+  associatedPotion?: LinkRef; // → Boticário (poção/elixir)
   associatedCuisine?: string; // placeholder
   ecologicalRelationship?: string; // placeholder
   abilities?: string; // placeholder
-  associatedElement?: string; // placeholder
+  associatedElement?: LinkRef; // → Alquimiário (material)
 }
 
 // --- Herbario Types ---
@@ -150,9 +156,9 @@ export interface Plant extends BaseItem {
   worldId?: number; // Link to a World
   herbariumId?: number; // Link to a Herbarium
   isPoisonous: boolean;
-  poisonId?: number; // Future integration
+  poisonLink?: LinkRef; // → Boticário (veneno)
   hasMedicinalProperties?: boolean;
-  potionId?: number;
+  potionLink?: LinkRef; // → Boticário (poção/elixir)
 }
 
 

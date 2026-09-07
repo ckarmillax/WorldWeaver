@@ -6,6 +6,7 @@ import { useGetAllItems, useAddItem, useUpdateItem } from '@/features/app-data/c
 import { STORE_NAMES, getItemById } from '@/core/utils/db';
 import { Concoction } from '@/features/tomes/apoteca/types';
 import { AlchemyMaterial } from '@/features/tomes/alquimiario/types';
+import { linkKey } from '@/features/tomes/shared/linkRefs';
 import { WindowControls } from '@/shared/components/CommonControls';
 import { MaterialPetsIcon, MaterialPestControlRodentIcon, MaterialFileUploadIcon, MaterialInfoIcon, MaterialAddIcon, MaterialDeleteIcon } from '@/shared/components/MaterialIcons';
 import ConfirmationModal from '@/shared/components/ConfirmationModal';
@@ -25,8 +26,8 @@ const initialFormState: Partial<Creature> = {
     name: '', photo: undefined, description: '', type: 'Besta', class: [], isFossil: false, fossilPhoto: undefined,
     attributes: { forca: 1, destreza: 1, constituicao: 1, inteligencia: 1, sabedoria: 1, carisma: 1, manipulacao: 1, compostura: 1, instinto: 1, espiritual: 1 },
     maturity: 0, longevity: '', size: 0, displacement: 0, resistances: [],
-    worldId: undefined, cultureId: undefined, beliefId: '', isPoisonous: false, associatedPoison: '', hasMedicinalProperties: false, associatedPotion: '',
-    associatedCuisine: '', ecologicalRelationship: '', abilities: '', associatedElement: ''
+    worldId: undefined, cultureId: undefined, beliefId: '', isPoisonous: false, associatedPoison: undefined, hasMedicinalProperties: false, associatedPotion: undefined,
+    associatedCuisine: '', ecologicalRelationship: '', abilities: '', associatedElement: undefined
 };
 
 const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, translations, onGoBack, activeUserId, editingCreatureId }) => {
@@ -65,8 +66,15 @@ const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, t
             setIsLoading(true);
             getItemById<Creature>(STORE_NAMES.CREATURES, editingCreatureId).then(data => {
                 if (data && data.userId === activeUserId) {
-                    setFormData(data);
-                    setInitialFormStateForEdit(data);
+                    const legacy = data as unknown as Partial<Creature> & { associatedPoison?: string; associatedPotion?: string; associatedElement?: string };
+                    const migrated: Partial<Creature> = {
+                        ...data,
+                        associatedPoison: data.associatedPoison ?? (typeof legacy.associatedPoison === 'string' && legacy.associatedPoison ? { id: 0, nome: legacy.associatedPoison } : undefined),
+                        associatedPotion: data.associatedPotion ?? (typeof legacy.associatedPotion === 'string' && legacy.associatedPotion ? { id: 0, nome: legacy.associatedPotion } : undefined),
+                        associatedElement: data.associatedElement ?? (typeof legacy.associatedElement === 'string' && legacy.associatedElement ? { id: 0, nome: legacy.associatedElement } : undefined),
+                    };
+                    setFormData(migrated);
+                    setInitialFormStateForEdit(migrated);
                     if (data.photo) setPhotoPreview(data.photo);
                     if (data.fossilPhoto) setFossilPhotoPreview(data.fossilPhoto);
                 } else {
@@ -270,10 +278,10 @@ const CreatureCreator: React.FC<CreatureCreatorProps> = ({ currentThemeStyles, t
 <div><fieldset className="p-3 border rounded"><legend className="font-semibold px-2">{translations['creatureCreator.links.title'] || "Vínculos mágicos (Boticário / Alquimiário)"}</legend>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                     <div><label className={labelBaseClasses} style={labelColorStyle}><input type="checkbox" name="isPoisonous" checked={!!formData.isPoisonous} onChange={handleInputChange} className="form-checkbox mr-1" />{translations['creatureCreator.hasPoison.label'] || "Possui Veneno?"}</label></div>
-                                    <div><label htmlFor="associatedPoison" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePoison.label'] || "Veneno (Boticário)"}</label><select id="associatedPoison" name="associatedPoison" value={formData.associatedPoison || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}><option value="">{translations['creatureCreator.associatePoison.placeholder'] || "Selecione o veneno"}</option>{venomLinks.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}</select></div>
+                                    <div><label htmlFor="associatedPoison" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePoison.label'] || "Veneno (Boticário)"}</label><select id="associatedPoison" name="associatedPoison" value={linkKey(formData.associatedPoison)} onChange={(e) => { const pick = venomLinks.find((c) => String(c.id) === e.target.value); setFormData(pv => ({ ...pv, associatedPoison: pick ? { id: pick.id!, nome: pick.name } : undefined })); }} className={`${inputBaseClasses} ${!formData.isPoisonous ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.isPoisonous}><option value="">{translations['creatureCreator.associatePoison.placeholder'] || "Selecione o veneno"}</option>{venomLinks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
                                     <div><label className={labelBaseClasses} style={labelColorStyle}><input type="checkbox" name="hasMedicinalProperties" checked={!!formData.hasMedicinalProperties} onChange={handleInputChange} className="form-checkbox mr-1" />{translations['creatureCreator.hasMedicinalProperties.label'] || "Propriedades medicinais?"}</label></div>
-                                    <div><label htmlFor="associatedPotion" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePotion.label'] || "Poção/Elixir (Boticário)"}</label><select id="associatedPotion" name="associatedPotion" value={formData.associatedPotion || ''} onChange={handleInputChange} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}><option value="">{translations['creatureCreator.associatePotion.placeholder'] || "Selecione"}</option>{potionLinks.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}</select></div>
-                                    <div className="md:col-span-2"><label htmlFor="associatedElement" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associateElement.label'] || "Elemento / Material (Alquimiário)"}</label><select id="associatedElement" name="associatedElement" value={formData.associatedElement || ''} onChange={handleInputChange} className={inputBaseClasses}><option value="">{translations['creatureCreator.associateElement.placeholder'] || "Selecione um material"}</option>{linkedMaterials.map((m) => <option key={m.id} value={m.name}>{m.name} ({m.tipo})</option>)}</select></div>
+                                    <div><label htmlFor="associatedPotion" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associatePotion.label'] || "Poção/Elixir (Boticário)"}</label><select id="associatedPotion" name="associatedPotion" value={linkKey(formData.associatedPotion)} onChange={(e) => { const pick = potionLinks.find((c) => String(c.id) === e.target.value); setFormData(pv => ({ ...pv, associatedPotion: pick ? { id: pick.id!, nome: pick.name } : undefined })); }} className={`${inputBaseClasses} ${!formData.hasMedicinalProperties ? 'opacity-50 cursor-not-allowed' : ''}`} disabled={!formData.hasMedicinalProperties}><option value="">{translations['creatureCreator.associatePotion.placeholder'] || "Selecione"}</option>{potionLinks.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+                                    <div className="md:col-span-2"><label htmlFor="associatedElement" className={labelBaseClasses} style={labelColorStyle}>{translations['creatureCreator.associateElement.label'] || "Elemento / Material (Alquimiário)"}</label><select id="associatedElement" name="associatedElement" value={linkKey(formData.associatedElement)} onChange={(e) => { const pick = linkedMaterials.find((c) => String(c.id) === e.target.value); setFormData(pv => ({ ...pv, associatedElement: pick ? { id: pick.id!, nome: pick.name } : undefined })); }} className={inputBaseClasses}><option value="">{translations['creatureCreator.associateElement.placeholder'] || "Selecione um material"}</option>{linkedMaterials.map((m) => <option key={m.id} value={m.id}>{m.name} ({m.tipo})</option>)}</select></div>
                                 </div>
                             </fieldset></div>
                             
